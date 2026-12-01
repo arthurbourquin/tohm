@@ -14,81 +14,191 @@
         rel="stylesheet">
     <title>Tohm Studio</title>
     <style>
+        body {
+            background-color: #111;
+        }
         canvas {
             position: fixed;
             top: 0;
             left: 0;
             z-index: -1;
         }
+        #perf {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 20px;
+            font-weight: bold;
+            width: fit-content;
+            background-color: seagreen;
+        }
     </style>
 </head>
 
 <body>
+    <div id="perf"></div>
+
     <script>
+
+const pi = Math.PI;
+const tau = pi * 2;
+const floor = v => Math.floor(v);
+const sqrt = v => Math.sqrt(v);
+const atan = v => Math.atan(v);
+const atan2 = (x, y) => Math.atan2(x, y);
+const sin = v => Math.sin(v);
+const cos = v => Math.cos(v);
+const abs = v => Math.abs(v);
+const snap = (v, s) => s * floor(v / 2);
+const _minormax = (a,i,c) =>{let r=i;for(let j=0;j<a.length;j++)r=c(a[j],r)?a[j]:r;return r;}
+const min = (...args) => {return _minormax(args.flat(),-Infinity,(x,y)=>x>y);}
+const max = (...args) => {return _minormax(args.flat(),Infinity,(x,y)=>x<y);}
+const absArr = arr => arr.map(v => abs(v));
+
+async function main() {
+        const perfDiv = document.getElementById("perf");
+
+
+        class Particle {
+            constructor(x, y) {
+                this.pos = {x: x, y: y};
+                this.vel = {x: 0, y: 0};
+            }
+        }
+        const PART = [new Particle(0, 0)];
+        const damp = 10;
+        const drag = 0.2; // [0,1]
+
+
         const cvs = document.createElement('canvas');
         document.body.appendChild(cvs);
         const ctx = cvs.getContext('2d');
 
-        let w = window.innerWidth;
-        let h = window.innerHeight;
-        const dpr = window.devicePixelRatio || 1;
-        let [W, H] = [w * dpr, h * dpr];
-        cvs.width = W;
-        cvs.height = H;
-        cvs.style.width = W + 'px';
-        cvs.style.height = H + 'px';
-        let [x, y] = [W / 2, H / 2]; // position
-        let [px, py] = [x, y];       // previous position
-        let [vx, vy] = [0, 0];       // velocity
-        let [cx, cy] = [px, py];     // user cusror
-        const damp = 5;
-        const decc = 0.1;
-        let radius = 200;
+        const dprValues = [1/4, 1/2, 1, 2, 4];
+        let dpr = window.devicePixelRatio || 1;
+        const dprs = {}; dprValues.forEach(v => dprs[v] = 0);
+        const fpx = px => px / dpr;
+        const tpx = v => v * dpr;
+        const tpx_ = x => floor(tpx(x));
 
-        window.addEventListener('mousemove', event => {
-            cx = event.clientX;
-            cy = event.clientY;
+        let [w, h] = [window.innerWidth, window.innerHeight];
+        let [W, H] = [tpx_(w), tpx_(h)];
+        [cvs.width, cvs.height] = [W, H];
+        cvs.style.width = w + 'px';
+        cvs.style.height = h + 'px';
+        let imageData = ctx.getImageData(0, 0, W, H);
+        let data = imageData.data;
+        let [ux, uy] = [w / 2, h / 2]; // cursor position (user)
+
+        cvs.addEventListener('mousemove', event => {
+            ux = event.offsetX;
+            uy = event.offsetY;
         });
-        window.addEventListener('resize', () => {
-            W = window.innerWidth; H = window.innerHeight;
-        });
+        async function redraw() {
+            [w, h] = [window.innerWidth, window.innerHeight];
+            cvs.style.width = w + 'px';
+            cvs.style.height = h + 'px';
+            W = tpx_(window.innerWidth);
+            H = tpx_(window.innerHeight);
+            console.log("redraw",w, h, W, H);
+            [W, H] = [W, H].map(v => max(v, 1));
+            [cvs.width, cvs.height] = [W, H];
+            imageData = ctx.createImageData(W, H);
+            data = imageData.data;
+        }
+        window.addEventListener('resize', redraw);
 
-        function dim() {
-            ctx.globalAlpha = 0.1; ctx.fillStyle = "#000";
-            ctx.fillRect(0, 0, W, H);
-        }
-        function stroke(px, py, x, y) {
-            ctx.globalAlpha = 1; ctx.strokeStyle = "#fff";
-            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
-        }
-        function point(x, y) {
-            ctx.globalAlpha = 1; ctx.fillStyle = "#fff";
-            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
+        async function orbitField(x, y) {
+            const dx = x - ux;
+            const dy = y - uy;
+            const dist = sqrt(dx*dx + dy*dy) / 100;
+            const alpha = atan2(dy, dx) + atan(dist) * 2;
+            return [cos(alpha), sin(alpha)]
+            // très abstrait... mais ça a l'air ok sur Blender
+            // ce serait pas déconnant que ça se simplifie un max
         }
 
-        ctx.fillStyle = "#000";
-        ctx.fillRect(0, 0, W, H);
-        let t = pt = performance.now();
-        function draw() {
-            t = performance.now();
-            dt = (t - pt) / 1000;
+        async function drawField2D2D(fieldFn) {
+            for(let py = 0; py < H; py++) {
+                for(let px = 0; px < W; px++) {
+                    const [x, y] = [fpx(px), fpx(py)];
+                    const o = await fieldFn(x, y);
+                    const [r, g] = o.map(abs);
+                    const i = (py * W + px) * 4;
+                    data[i + 0] = r * 255;
+                    data[i + 1] = g * 255;
+                    data[i + 2] = 0;
+                    data[i + 3] = 255;
+                }
+            }
+            ctx.putImageData(imageData, 0, 0);
+        }
+
+        async function updateParticle(p, dt) {
+            const [fx, fy] = await orbitField(p.pos.x, p.pos.y);
+            p.vel.x += fx * dt/1000 * 10000;
+            p.vel.y += fy * dt/1000 * 10000;
+            p.vel.x *= (1 - drag);
+            p.vel.y *= (1 - drag);
+            p.pos.x += p.vel.x * dt/1000;
+            p.pos.y += p.vel.y * dt/1000;
+        }
+        async function updateParticles(particles, dt) {
+            for(const p of particles)
+                await updateParticle(p);
+        }
+
+        async function drawParticle(p) {
+            ctx.beginPath();
+            ctx.arc(p.pos.x, p.pos.y, 5, 0, tau);
+            ctx.fill();
+        }
+        async function drawParticles(particles) {
+            for(const p of particles)
+                await drawParticle(p);
+        }
+
+        let pt = performance.now();
+        let needChange = false;
+        async function draw() {
+            let t = performance.now();
+            const dt = t - pt;
+            if(needChange) {
+                await redraw();
+                needChange = false;
+            }
+
+            await updateParticles(PART, dt);
+            await drawParticles(PART, dt);
+
+            perfDiv.innerHTML =
+                `dpr: ${dpr}<br>` +
+                `scores: ${Object.entries(dprs).map(
+                    ([k,v]) => `${k}: ${v}, `
+                ).join(", ")}<br>` +
+                `dim: ${W} ${H}, ${w} ${h}`
+            ;
+            console.log("ouais");
+
+            const elapsed = performance.now() - t;
+            if(elapsed > 40) {
+                dprs[dpr]--;
+            } else if (elapsed < 20) {
+                dprs[dpr]++;
+            }
+            const bestDpr = Object.entries(dprs).sort(
+                ([ka, va], [kb, vb]) => abs(va) - abs(vb)
+            )[0][0]; // key of best entry
+            if(dpr !== bestDpr) {
+                dpr = bestDpr;
+                needChange = true;
+            }
             pt = t;
-            const dx = cx - px + Math.cos(-t / 1000) * radius;
-            const dy = cy - py + Math.sin(-t / 1000) * radius;
-            vx += dx * damp * dt;
-            vy += dy * damp * dt;
-            vx *= Math.pow(decc, dt);
-            vy *= Math.pow(decc, dt);
-            x += vx * dt;
-            y += vy * dt;
-            dim();
-            stroke(px, py, x, y);
-            point(cx, cy);
-            px = x;
-            py = y;
             requestAnimationFrame(draw);
         }
         requestAnimationFrame(draw);
+
+}
+main();
+
 
     </script>
 </body>

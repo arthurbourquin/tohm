@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playwrite+NG+Modern:wght@100..400&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <title>Tohm Studio</title>
+    <style>
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        const cvs = document.createElement('canvas');
+        document.body.appendChild(cvs);
+        const ctx = cvs.getContext('2d');
+
+        let w = window.innerWidth;
+        let h = window.innerHeight;
+        const dpr = window.devicePixelRatio || 1;
+        let [W, H] = [w * dpr, h * dpr];
+        cvs.width = W;
+        cvs.height = H;
+        cvs.style.width = W + 'px';
+        cvs.style.height = H + 'px';
+        let [x, y] = [W / 2, H / 2]; // position
+        let [px, py] = [x, y];       // previous position
+        let [vx, vy] = [0, 0];       // velocity
+        let [cx, cy] = [px, py];     // user cusror
+        const damp = 5;
+        const decc = 0.1;
+        let radius = 200;
+
+        window.addEventListener('mousemove', event => {
+            cx = event.clientX;
+            cy = event.clientY;
+        });
+        window.addEventListener('resize', () => {
+            W = window.innerWidth; H = window.innerHeight;
+        });
+
+        function dim() {
+            ctx.globalAlpha = 0.1; ctx.fillStyle = "#000";
+            ctx.fillRect(0, 0, W, H);
+        }
+        function stroke(px, py, x, y) {
+            ctx.globalAlpha = 1; ctx.strokeStyle = "#fff";
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+        }
+        function point(x, y) {
+            ctx.globalAlpha = 1; ctx.fillStyle = "#fff";
+            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
+        }
+        function field1(x, y) {
+            
+        }
+
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, W, H);
+        let t = pt = performance.now();
+        function draw() {
+            t = performance.now();
+            dt = (t - pt) / 1000;
+            pt = t;
+            const dx = cx - px + Math.cos(-t / 1000) * radius;
+            const dy = cy - py + Math.sin(-t / 1000) * radius;
+            vx += dx * damp * dt;
+            vy += dy * damp * dt;
+            vx *= Math.pow(decc, dt);
+            vy *= Math.pow(decc, dt);
+            x += vx * dt;
+            y += vy * dt;
+            dim();
+            stroke(px, py, x, y);
+            point(cx, cy);
+            px = x;
+            py = y;
+            requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+
+    </script>
+</body>
