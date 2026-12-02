@@ -15,7 +15,7 @@
     <title>Tohm Studio</title>
     <style>
         body {
-            background-color: #111;
+            background-color: seagreen;
         }
         canvas {
             position: fixed;
@@ -28,7 +28,6 @@
             font-size: 20px;
             font-weight: bold;
             width: fit-content;
-            background-color: seagreen;
         }
     </style>
 </head>
@@ -38,20 +37,26 @@
 
     <script>
 
-const pi = Math.PI;
-const tau = pi * 2;
-const floor = v => Math.floor(v);
-const sqrt = v => Math.sqrt(v);
-const atan = v => Math.atan(v);
-const atan2 = (x, y) => Math.atan2(x, y);
-const sin = v => Math.sin(v);
-const cos = v => Math.cos(v);
-const abs = v => Math.abs(v);
+const { floor, abs, sqrt, atan2, atan, cos, sin, hypot, PI } = Math;
 const snap = (v, s) => s * floor(v / 2);
 const _minormax = (a,i,c) =>{let r=i;for(let j=0;j<a.length;j++)r=c(a[j],r)?a[j]:r;return r;}
-const min = (...args) => {return _minormax(args.flat(),-Infinity,(x,y)=>x>y);}
-const max = (...args) => {return _minormax(args.flat(),Infinity,(x,y)=>x<y);}
-const absArr = arr => arr.map(v => abs(v));
+const min = (...args) => {return _minormax(args.flat(),Infinity,(x,y)=>x<y);}
+const max = (...args) => {return _minormax(args.flat(),-Infinity,(x,y)=>x>y);}
+const clamp = (v, min_, max_) => {min(max(v, min_), max_);}
+
+const _mod = (a, m)   => a - floor(a / m) * m;
+const add  = (v1, v2) => ({ x: v1.x + v2.x, y: v1.y + v2.y });
+const sub  = (v1, v2) => ({ x: v1.x - v2.x, y: v1.y - v2.y });
+const mul  = (v1, v2) => ({ x: v1.x * v2.x, y: v1.y * v2.y });
+const div  = (v1, v2) => ({ x: v1.x / v2.x, y: v1.y / v2.y });
+const mod  = (v, vm)  => ({ x: _mod(v.x, vm.x), y: _mod(v.y, vm.y) });
+const mod1 = (v, m)   => ({ x: _mod(v.x, m), y: _mod(v.y, m) });
+const scl  = (v, s)   => ({ x: v.x * s,     y: v.y * s });
+const op   = (a, b, _op) => ({x: _op(a.x, b.x), y: _op(a.y, b.y)})
+const fn   = (v, _fn)   => ({x: _fn(v.x), y: _fn(v.y)})
+
+const set  = (v, r)   => {v.x = r.x; v.y = r.y; };
+
 
 async function main() {
         const perfDiv = document.getElementById("perf");
@@ -61,65 +66,68 @@ async function main() {
             constructor(x, y) {
                 this.pos = {x: x, y: y};
                 this.vel = {x: 0, y: 0};
+                this.prevPos = {x: x, y: y};
             }
         }
         const PART = [new Particle(0, 0)];
-        const damp = 10;
-        const drag = 0.2; // [0,1]
-
+        const drag = 0.2;
 
         const cvs = document.createElement('canvas');
         document.body.appendChild(cvs);
         const ctx = cvs.getContext('2d');
 
-        const dprValues = [1/4, 1/2, 1, 2, 4];
-        let dpr = window.devicePixelRatio || 1;
-        const dprs = {}; dprValues.forEach(v => dprs[v] = 0);
-        const fpx = px => px / dpr;
-        const tpx = v => v * dpr;
-        const tpx_ = x => floor(tpx(x));
+        const wdpr = window.devicePixelRatio;
+        let dpr = wdpr < 1 ? 1/2 : wdpr > 1 ? 2 : 1; // starting dpr, 0.5 or 1 or 2
+        const perf = {[dpr]: [0, 0, 0]};     // perf = {dpr value: [slow, ok, fast]}
+        const fcv = cv => cv / dpr;          // from canvas pixels to default/css pixel
+        const tcv = css => css * dpr;        // from defaul/css pixel to canvas pixel
+        const tcv_ = css => floor(tcv(css)); // from defaul/css pixel to canvas pixel floored
 
-        let [w, h] = [window.innerWidth, window.innerHeight];
-        let [W, H] = [tpx_(w), tpx_(h)];
+        let [w, h] = [window.innerWidth, window.innerHeight]; // default/css pixels
+        let [W, H] = [tcv_(w), tcv_(h)];                      // canvas pixels
         [cvs.width, cvs.height] = [W, H];
         cvs.style.width = w + 'px';
         cvs.style.height = h + 'px';
         let imageData = ctx.getImageData(0, 0, W, H);
         let data = imageData.data;
-        let [ux, uy] = [w / 2, h / 2]; // cursor position (user)
+        let cursor = {x: w / 2, y: h / 2}; // user cursor/pointer/mouse position, default/css pixels
 
-        cvs.addEventListener('mousemove', event => {
-            ux = event.offsetX;
-            uy = event.offsetY;
+        cvs.addEventListener('mousemove', e => {
+            set(cursor, {x: e.offsetX, y: e.offsetY});
+        });
+        cvs.addEventListener('mouseleave', e => {
+            set(cursor, {x: w/2, y: h/2});
         });
         async function redraw() {
             [w, h] = [window.innerWidth, window.innerHeight];
             cvs.style.width = w + 'px';
             cvs.style.height = h + 'px';
-            W = tpx_(window.innerWidth);
-            H = tpx_(window.innerHeight);
-            console.log("redraw",w, h, W, H);
-            [W, H] = [W, H].map(v => max(v, 1));
+            [W, H] = [tcv_(w), tcv_(h)].map(S => clamp(S, 10, 3000));
             [cvs.width, cvs.height] = [W, H];
             imageData = ctx.createImageData(W, H);
             data = imageData.data;
         }
         window.addEventListener('resize', redraw);
 
-        async function orbitField(x, y) {
-            const dx = x - ux;
-            const dy = y - uy;
-            const dist = sqrt(dx*dx + dy*dy) / 100;
-            const alpha = atan2(dy, dx) + atan(dist) * 2;
-            return [cos(alpha), sin(alpha)]
-            // très abstrait... mais ça a l'air ok sur Blender
-            // ce serait pas déconnant que ça se simplifie un max
+        // Force Field
+        // (x,y) px -> (x,y) px/sec^2
+        async function orbitField(xy) {
+            const radius = 100;
+            const d = sub(xy, cursor);
+            const dist = hypot(d.x, d.y);
+            const alpha = atan2(d.y, d.x) + atan(dist / radius) * 2;
+            const amp = 100;
+            const [x, y] = [cos(alpha) * amp, sin(alpha) * amp];
+            return [x, y];
+        }
+        async function dragField() {
+            return [10, 10];
         }
 
         async function drawField2D2D(fieldFn) {
             for(let py = 0; py < H; py++) {
                 for(let px = 0; px < W; px++) {
-                    const [x, y] = [fpx(px), fpx(py)];
+                    const [x, y] = [fcv(px), fcv(py)];
                     const o = await fieldFn(x, y);
                     const [r, g] = o.map(abs);
                     const i = (py * W + px) * 4;
@@ -133,64 +141,78 @@ async function main() {
         }
 
         async function updateParticle(p, dt) {
-            const [fx, fy] = await orbitField(p.pos.x, p.pos.y);
-            p.vel.x += fx * dt/1000 * 10000;
-            p.vel.y += fy * dt/1000 * 10000;
-            p.vel.x *= (1 - drag);
-            p.vel.y *= (1 - drag);
-            p.pos.x += p.vel.x * dt/1000;
-            p.pos.y += p.vel.y * dt/1000;
+            dt /= 1000; // to seconds
+            [p.prevPos.x, p.prevPos.y] = [p.pos.x, p.pos.y];
+            const [ox, oy] = await orbitField(p.pos);
+            const [dx, dy] = await dragField();
+            p.vel.x += ox * dt;
+            p.vel.y += oy * dt;
+            p.vel.x *= (1 - drag * dt);
+            p.vel.y *= (1 - drag * dt);
+            p.pos.x += p.vel.x * dt;
+            p.pos.y += p.vel.y * dt;
         }
         async function updateParticles(particles, dt) {
             for(const p of particles)
-                await updateParticle(p);
+                await updateParticle(p, dt);
         }
 
         async function drawParticle(p) {
+            const [a, b, c, d] = [p.prevPos.x, p.prevPos.y, p.pos.x, p.pos.y].map(tcv);
             ctx.beginPath();
-            ctx.arc(p.pos.x, p.pos.y, 5, 0, tau);
-            ctx.fill();
+            ctx.moveTo(a, b);
+            ctx.lineTo(c, d);
+            ctx.stroke();
         }
         async function drawParticles(particles) {
+            ctx.strokeStyle = "#ddd";
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = 5;
             for(const p of particles)
                 await drawParticle(p);
         }
 
+        async function stats(dt) {
+            const p = PART[0];
+            const [a, b, c, d] = [p.pos.x, p.pos.y, p.vel.x, p.vel.y].map(floor);
+            perfDiv.innerHTML =
+                `dt: ${dt}<br>` +
+                `dpr: ${dpr}<br>` +
+                `scores:<br>${Object.entries(perf).map(
+                    ([k,v]) => `${k}: ${v}`
+                ).join("<br>")}<br>` +
+                `dim: ${W} ${H}, ${w} ${h}<br>` +
+                `x:${a} y:${b}, x:${c} y:${d}, `
+            ;
+        }
+
         let pt = performance.now();
-        let needChange = false;
+        let redraw_ = false;
         async function draw() {
             let t = performance.now();
             const dt = t - pt;
-            if(needChange) {
-                await redraw();
-                needChange = false;
-            }
+            if(redraw_)
+                await redraw(); // we don't consider redraw time for perf calculation
 
+            const start = performance.now();
             await updateParticles(PART, dt);
-            await drawParticles(PART, dt);
+            await drawParticles(PART);
+            await stats(dt);
+            const elapsed = performance.now() - start;
 
-            perfDiv.innerHTML =
-                `dpr: ${dpr}<br>` +
-                `scores: ${Object.entries(dprs).map(
-                    ([k,v]) => `${k}: ${v}, `
-                ).join(", ")}<br>` +
-                `dim: ${W} ${H}, ${w} ${h}`
-            ;
-            console.log("ouais");
-
-            const elapsed = performance.now() - t;
-            if(elapsed > 40) {
-                dprs[dpr]--;
-            } else if (elapsed < 20) {
-                dprs[dpr]++;
+            if(elapsed > 14) {
+                perf[dpr][0]++; // too slow
+                dpr /= 2;
+                redraw_ = true;
+            } else if (elapsed < 5 && dpr < wdpr) {
+                perf[dpr][2]++; // too fast
+                dpr *= 2;
+                redraw_ = true;
+            } else {
+                perf[dpr][1]++; // good
+                redraw_ = false;
             }
-            const bestDpr = Object.entries(dprs).sort(
-                ([ka, va], [kb, vb]) => abs(va) - abs(vb)
-            )[0][0]; // key of best entry
-            if(dpr !== bestDpr) {
-                dpr = bestDpr;
-                needChange = true;
-            }
+            if(!perf[dpr]) perf[dpr] = [0, 0, 0];
             pt = t;
             requestAnimationFrame(draw);
         }
