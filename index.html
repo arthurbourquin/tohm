@@ -37,40 +37,32 @@
 
     <script>
 
-const { floor, abs, sqrt, atan2, atan, cos, sin, hypot, PI } = Math;
+const { floor, abs, sqrt, exp, atan2, atan, cos, sin, hypot, PI } = Math;
 const snap = (v, s) => s * floor(v / 2);
 const _minormax = (a,i,c) =>{let r=i;for(let j=0;j<a.length;j++)r=c(a[j],r)?a[j]:r;return r;}
 const min = (...args) => {return _minormax(args.flat(),Infinity,(x,y)=>x<y);}
 const max = (...args) => {return _minormax(args.flat(),-Infinity,(x,y)=>x>y);}
 const clamp = (v, min_, max_) => {min(max(v, min_), max_);}
+const mapRange=(v,fm,fM,tm,tM)=>(v-fm)*(tM-tm)/(fM-fm)+tm;
 
-const _mod = (a, m)   => a - floor(a / m) * m;
-const add  = (v1, v2) => ({ x: v1.x + v2.x, y: v1.y + v2.y });
-const sub  = (v1, v2) => ({ x: v1.x - v2.x, y: v1.y - v2.y });
-const mul  = (v1, v2) => ({ x: v1.x * v2.x, y: v1.y * v2.y });
-const div  = (v1, v2) => ({ x: v1.x / v2.x, y: v1.y / v2.y });
-const mod  = (v, vm)  => ({ x: _mod(v.x, vm.x), y: _mod(v.y, vm.y) });
-const mod1 = (v, m)   => ({ x: _mod(v.x, m), y: _mod(v.y, m) });
-const scl  = (v, s)   => ({ x: v.x * s,     y: v.y * s });
-const op   = (a, b, _op) => ({x: _op(a.x, b.x), y: _op(a.y, b.y)})
-const fn   = (v, _fn)   => ({x: _fn(v.x), y: _fn(v.y)})
+function add_(v,v0){v.x+=v0.x;v.y+=v0.y;}
+function sub_(v,v0){v.x-=v0.x;v.y-=v0.y;}
+function mul_(v,v0){v.x*=v0.x;v.y*=v0.y;}
+function div_(v,v0){v.x/=v0.x;v.y/=v0.y;}
+function scl_(v,s){v.x*=s;v.y*=s;}
+const add=(v1,v2)=>({ x: v1.x + v2.x, y: v1.y + v2.y });
+const sub=(v1,v2)=>({ x: v1.x - v2.x, y: v1.y - v2.y });
+const mul=(v1,v2)=>({ x: v1.x * v2.x, y: v1.y * v2.y });
+const div=(v1,v2)=>({ x: v1.x / v2.x, y: v1.y / v2.y });
+const scl=(v,s)  =>({ x: v.x * s,     y: v.y * s });
+const op =(a,b,_op)=>({x: _op(a.x, b.x), y: _op(a.y, b.y)})
+const fn =(v,_fn)  =>({x: _fn(v.x), y: _fn(v.y)})
 
 const set  = (v, r)   => {v.x = r.x; v.y = r.y; };
 
 
 async function main() {
         const perfDiv = document.getElementById("perf");
-
-
-        class Particle {
-            constructor(x, y) {
-                this.pos = {x: x, y: y};
-                this.vel = {x: 0, y: 0};
-                this.prevPos = {x: x, y: y};
-            }
-        }
-        const PART = [new Particle(0, 0)];
-        const drag = 0.2;
 
         const cvs = document.createElement('canvas');
         document.body.appendChild(cvs);
@@ -109,6 +101,18 @@ async function main() {
         }
         window.addEventListener('resize', redraw);
 
+        class Particle {
+            constructor(x, y) {
+                this.pos = {x: x, y: y};
+                this.vel = {x: 0, y: 0};
+                this.prevPos = {x: x, y: y};
+            }
+        }
+        const PART = [new Particle(0, 0)];
+
+
+        const drag = 100; // [0,inf)
+
         // Force Field
         // (x,y) px -> (x,y) px/sec^2
         async function orbitField(xy) {
@@ -116,19 +120,17 @@ async function main() {
             const d = sub(xy, cursor);
             const dist = hypot(d.x, d.y);
             const alpha = atan2(d.y, d.x) + atan(dist / radius) * 2;
-            const amp = 100;
+            const f = dist > radius ? 2 : 0.5;
+            const amp = 10000 * f;
             const [x, y] = [cos(alpha) * amp, sin(alpha) * amp];
             return [x, y];
         }
-        async function dragField() {
-            return [10, 10];
-        }
 
-        async function drawField2D2D(fieldFn) {
+        async function drawField2D(field2D) {
             for(let py = 0; py < H; py++) {
                 for(let px = 0; px < W; px++) {
                     const [x, y] = [fcv(px), fcv(py)];
-                    const o = await fieldFn(x, y);
+                    const o = await field2D(x, y);
                     const [r, g] = o.map(abs);
                     const i = (py * W + px) * 4;
                     data[i + 0] = r * 255;
@@ -144,11 +146,9 @@ async function main() {
             dt /= 1000; // to seconds
             [p.prevPos.x, p.prevPos.y] = [p.pos.x, p.pos.y];
             const [ox, oy] = await orbitField(p.pos);
-            const [dx, dy] = await dragField();
+            p.vel = scl(p.vel, exp(-drag * dt));
             p.vel.x += ox * dt;
             p.vel.y += oy * dt;
-            p.vel.x *= (1 - drag * dt);
-            p.vel.y *= (1 - drag * dt);
             p.pos.x += p.vel.x * dt;
             p.pos.y += p.vel.y * dt;
         }
