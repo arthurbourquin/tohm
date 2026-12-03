@@ -43,50 +43,22 @@ const cvs = document.createElement("canvas");
 document.body.appendChild(cvs);
 const ctx = cvs.getContext("2d");
 
-const dpr = 1;   // à changer à la main pour tester : 0.5, 1, 2
+let fakePerf = 1;
+let fakeLoad = 1;
 
-function resize() {
-    cvs.style.width = innerWidth + "px";
-    cvs.style.height = innerHeight + "px";
-    cvs.width = Math.floor(innerWidth * dpr);
-    cvs.height = Math.floor(innerHeight * dpr);
+function fakeCompute(load, perf) {
+  return new Promise(resolve => setTimeout(resolve, load / perf));
 }
-addEventListener("resize", resize);
-resize();
 
-let prev = 0;       // temps de la frame précédente
-let worst = 0;      // pire écart depuis le dernier affichage
-let slow = 0;       // nombre de frames lentes depuis le dernier affichage
-let frames = 0;
-let lastShow = 0;
+let t = performance.mow();
+async function compute(t) {
+    t = performance.now();
+    await fakeCompute()
+    const dt = performance.now() - t;
 
-function frame(t) {
-    const dt = t - prev;
-    prev = t;
-
-    if (frames > 0) {                 // on ignore le tout premier écart
-        if (dt > worst) worst = dt;
-        if (dt > 20) slow++;          // plus de 20 ms = frame ratée à 60 Hz
-    }
-    frames++;
-
-    // un carré qui bouge, pour voir les saccades à l'œil
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    ctx.fillStyle = "#ddd";
-    ctx.fillRect((t / 5) % cvs.width, cvs.height / 2, 40 * dpr, 40 * dpr);
-
-    // affichage une fois par seconde
-    if (t - lastShow > 1000) {
-        perfDiv.textContent =
-            `dpr ${dpr} | canvas ${cvs.width}x${cvs.height} | ` +
-            `pire écart ${worst.toFixed(1)} ms | frames lentes ${slow}`;
-        worst = 0;
-        slow = 0;
-        lastShow = t;
-    }
-    requestAnimationFrame(frame);
+    requestAnimationFrame(compute);
 }
-requestAnimationFrame(frame);
+requestAnimationFrame(compute);
 
 
     </script>
