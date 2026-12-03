@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playwrite+NG+Modern:wght@100..400&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <title>Tohm Studio</title>
+    <style>
+        body {
+            background-color: seagreen;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        #perf {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 20px;
+            font-weight: bold;
+            width: fit-content;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="perf"></div>
+
+    <script>
+
+
+const perfDiv = document.getElementById("perf");
+const cvs = document.createElement("canvas");
+document.body.appendChild(cvs);
+const ctx = cvs.getContext("2d");
+
+const dpr = 1;   // à changer à la main pour tester : 0.5, 1, 2
+
+function resize() {
+    cvs.style.width = innerWidth + "px";
+    cvs.style.height = innerHeight + "px";
+    cvs.width = Math.floor(innerWidth * dpr);
+    cvs.height = Math.floor(innerHeight * dpr);
+}
+addEventListener("resize", resize);
+resize();
+
+let prev = 0;       // temps de la frame précédente
+let worst = 0;      // pire écart depuis le dernier affichage
+let slow = 0;       // nombre de frames lentes depuis le dernier affichage
+let frames = 0;
+let lastShow = 0;
+
+function frame(t) {
+    const dt = t - prev;
+    prev = t;
+
+    if (frames > 0) {                 // on ignore le tout premier écart
+        if (dt > worst) worst = dt;
+        if (dt > 20) slow++;          // plus de 20 ms = frame ratée à 60 Hz
+    }
+    frames++;
+
+    // un carré qui bouge, pour voir les saccades à l'œil
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    ctx.fillStyle = "#ddd";
+    ctx.fillRect((t / 5) % cvs.width, cvs.height / 2, 40 * dpr, 40 * dpr);
+
+    // affichage une fois par seconde
+    if (t - lastShow > 1000) {
+        perfDiv.textContent =
+            `dpr ${dpr} | canvas ${cvs.width}x${cvs.height} | ` +
+            `pire écart ${worst.toFixed(1)} ms | frames lentes ${slow}`;
+        worst = 0;
+        slow = 0;
+        lastShow = t;
+    }
+    requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+
+    </script>
+</body>
+
+</html>

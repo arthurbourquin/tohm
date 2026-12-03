@@ -37,28 +37,35 @@
 
     <script>
 
-const { floor, abs, sqrt, exp, atan2, atan, cos, sin, hypot, PI } = Math;
-const snap = (v, s) => s * floor(v / 2);
-const _minormax = (a,i,c) =>{let r=i;for(let j=0;j<a.length;j++)r=c(a[j],r)?a[j]:r;return r;}
-const min = (...args) => {return _minormax(args.flat(),Infinity,(x,y)=>x<y);}
-const max = (...args) => {return _minormax(args.flat(),-Infinity,(x,y)=>x>y);}
-const clamp = (v, min_, max_) => {min(max(v, min_), max_);}
+const{floor,abs,sqrt,exp,atan2,atan,cos,sin,hypot,PI,random}=Math;
+
+const rd=(a,b=null)=>b?random()*(b-a)+a:random()*a;
+const rdi=(a,b=null)=>b?floor(random()*(b-a))+a:floor(random()*a);
+
+const snap=(v,s)=>s*floor(v/2);
+const _minormax=(a,i,c)=>{let r=i;for(let j=0;j<a.length;j++)r=c(a[j],r)?a[j]:r;return r;}
+const min=(...args)=>_minormax(args.flat(),Infinity,(x,y)=>x<y);
+const max=(...args)=>_minormax(args.flat(),-Infinity,(x,y)=>x>y);
+const clamp=(v, min_, max_)=>min(max(v, min_),max_);
 const mapRange=(v,fm,fM,tm,tM)=>(v-fm)*(tM-tm)/(fM-fm)+tm;
 
+// In place
 function add_(v,v0){v.x+=v0.x;v.y+=v0.y;}
 function sub_(v,v0){v.x-=v0.x;v.y-=v0.y;}
 function mul_(v,v0){v.x*=v0.x;v.y*=v0.y;}
 function div_(v,v0){v.x/=v0.x;v.y/=v0.y;}
 function scl_(v,s){v.x*=s;v.y*=s;}
-const add=(v1,v2)=>({ x: v1.x + v2.x, y: v1.y + v2.y });
-const sub=(v1,v2)=>({ x: v1.x - v2.x, y: v1.y - v2.y });
-const mul=(v1,v2)=>({ x: v1.x * v2.x, y: v1.y * v2.y });
-const div=(v1,v2)=>({ x: v1.x / v2.x, y: v1.y / v2.y });
-const scl=(v,s)  =>({ x: v.x * s,     y: v.y * s });
+function set_(v,r){v.x=r.x;v.y=r.y;};
+
+// return
+const add=(v1,v2)=>({x: v1.x+v2.x, y: v1.y+v2.y });
+const sub=(v1,v2)=>({x: v1.x-v2.x, y: v1.y-v2.y });
+const mul=(v1,v2)=>({x: v1.x*v2.x, y: v1.y*v2.y });
+const div=(v1,v2)=>({x: v1.x/v2.x, y: v1.y/v2.y });
+const scl=(v,s)  =>({x: v.x*s, y: v.y*s });
 const op =(a,b,_op)=>({x: _op(a.x, b.x), y: _op(a.y, b.y)})
 const fn =(v,_fn)  =>({x: _fn(v.x), y: _fn(v.y)})
 
-const set  = (v, r)   => {v.x = r.x; v.y = r.y; };
 
 
 async function main() {
@@ -70,7 +77,7 @@ async function main() {
 
         const wdpr = window.devicePixelRatio;
         let dpr = wdpr < 1 ? 1/2 : wdpr > 1 ? 2 : 1; // starting dpr, 0.5 or 1 or 2
-        const perf = {[dpr]: [0, 0, 0]};     // perf = {dpr value: [slow, ok, fast]}
+        const perf = {[dpr]: [0, 0, 0, 0]};     // perf = {dpr value: [slow, ok, fast]}
         const fcv = cv => cv / dpr;          // from canvas pixels to default/css pixel
         const tcv = css => css * dpr;        // from defaul/css pixel to canvas pixel
         const tcv_ = css => floor(tcv(css)); // from defaul/css pixel to canvas pixel floored
@@ -85,19 +92,23 @@ async function main() {
         let cursor = {x: w / 2, y: h / 2}; // user cursor/pointer/mouse position, default/css pixels
 
         cvs.addEventListener('mousemove', e => {
-            set(cursor, {x: e.offsetX, y: e.offsetY});
+            set_(cursor, {x: e.offsetX, y: e.offsetY});
         });
         cvs.addEventListener('mouseleave', e => {
-            set(cursor, {x: w/2, y: h/2});
+            set_(cursor, {x: w/2, y: h/2});
         });
+
+
+        let redraws = 0;
         async function redraw() {
             [w, h] = [window.innerWidth, window.innerHeight];
             cvs.style.width = w + 'px';
             cvs.style.height = h + 'px';
-            [W, H] = [tcv_(w), tcv_(h)].map(S => clamp(S, 10, 3000));
+            [W, H] = [w, h].map(tcv_).map(S => clamp(S, 10, 3000));
             [cvs.width, cvs.height] = [W, H];
             imageData = ctx.createImageData(W, H);
             data = imageData.data;
+            redraws++;
         }
         window.addEventListener('resize', redraw);
 
@@ -108,7 +119,9 @@ async function main() {
                 this.prevPos = {x: x, y: y};
             }
         }
-        const PART = [new Particle(0, 0)];
+        const PART = [];
+        for(let i = 0; i < 10; i++)
+            PART.push(new Particle(rd(w), rd(h)))
 
 
         const drag = 100; // [0,inf)
@@ -120,7 +133,7 @@ async function main() {
             const d = sub(xy, cursor);
             const dist = hypot(d.x, d.y);
             const alpha = atan2(d.y, d.x) + atan(dist / radius) * 2;
-            const f = dist > radius ? 2 : 0.5;
+            const f = 1;
             const amp = 10000 * f;
             const [x, y] = [cos(alpha) * amp, sin(alpha) * amp];
             return [x, y];
@@ -157,6 +170,15 @@ async function main() {
                 await updateParticle(p, dt);
         }
 
+
+
+        async function dim(f255=1) {
+            f255 = clamp(f255, 0, 255);
+            for(let i = 3; i < data.length; i += 4)
+                data[i] -= f255;
+            ctx.putImageData(imageData, 0, 0);
+        }
+
         async function drawParticle(p) {
             const [a, b, c, d] = [p.prevPos.x, p.prevPos.y, p.pos.x, p.pos.y].map(tcv);
             ctx.beginPath();
@@ -167,7 +189,7 @@ async function main() {
         async function drawParticles(particles) {
             ctx.strokeStyle = "#ddd";
             ctx.globalAlpha = 1;
-            ctx.lineWidth = 5;
+            ctx.lineWidth = tcv(5);
             for(const p of particles)
                 await drawParticle(p);
         }
@@ -176,8 +198,7 @@ async function main() {
             const p = PART[0];
             const [a, b, c, d] = [p.pos.x, p.pos.y, p.vel.x, p.vel.y].map(floor);
             perfDiv.innerHTML =
-                `dt: ${dt}<br>` +
-                `dpr: ${dpr}<br>` +
+                `dt: ${dt}, dpr: ${dpr}, redraws: ${redraws}<br>` +
                 `scores:<br>${Object.entries(perf).map(
                     ([k,v]) => `${k}: ${v}`
                 ).join("<br>")}<br>` +
@@ -186,7 +207,8 @@ async function main() {
             ;
         }
 
-        let pt = performance.now();
+        const START = performance.now();
+        let pt = START;
         let redraw_ = false;
         async function draw() {
             let t = performance.now();
@@ -195,24 +217,43 @@ async function main() {
                 await redraw(); // we don't consider redraw time for perf calculation
 
             const start = performance.now();
+            await dim();
             await updateParticles(PART, dt);
             await drawParticles(PART);
             await stats(dt);
             const elapsed = performance.now() - start;
 
-            if(elapsed > 14) {
-                perf[dpr][0]++; // too slow
-                dpr /= 2;
-                redraw_ = true;
+            let runScore = null;
+            if(elapsed > 10) {
+                perf[dpr][0]++; // overwhelmed
+                runScore = -1;
             } else if (elapsed < 5 && dpr < wdpr) {
-                perf[dpr][2]++; // too fast
-                dpr *= 2;
-                redraw_ = true;
+                perf[dpr][2]++; // lazzy
+                runScore = 1;
             } else {
                 perf[dpr][1]++; // good
-                redraw_ = false;
+                runScore = 0;
             }
-            if(!perf[dpr]) perf[dpr] = [0, 0, 0];
+            const [s, g, f, _s] = perf[dpr];
+            perf[dpr][3] = 1 - (s+f) / (g+s+f); // success rate
+            if(runScore === 0) {
+                redraw_ = false;
+            } else {
+                if(runScore === -1 && !perf[dpr/2]) perf[dpr/2] = [0, 0, 0, 0];
+                if(runScore ===  1 && !perf[dpr*2]) perf[dpr*2] = [0, 0, 0, 0];
+                const newDpr = Object.entries(perf).reduce(
+                    (best, [dpr, [s, g, f, score]]) =>
+                            score > best.score ? {dpr, score} : best,
+                        {dpr: null, score: -Infinity}
+                    ).dpr;
+                if(newDpr === dpr) {
+                    redraw_ = false;
+                } else {
+                    console.log(dpr, "to", newDpr)
+                    dpr = newDpr;
+                    redraw_ = true;
+                }
+            }
             pt = t;
             requestAnimationFrame(draw);
         }
