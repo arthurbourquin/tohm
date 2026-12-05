@@ -44,28 +44,7 @@ const ctx = cvs.getContext("2d");
 
 let fakePerf = 1;
 let fakeLoad = 1;
-const KEYS = new Set();
-window.addEventListener("keydown", e => {
-    if(!KEYSKEYS.has(e.key))
-        perfDiv.innerHTML += e.key;
-    else
-        console.log("on l'a déjà...")
-    console.log(e.key)
-});
-const KEYSKEYS = new Set([
-    "Enter", "Escape", "Backspace", "Delete", "Tab", "Space", "Insert", "Clear",
-    "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",,
-    "Home", "End", "PageUp", "PageDown",
-    "Shift", "Control", "Alt", "Meta",
-    "CapsLock", "NumLock", "ScrollLock",
-    "a", "b", "c",
-    "F2", "F4", "F4",
-    "0", "1", "2", "3",
-    "AudioVolumeUp", "AudioVolumeDown", "AudioVolumeMute",
-    "MediaPlayPause", "MediaStop", "MediaTrackNext", "MediaTrackPrevious",
-    "BrowserBack", "BrowserForward", "BrowserRefresh",
-    "LaunchMail", "ContextMenu",
-]);
+
 function fakeCompute() {
     const r1 = Math.random();
     const r2 = Math.random() < 0.01;
