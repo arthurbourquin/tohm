@@ -35,11 +35,12 @@
         <script>
 
 
-let str = "";
-window.addEventListener("keydown", e => {
-    str += e.key;
-    console.log(str);
-});
+(async () => {
+
+    const r = await fetch("./tohm-works_17.json");
+    const works = await r.json();
+
+})();
 
 
 

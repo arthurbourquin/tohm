@@ -33,19 +33,6 @@ display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start;
 display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px;
 margin: 0 auto;
 }
-.tagButton {
-font-family: "Roboto"; font-size: 12px; font-weight: 600;
-border: none; border-radius: 99px;
-padding: 2px 12px;
-}
-.tagButton[aria-pressed="true"]  {
-color: var(--darkGy); background-color: var(--mgenta); border: 1px solid var(--mgenta); }
-.tagButton[aria-pressed="true"]:hover {
-color: var(--darkGy); background-color: var(--medGry); border: 1px solid var(--medGry); }
-.tagButton[aria-pressed="false"] {
-color: var(--mgenta); background-color: var(--darkGy); border: 1px solid var(--mgenta); }
-.tagButton[aria-pressed="false"]:hover {
-color: var(--medGry); background-color: var(--darkGy); border: 1px solid var(--medGry); }
 
 
 #displaySizeButton_Div {
@@ -53,19 +40,6 @@ display: grid;
 grid-template-columns: repeat(2, 55px);
 gap: 2px;
 }
-.displaySizeBtn {
-font-family: "Roboto"; font-size: 12px; font-weight: 600;
-border: none; border-radius: 5px;
-padding: 3px 0;
-}
-.displaySizeBtn[aria-pressed="true"]  {
-color: var(--darkGy); background-color: var(--lWhite); border: 1px solid var(--lWhite); }
-.displaySizeBtn[aria-pressed="true"]:hover {
-color: var(--darkGy); background-color: var(--medGry); border: 1px solid var(--medGry); }
-.displaySizeBtn[aria-pressed="false"] {
-color: var(--lWhite); background-color: var(--darkGy); border: 1px solid var(--lWhite); }
-.displaySizeBtn[aria-pressed="false"]:hover {
-color: var(--medGry); background-color: var(--darkGy); border: 1px solid var(--medGry); }
 
 
 </style>
@@ -84,19 +58,19 @@ color: var(--medGry); background-color: var(--darkGy); border: 1px solid var(--m
 
 
 async function main() {
-    async function plog(msg) {console.log(msg, performance.now());}
+
+    const C = {
+        YELLOW: "#ffc300", MAGENTA: "#ea498b",
+        DARKGREY: "#222", LOWGREY: "#666", MEDIUMGREY: "#999", LOWWHITE: "#ddd"
+    };
 
 
-    //========//========//========//========//========//========//========//========
     // MARK: Fetch
-    //========//========//========//========//========//========//========//========
-    await plog("fetch");
     const r = await fetch("http://www.arthurbourquin.ch/TohmWorks.json", {cache: "no-store"});
-    if(!r) throw new Error(`Tohm Works file load failed: ${r.status}`);
-    const TohmWorks = await r.json();
-    await plog("fetch done");
+    if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
+    const PROJECTS = await r.json();
 
-    for(const p of TohmWorks)
+    for(const p of PROJECTS)
         for(const l of p.links) {
             l.thumbnail = null;
             l.iframe = null;
@@ -104,38 +78,11 @@ async function main() {
 
 
 
-
-
-    
-
-
-
-
     //========//========//========//========//========//========//========//========
-    // MARK: Utils
+    // MARK: HELPERS
     //========//========//========//========//========//========//========//========
 
-    const C = {
-        YELLOW: "#ffc300", MAGENTA: "#ea498b",
-        DARKGREY: "#222", LOWGREY: "#666", MEDIUMGREY: "#999", LOWWHITE: "#ddd"
-    };
-
-    const CTRL = { // filled with buttons later
-        content: {
-            courtMetrage: {cat: "Court-métrage", tags: ["shortmovie", "videoclip", "fiction"]},
-            commande : {cat: "Commande", tags: ["commercial"]},
-            animation: {cat: "Animation", tags: ["motiondesign", "animation", "2d", "3d", "illustration"]},
-            shooting: {cat: "Prise de vue réelle", tags: ["shooting"]},
-            vfx: {cat: "Effets numériques", tags: ["vfx"]},
-            other: {cat: "Autre", tags: ["documentary", "serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie"]}
-        },
-        size: {
-            tiny: {name: "mini"},
-            small: {name: "petit"},
-            medium: {name: "moyen"},
-            big: {name: "grand"}
-        }
-    };
+    // html
 
     async function e(name, innerHTML="", parent=document.body, style={}) {
         const elm = document.createElement(name);
@@ -144,6 +91,41 @@ async function main() {
         if(parent) parent.appendChild(elm);
         return elm;
     };
+
+    async function getBtnStyle(mode, category) {
+        let col, bg, bor;
+        if(category === "tags") {
+            if(mode === "inactive") {
+                col = C.MEDIUMGREY; bg = C.DARKGREY;   bor = C.LOWGREY;
+            } else if(mode === "active") {
+                col = C.DARKGREY;   bg = C.MAGENTA;    bor = C.DARKGREY;
+            } else if(mode === "active:hover") {
+                col = C.DARKGREY;   bg = C.MEDIUMGREY; bor = C.MAGENTA;
+            } else if(mode === "inactive:hover") {
+                col = C.DARKGREY;   bg = C.MEDIUMGREY; bor = C.MEDIUMGREY;
+            } else {
+                col = "red";        bg = "#000";       bor = "red";
+            }
+        } else if(category === "layout") {
+            if(mode === "inactive") {
+                col = C.MEDIUMGREY; bg = C.DARKGREY;   bor = C.MEDIUMGREY;
+            } else if(mode === "active") {
+                col = C.DARKGREY;   bg = C.LOWWHITE;   bor = C.DARKGREY;
+            } else if(mode === "active:hover") {
+                col = C.DARKGREY;   bg = C.MEDIUMGREY; bor = C.DARKGREY;
+            } else if(mode === "inactive:hover") {
+                col = C.MEDIUMGREY; bg = C.DARKGREY;   bor = C.MEDIUMGREY;
+            } else {
+                col = "red";        bg = "#000";       bor = "red";
+            }
+        } else {
+                col = "red";        bg = "#000";       bor = "red";
+        }
+        return {color: col, backgroundColor: bg, border: `1px solid ${bor}`}
+    }
+
+
+    // thumbnails
 
     async function getYoutubeThumbnail(url) {
         const id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
@@ -157,36 +139,43 @@ async function main() {
         });
         return img.naturalWidth ? img : null;
     }
-    const [W, H] = [300, 200];
-    const IMGCACA = (async () => {
-        const img = await new Promise(async (resolve, reject) => {
-            const img_ = await e("img", "", null)
-            img_.src = "https://www.arthurbourquin.ch/OuaisLesMedias/reel.png";
-            img_.onload = resolve(img_);
-            img_.onerror = resolve(null);
-        })
-        const cvs = document.createElement("canvas");
-        cvs.width = W; cvs.height = H;
-        const ctx = cvs.getContext("2d");
-        if(img) {
-            ctx.fillStyle = "#000";
-            ctx.drawImage(img, W/2 - img.width/2, H/2 - img.height/2);
-        } else {
-            ctx.fillStyle = "#333";
-            ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = "#ddd";
-            ctx.font = "300 12px 'Arial'";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("Pas d'aperçu dispo...", W/2, H/2);
+
+    let videoPicto = null;
+
+    async function createVideoPicto() {
+        const [W, H] = [300, 200];
+        if(videoPicto === null) {
+            const img = await new Promise(async (resolve, reject) => {
+                const img_ = await e("img", "", null)
+                img_.onload = () => resolve(img_);
+                img_.onerror = () => resolve(null);
+                img_.src = "https://www.arthurbourquin.ch/OuaisLesMedias/reel.png";
+            })
+            const cvs = document.createElement("canvas");
+            cvs.width = W; cvs.height = H;
+            const ctx = cvs.getContext("2d");
+            if(img) {
+                ctx.fillStyle = "#000";
+                ctx.drawImage(img, W/2 - img.width/2, H/2 - img.height/2);
+            } else {
+                ctx.fillStyle = "#333";
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = "#ddd";
+                ctx.font = "300 12px 'Arial'";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("Pas d'aperçu dispo...", W/2, H/2);
+            }
+            videoPicto = cvs;
         }
+        const cvs = document.createElement("canvas");
+        [cvs.width, cvs.height] = [W, H];
+        const ctx = cvs.getContext("2d");
+        ctx.drawImage(videoPicto, 0, 0);
         return cvs;
-    })();
+    };
 
-
-
-
-    // MARK: Embed
+    // MARK: Embeddings
 
     async function embedYouTube(youtubeId) {
         try {
@@ -242,20 +231,72 @@ async function main() {
 
 
     //========//========//========//========//========//========//========//========
-    // MARK: Tags
+    // MARK: CATEGORIES
     //========//========//========//========//========//========//========//========
+
+    const CATEGORIES = {
+        courtMetrage: {
+            cat: "Court-métrage", btn: null, active: false,
+            tags: ["shortmovie", "videoclip", "fiction"],
+        },
+        commande : {
+            cat: "Commande", btn: null, active: true, // default active
+            tags: ["commercial"],
+        },
+        animation: {
+            cat: "Animation", btn: null, active: false,
+            tags: ["motiondesign", "animation", "2d", "3d", "illustration"],
+        },
+        shooting: {
+            cat: "Prise de vue réelle", btn: null, active: false,
+            tags: ["shooting", "liveaction"],
+        },
+        vfx: {
+            cat: "Effets numériques", btn: null, active: false,
+            tags: ["vfx"],
+        },
+        other: {
+            cat: "Autre", btn: null, active: false,
+            tags: ["documentary", "serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie"],
+
+        }
+    };
 
     const tagButtons_Div = document.getElementById("tagButtons_Div");
-    tagButtons_Div.id = "tagButtons_Div";
-    for(const [key, {cat, tags}] of Object.entries(CTRL.content)) {
-        const btn = await e("button", cat, tagButtons_Div);
-        CTRL.content[key].btn = btn;
-        btn.className = "tagButton";
-        btn.setAttribute("aria-pressed", "false");
-        btn.addEventListener("click", () => {
-            v = btn.getAttribute("aria-pressed") !== "true";
-            btn.setAttribute("aria-pressed", String(v));
-            buildVideoGrid("debug");
+
+    for(const [k, v] of Object.entries(CATEGORIES)) {
+        const btn = await e("button", v.cat, tagButtons_Div, {
+            fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
+            border: "none", borderRadius: "99px",
+            padding: "2px 12px"
+        });
+        if(v.active)
+            Object.assign(btn.style, await getBtnStyle("active", "tags"));
+        else
+            Object.assign(btn.style, await getBtnStyle("inactive", "tags"));
+        CATEGORIES[k].btn = btn;
+    }
+
+    for(const [k, v] of Object.entries(CATEGORIES)) {
+        v.btn.addEventListener("click", async () => {
+            v.active = !v.active;
+            if(v.active)
+                Object.assign(v.btn.style, await getBtnStyle("active", "tags"));
+            else
+                Object.assign(v.btn.style, await getBtnStyle("inactive", "tags"));
+            await display();
+        });
+        v.btn.addEventListener("mouseenter", async () => {
+            if(v.active)
+                Object.assign(v.btn.style, await getBtnStyle("active:hover", "tags"));
+            else
+                Object.assign(v.btn.style, await getBtnStyle("inactive:hover", "tags"));
+        });
+        v.btn.addEventListener("mouseleave", async () => {
+            if(v.active)
+                Object.assign(v.btn.style, await getBtnStyle("active", "tags"));
+            else
+                Object.assign(v.btn.style, await getBtnStyle("inactive", "tags"));
         });
     }
 
@@ -269,118 +310,71 @@ async function main() {
 
 
     //========//========//========//========//========//========//========//========
-    // MARK: Display Size buttons
+    // MARK: LAYOUTS
     //========//========//========//========//========//========//========//========
 
-    const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
-    for(const mode of Object.keys(CTRL.size)) {
-        const btn = await e("button", CTRL.size[mode].name, displaySizeButton_Div);
-        CTRL.size[mode].btn = btn;
-        btn.className = "displaySizeBtn";
-        btn.setAttribute("aria-pressed", "false");
-        btn.addEventListener("click", async () => {
-            if(btn.getAttribute("aria-pressed") !== "true") { // already set
-                for(const mode2 of Object.keys(CTRL.size))
-                    CTRL.size[mode2].btn.setAttribute("aria-pressed", String(mode === mode2));
-                await buildVideoGrid(mode);
-            }
-        });
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-    //========//========//========//========//========//========//========//========
-    // MARK: Video Grid
-    //========//========//========//========//========//========//========//========
-
-    const videoGrid_Div = document.getElementById("videoGrid_Div");
-
-    // MARK: debug
-
-    async function buildProjectBlocDebug(showTags) {
-        return await buildProjectBlocMedium(showTags);
-    }
-
-    // MARK: tiny
-
-    async function buildProjectBlocTiny(showTags) {
-        const grid = await e("div", "", null, {
-            display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
-        });
-        for(const p of TohmWorks) {
-            if(p.title === "Template") continue;
-            if(p.tags.some(t => showTags.has(t))) {
-                const title = await e("span", p.title, grid, {
+    const LAYOUTS = {
+        // MARK: Tiny
+        "mini": {
+            active: false,
+            containerStyle: {
+                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
+            },
+            createVideoBloc: async p => {
+                const videoBloc = document.createElement("span");
+                const title = await e("span", p.title, videoBloc, {
                     fontWeight: "600"
                 });
                 for(let i=0;i<p.links.length;i++) {
-                    const a = await e("a", "lien " + i, grid, {
+                    const a = await e("a", "lien " + i, videoBloc, {
                         color: C.MAGENTA
                     });
                     a.href = p.links[i].url
                 }
+                return videoBloc;
             }
-        }
-        return grid;
-    }
-
-    // MARK: small
-
-    async function buildProjectBlocSmall(showTags) {
-        const [W, H] = [150, 80];
-        const grid = await e("div", "", null, {
-            display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
-        });
-        for(const p of TohmWorks) {
-            if(p.title === "Template") continue;
-            if(p.tags.some(t => showTags.has(t))) {
-                const ctn = await e("span", "", grid, {
+        },
+        // MARK: Small
+        "petit": {
+            active: false,
+            containerStyle: {
+                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
+            },
+            createVideoBloc: async p => {
+                const [W, H] = [150, 100];
+                const videoBloc = await e("span", "", null, {
                     display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "3px",
                     width: `${W}px`
                 });
-                const title = await e("span", p.title, ctn, {
+                const title = await e("span", p.title, videoBloc, {
                     display: "flex", alignItems: "flex-end",
                     fontSize: "12px", height: "40px",
                 });
-                const video = await e("div", "", ctn, {
+                const video = await e("div", "", videoBloc, {
                     width: `${W}px`, height: `${H}px`, backgroundColor: "seagreen"
                 })
                 if(p.client)
-                    await e("span", p.client, ctn, {
+                    await e("span", p.client, videoBloc, {
                         textAlign: "right", color: C.MAGENTA,
                         fontFamily: "Roboto", fontWeight: "400", fontSize: "10px"
                     });
+                return videoBloc;
             }
-        }
-        return grid;
-    }
-
-    // MARK: medium
-
-    async function buildProjectBlocMedium(showTags) {
-        const [W, H] = [350, 200];
-        const grid = await e("div", "", null, {
-            display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "80px 40px",
-            justifyContent: "center",
-        });
-        for(const p of TohmWorks) {
-            if(p.title === "Template") continue;
-            if(p.tags.some(t => showTags.has(t))) {
-                const ctn = await e("div", "", grid, {
+        },
+        // MARK: Meduim
+        "moyen": {
+            active: true, // default active
+            containerStyle: {
+                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "80px 40px",
+                justifyContent: "center",
+            },
+            createVideoBloc: async p => {
+                const [W, H] = [400, 200];
+                const videoBloc = await e("div", "", null, {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
                 });
 
-                const header = await e("div", "", ctn, {
+                const header = await e("div", "", videoBloc, {
                     display: "flex", flexDirection: "row", alignItems: "baseline", gap: "10px"
                 });
                 const title = await e("h3", p.title, header, {
@@ -394,39 +388,47 @@ async function main() {
                         fontFamily: "Roboto Slab", fontWeight: "700", fontSize: "12px",
                         color: "#fff", backgroundColor: C.MAGENTA,
                         borderRadius: "4px",
-                        width: "fitContent",
+                        width: "fit-content",
                         padding: "3px 7px",
                         marginLeft: "auto"
                     });
                 }
 
-                let videoDiv = await e("div", "", ctn, {
+                const link = p.links[0];
+                let videoElm;
+                if(link.iframe) {
+                    videoElm = link.iframe;
+                } else {
+                    if(link.thumbnail) {
+                        videoElm = link.thumbnail;
+                    } else {
+                        videoElm =
+                            (link.url
+                                ? await getYoutubeThumbnail(link.url)
+                                : null)
+                            ?? await createVideoPicto();
+                        const thumbnail = videoElm;
+                        thumbnail.addEventListener("mouseenter", async () => {
+                            const iframe = await embedViedo(link.url);
+                            if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
+                            [iframe.width, iframe.height] = [W, H];
+                            link.iframe = iframe;
+                            thumbnail.replaceWith(iframe);
+                        });
+                        link.thumbnail = videoElm;
+                    }
+                }
+                Object.assign(videoElm.style, {
                     width: `${W}px`, height: `${H}px`,
                     backgroundColor: "#444"
                 });
-                if(!p.links[0].iframe) {
-                    if(!p.links[0].thumbnail) {
-                        const thumbnail = p.links?.[0]?.url ? await getYoutubeThumbnail(p.links[0].url) : null;
-                        videoDiv.appendChild(thumbnail);
-                        thumbnail.addEventListener("mouseenter", async () => {
-                            p.links[0].iframe = await embedViedo(p.links[0].url);
-                            videoDiv.innerHTML = "";
-                            videoDiv.appendChild(p.links[0].iframe);
-                        });
-                        p.links[0].thumbnail = thumbnail;
-                    } else {
-                        videoDiv.appendChild(p.links[0].thumbnail)
-                    }
-                } else {
-                    videoDiv.appendChild(p.links[0].iframe);
-                }
+                videoBloc.appendChild(videoElm);
 
-
-                const desc = await e("span", p.description, ctn, {
+                const desc = await e("span", p.description, videoBloc, {
                     fontFamily: "Roboto", fontSize: "14px"
                 });
 
-                const people = await e("span", "", ctn, {
+                const people = await e("span", "", videoBloc, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "2px",
                     fontSize: "10px", fontFamily: "Roboto"
                 });
@@ -449,7 +451,7 @@ async function main() {
                         people.innerHTML += "&nbsp;"
                 }
 
-                const tags = await e("div", "", ctn, {
+                const tags = await e("div", "", videoBloc, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "3px"
                 });
                 for(const t of p.tags) {
@@ -460,37 +462,31 @@ async function main() {
                         borderRadius: "10px",
                     });
                 }
+                return videoBloc;
             }
-        }
-
-        return grid;
-    }
-
-    // MARK: big
-
-    async function buildProjectBlocBig(showTags) {
-        const [W, H] = [1200, 800];
-        const grid = await e("div", "", null, {
-            display: "flex", flexDirection: "colums", flexWrap: "wrap", gap: "80px 40px",
-            justifyContent: "center",
-        });
-        for(const p of TohmWorks) {
-            if(p.title === "Template") continue;
-            if(p.tags.some(t => showTags.has(t))) {
-                const ctn = await e("div", "", grid, {
-                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px",
-                    fontSize: "14px"
+        },
+        // MARK: Big
+        "grand": {
+            active: false,
+            containerStyle: {
+                display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "80px 40px",
+                justifyContent: "center",
+            },
+            createVideoBloc: async p => {
+                const [W, H] = [1200, 800];
+                const videoBloc = await e("div", "", null, {
+                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
                 });
 
                 const img = p.links?.[0]?.url ? await getYoutubeThumbnail(p.links[0].url) : null;
-                const cvs = await e("canvas", "", ctn);
+                const cvs = await e("canvas", "", videoBloc);
                 cvs.className = "video";
                 cvs.width = W;
                 cvs.height = H;
                 const ctx = cvs.getContext("2d");
-                ctx.drawImage(img ? img : IMGCACA, 0, 0, W, H);
+                ctx.drawImage(img ? img : await createVideoPicto(), 0, 0, W, H);
 
-                const texts = await e("div", "", ctn, {
+                const texts = await e("div", "", videoBloc, {
                     display: "flex", flexDirection: "row",
                     alignItems: "baseline"
                 });
@@ -503,7 +499,7 @@ async function main() {
                     fontFamily: "Roboto", fontWeight: "200", fontSize: "20px",
                     margin: "0 15px 0 0"
                 });
-                if(p.client !== null) {
+                if(p.client) {
                     const client = await e("span", p.client, texts, {
                         fontFamily: "Roboto Slab", fontWeight: "700",
                         color: "#fff", backgroundColor: C.MAGENTA,
@@ -556,36 +552,111 @@ async function main() {
                         borderRadius: "10px",
                     });
                 }
+                return videoBloc;
             }
         }
+    };
 
-        return grid;
+    const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
+
+    const videoGrid_Div = document.getElementById("videoGrid_Div");
+
+    for(const [k, v] of Object.entries(LAYOUTS)) {
+        v.btn = await e("button", k, displaySizeButton_Div, {
+            fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
+            border: "none", borderRadius: "5px",
+            padding: "3px 0",
+        });
+        if(v.active)
+            Object.assign(v.btn.style, await getBtnStyle("active", "layout"))
+        else
+            Object.assign(v.btn.style, await getBtnStyle("inactive", "layout"))
+        v.div = await e("div", "", videoGrid_Div, v.containerStyle);
+        v.div.style.display = "none";
+    }
+
+    for(const [k, v] of Object.entries(LAYOUTS)) {
+        v.btn.addEventListener("click", async () => {
+            v.active = true;
+            Object.assign(v.btn.style, await getBtnStyle(
+                "active", "layout"
+            ));
+            for(const [k2, v2] of Object.entries(LAYOUTS)) {
+                if(k !== k2) {
+                    v2.active = false;
+                    Object.assign(v2.btn.style, await getBtnStyle(
+                        "inactive", "layout"
+                    ));
+                }
+            }
+            await display(k);
+        });
+        v.btn.addEventListener("mouseenter", async () => {
+            Object.assign(v.btn.style, await getBtnStyle(
+                LAYOUTS[k].active ? "active:hover" : "inactive:hover",
+                "layout"
+            ))
+        });
+        v.btn.addEventListener("mouseleave", async () => {
+            Object.assign(v.btn.style, await getBtnStyle(
+                LAYOUTS[k].active ? "active" : "inactive",
+                "layout"
+            ))
+        });
+    }
+
+    async function disableButtons() {
+        for(const v of Object.values(CATEGORIES))
+            v.btn.disabled = true;
+        for(const v of Object.values(LAYOUTS))
+            v.btn.disabled = true;
+    }
+    async function enableButtons() {
+        for(const v of Object.values(CATEGORIES))
+            v.btn.disabled = false;
+        for(const v of Object.values(LAYOUTS))
+            v.btn.disabled = false;
     }
 
 
-    const videoGridContainer = await e("div", "", videoGrid_Div);
-
-    async function buildVideoGrid(mode="medium") {
-        const showTags = new Set(
-            Object.values(CTRL.content)
-                .filter(t => t.btn.getAttribute("aria-pressed") === "true")
-                .flatMap(t => t.tags)
-        );
-        let grid =
-            CTRL.size.tiny.btn.getAttribute("aria-pressed") === "true" ? await buildProjectBlocTiny(showTags) :
-            CTRL.size.small.btn.getAttribute("aria-pressed") === "true"  ? await buildProjectBlocSmall(showTags) :
-            CTRL.size.medium.btn.getAttribute("aria-pressed") === "true" ? await buildProjectBlocMedium(showTags) :
-            CTRL.size.big.btn.getAttribute("aria-pressed") === "true"  ? await buildProjectBlocBig(showTags) :
-            await buildProjectBlocDebug(showTags)
-        videoGridContainer.innerHTML = "";
-        videoGridContainer.appendChild(grid);
+    async function display(layout=null) {
+        await disableButtons();
+        try {
+            if(layout === null)
+                layout = Object.keys(LAYOUTS).find(k => LAYOUTS[k].active);
+            if(layout === undefined)
+                layout = Object.keys(LAYOUTS)[0];
+            if(!Object.keys(LAYOUTS).includes(layout))
+                throw new SyntaxError(`${layout} not in ${Object.keys(LAYOUTS).join(",")}`)
+            for(const [k, v] of Object.entries(LAYOUTS)) {
+                const disp = k === layout ? "flex" : "none";
+                v.div.style.display = disp;
+            }
+            const tags = new Set();
+            for(const cat of Object.values(CATEGORIES))
+                if(cat.active)
+                    for(const t of cat.tags)
+                        tags.add(t);
+            for(const p of PROJECTS) {
+                if(p.tags.some(t => tags.has(t))) {
+                    if(!p.layouts)
+                        p.layouts = {};
+                    if(!p.layouts[layout]) {
+                        p.layouts[layout] = await LAYOUTS[layout].createVideoBloc(p);
+                        LAYOUTS[layout].div.appendChild(p.layouts[layout]);
+                    }
+                    p.layouts[layout].style.display = "flex";
+                } else {
+                    if(p.layouts && p.layouts[layout])
+                        p.layouts[layout].style.display = "none";
+                }
+            }
+        } finally {
+            await enableButtons();
+        }
     }
 
-    // custom setup for landing
-    CTRL.content.commande.btn.dispatchEvent(new Event("click"));
-    CTRL.size.medium.btn.dispatchEvent(new Event("click"));
-
-    await buildVideoGrid("large");
+    await display();
 
 }
 main();
