@@ -55,7 +55,7 @@ gap: 2px;
         <script>
 
 
-console.log(window.innerWidth)
+
 
 
 async function main() {
@@ -67,7 +67,7 @@ async function main() {
 
 
     // MARK: Fetch
-    const r = await fetch("./tohm-works_17.json", {cache: "no-store"});
+    const r = await fetch("./tohm-works.json", {cache: "no-store"});
     if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
     const PROJECTS = await r.json();
 
@@ -128,10 +128,81 @@ async function main() {
 
     // thumbnails
 
+    function createThumbnail(url, W, H) {
+        const cvs = document.createElement("canvas");
+        [cvs.width, cvs.height] = [W, H];
+        const ctx = cvs.getContext("2d");
+
+        let src;
+        if(url.includes("youtube") || url.includes("youtu.be")) {
+            id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
+            src = `https://img.youtube.com/vi/${id}/default.jpg`; // smallest/fastest
+        } else if(url.includes("vimeo")) {
+            id = "ouais";
+            src = `vimeo.com/monimagec'est${id}`; // smallest/fastest
+        } else {
+            src = null;
+        }
+        if(src === null) {
+            ctx.fillStyle = "#333";
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = "#ddd";
+            ctx.font = "300 12px 'Arial'";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("Pas d'aperçu disponible", W/2, H/2);
+        } else {
+            const img = new Image();
+            img.crossOrigin = "crossOrigin";
+            img.src = src;
+            await new Promise(resolve => {
+                img.onload = resolve;
+                img.onerror = resolve;
+            });
+            const cvs2 = new OffscreenCanvas(img.width, img.height);
+            const ctx2 = cvs2.getContext("2d");
+            const u32 = ([_24,_16,_8,_0]) => _24<<24 | _16<<16 | _8<<8 | _0;
+            const u8 = (u32,littleEndian=true) => {littleEndian
+                const a =  u32 & 0xFF;
+                const b = (u32 & 0xFF00) >>> 8;
+                const c = (u32 & 0xFF0000) >>> 16;
+                const d = (u32 & 0xFF000000) >>> 24;
+                return littleEndian ? [d,c,b,a] : [a,b,c,d];
+            }
+            const buf32 = new Uint32Array(ctx2.getImageData(0, 0, W, H).data);
+            const colors = {};
+            for(let i = 0; i < buf32.length; i++) {
+                const rgba = u8(buf32[i]).map(v => v / 4); // snap/round value
+                const id = u32(rgba);
+                if(!color[id])
+                    colors[id] = 0;
+                colors[id]++;
+            }
+            const colSort = Object.entries(colors).sort((p1, p2) => p1[1] - p1[1]);
+            const col3 = [colSort[0][0], 0, 0];
+            let h = 0;
+            for(let i = 0; i < buf32.length; i++) {
+                const [ar, ag, ab] = [h[0] & 0xFF, (h[0] & 0xFF00) >>> 8, (h[0] & 0xFF0000) >>> 16];
+                const [br, bg, bb] = [h[1] & 0xFF, (h[1] & 0xFF00) >>> 8, (h[1] & 0xFF0000) >>> 16];
+                const [vr, vg, vb] = [ar - br, ag - bg, ab - bb];
+                const d2 = vr*vr + vg*vg +vb*vb;
+                if(d2 > 128) {
+                    col3[++h] = buf32
+                }
+            }
+
+        }
+
+
+        if (!id) return null;
+        return new Promise(le canvas si si c'est déjà dessiné sinon une promesse que ce sera fait SVP);
+    }
+
     async function getYoutubeThumbnail(url) {
         const id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
         if (!id) return null;
         const img = new Image();
+        img.crossOrigin = "crossOrigin";
         img.src = `https://img.youtube.com/vi/${id}/default.jpg`;
         // default 120×90, mqdefault 320×180, hqdefault 480×360, sddefault 640×480
         await new Promise(resolve => {
@@ -320,7 +391,7 @@ async function main() {
     // MARK: LAYOUTS
     //========//========//========//========//========//========//========//========
 
-    const LAYOUTS = {
+    const LAYOUTS = { // Base, filled later with more
         // MARK: Tiny
         "mini": {
             active: false,
