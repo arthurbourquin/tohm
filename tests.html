@@ -36,34 +36,8 @@
 
         <script>
 
-
-const perfDiv = document.getElementById("perf");
-const cvs = document.createElement("canvas");
-document.body.appendChild(cvs);
-const ctx = cvs.getContext("2d");
-
-let fakePerf = 1;
-let fakeLoad = 1;
-
-function fakeCompute() {
-    const r1 = Math.random();
-    const r2 = Math.random() < 0.01;
-    const dur = (r1 + r2 + fakeLoad) / fakePerf;
-    return new Promise(resolve => setTimeout(resolve, dur));
-}
-
-let t = performance.now();
-async function compute(t) {
-
-    t = performance.now();
-    await fakeCompute()
-    const dt = performance.now() - t;
-
-
-
-    requestAnimationFrame(compute);
-}
-requestAnimationFrame(compute);
+const a = {b: null};
+console.log(a[null]?.[null])
 
 
         </script>

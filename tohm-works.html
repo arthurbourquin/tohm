@@ -60,7 +60,7 @@ gap: 2px;
 async function main() {
 
     const C = {
-        yellow: "#ffc300", magenta: "#ea498b",
+        yellow: "#ffc300", pink: "#ea498b",
         dark: "#222", darkGrey: "#444", dimGrey: "#666", midGrey: "#999", dimWhite: "#ddd"
     };
 
@@ -105,7 +105,7 @@ async function main() {
     }
 
 
-    // thumbnails
+    // MARK: thumbnails
 
     async function createThumbnail(url, W, H) {
         const cvs = document.createElement("canvas");
@@ -206,62 +206,8 @@ async function main() {
         return cvs;
     }
 
-    async function getYoutubeThumbnail(url) {
-        const id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
-        if (!id) return null;
-        const img = new Image();
-        img.crossOrigin = "crossOrigin";
-        img.src = `https://img.youtube.com/vi/${id}/default.jpg`;
-        // default 120×90, mqdefault 320×180, hqdefault 480×360, sddefault 640×480
-        await new Promise(resolve => {
-            img.onload = resolve;
-            img.onerror = resolve;
-        });
-        return img.naturalWidth ? img : null;
-    }
 
-    let videoPicto = {};
-
-    async function createVideoPicto(W, H) {
-        if(!videoPicto[W]) videoPicto[W] = {};
-        if(!videoPicto[W][H]) {
-            const img = await new Promise(async (resolve, reject) => {
-                const img_ = await e("img", "", null)
-                img_.onload = () => resolve(img_);
-                img_.onerror = () => resolve(null);
-                img_.src = "./img/LogoTohmStudio.png";
-            })
-            const cvs = document.createElement("canvas");
-            cvs.width = W; cvs.height = H;
-            const ctx = cvs.getContext("2d");
-            if(img) {
-                ctx.fillStyle = "fff";
-                ctx.font = "300 12px 'Arial'";
-                ctx.fillText(`${W} x ${H}`, W/2, H/2);
-                const [rW, rH] = [W / img.width, H / img.height];
-                const r = Math.min(rW, rH);
-                const s = 0.3;
-                ctx.scale(r, r);
-                ctx.drawImage(img, 0, 0);
-            } else {
-                ctx.fillStyle = "#333";
-                ctx.fillRect(0, 0, W, H);
-                ctx.fillStyle = "#ddd";
-                ctx.font = "300 12px 'Arial'";
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillText("Pas d'aperçu disponible", W/2, H/2);
-            }
-            videoPicto[W][H] = cvs;
-        }
-        const cvs = document.createElement("canvas");
-        [cvs.width, cvs.height] = [W, H];
-        const ctx = cvs.getContext("2d");
-        ctx.drawImage(videoPicto[W][H], 0, 0);
-        return cvs;
-    };
-
-    // MARK: Embeddings
+    // MARK: iframes
 
     async function embedYouTube(youtubeId) {
         try {
@@ -402,7 +348,7 @@ async function main() {
             containerStyle: {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
             },
-            createVideoBloc: async p => {
+            createVideoBloc: async (p, layout) => {
                 const videoBloc = document.createElement("span");
                 const title = await e("span", p.title, videoBloc, {
                     fontWeight: "600"
@@ -422,7 +368,7 @@ async function main() {
             containerStyle: {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
             },
-            createVideoBloc: async p => {
+            createVideoBloc: async (p, layout) => {
                 const [W, H] = [150, 100];
                 const videoBloc = await e("span", "", null, {
                     display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "3px",
@@ -432,12 +378,34 @@ async function main() {
                     display: "flex", alignItems: "flex-end",
                     fontSize: "12px", height: "40px",
                 });
-                const video = await e("div", "", videoBloc, {
-                    width: `${W}px`, height: `${H}px`, backgroundColor: "seagreen"
-                })
-                if(p.client)
+                let videoElm;
+                if(!p.links) p.links = [];
+                if(p.links.length === 0) p.links.push({url: null, description: null, host: null});
+                const link = p.links[0]; // only displayed link (others placed in a href)
+                if(!link[layout]) link[layout] = {};
+                if(link[layout].iframe) {
+                    videoElm = link[layout].iframe;
+                } else if(link[layout].thumbnail) {
+                    videoElm = link[layout].thumbnail;
+                } else {
+                    videoElm = await createThumbnail(link.url, W, H);
+                    const thumbnail = videoElm;
+                    thumbnail.addEventListener("mouseenter", async () => {
+                        const iframe = await embedViedo(link.url);
+                        if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
+                        [iframe.width, iframe.height] = [W, H]; // pas style, width et height "directs"
+                        link[layout].iframe = iframe;
+                        thumbnail.replaceWith(iframe);
+                    });
+                    link[layout].thumbnail = videoElm;
+                }
+                Object.assign(videoElm.style, {
+                    width: `${W}px`, height: `${H}px`,
+                    backgroundColor: "#444"
+                });
+                videoBloc.appendChild(videoElm);                if(p.client)
                     await e("span", p.client, videoBloc, {
-                        textAlign: "right", color: C.yellow,
+                        textAlign: "right", color: C.pink,
                         fontFamily: "Roboto", fontWeight: "400", fontSize: "10px"
                     });
                 return videoBloc;
@@ -450,7 +418,7 @@ async function main() {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "80px 40px",
                 justifyContent: "center",
             },
-            createVideoBloc: async p => {
+            createVideoBloc: async (p, layout) => {
                 const [W, H] = [350, 200];
                 const videoBloc = await e("div", "", null, {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
@@ -477,7 +445,7 @@ async function main() {
                         textAlign: "center",
                         maxWidth: "25%",
                         fontFamily: "Roboto Slab", fontWeight: "700", fontSize: "12px",
-                        color: "#fff", backgroundColor: C.magenta,
+                        color: "#fff", backgroundColor: C.pink,
                         borderRadius: "4px",
                         padding: "3px 7px",
                     });
@@ -486,11 +454,12 @@ async function main() {
                 let videoElm;
                 if(!p.links) p.links = [];
                 if(p.links.length === 0) p.links.push({url: null, description: null, host: null});
-                const link = p.links[0]; // only displayed link (other in text buttons)
-                if(link.iframe) {
-                    videoElm = link.iframe;
-                } else if(link.thumbnail) {
-                    videoElm = link.thumbnail;
+                const link = p.links[0]; // only displayed link (others placed in a href)
+                if(!link[layout]) link[layout] = {};
+                if(link[layout].iframe) {
+                    videoElm = link[layout].iframe;
+                } else if(link[layout].thumbnail) {
+                    videoElm = link[layout].thumbnail;
                 } else {
                     videoElm = await createThumbnail(link.url, W, H);
                     const thumbnail = videoElm;
@@ -498,10 +467,10 @@ async function main() {
                         const iframe = await embedViedo(link.url);
                         if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
                         [iframe.width, iframe.height] = [W, H]; // pas style, width et height "directs"
-                        link.iframe = iframe;
+                        link[layout].iframe = iframe;
                         thumbnail.replaceWith(iframe);
                     });
-                    link.thumbnail = videoElm;
+                    link[layout].thumbnail = videoElm;
                 }
                 Object.assign(videoElm.style, {
                     width: `${W}px`, height: `${H}px`,
@@ -556,13 +525,12 @@ async function main() {
                     });
                     for(let i = 1; i < p.links.length; i++) {
                         const a = e("a", "vidéo " + (i+1), otherLinks, {
-                            color: C.dark, backgroundColor: C.yellow,
+                            color: C.dark, backgroundColor: C.dimWhite,
                             padding: "1px 10px", borderRadius: "10px"
                         });
                         a.href = p.links[i].url;
                     }
                 }
-
                 return videoBloc;
             }
         },
@@ -573,19 +541,13 @@ async function main() {
                 display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "80px 40px",
                 justifyContent: "center",
             },
-            createVideoBloc: async p => {
+            createVideoBloc: async (p, layout) => {
                 const [W, H] = [1200, 800];
                 const videoBloc = await e("div", "", null, {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
                 });
 
-                const img = p.links?.[0]?.url ? await getYoutubeThumbnail(p.links[0].url) : null;
-                const cvs = await e("canvas", "", videoBloc);
-                cvs.className = "video";
-                cvs.width = W;
-                cvs.height = H;
-                const ctx = cvs.getContext("2d");
-                ctx.drawImage(img ? img : await createVideoPicto(W, H), 0, 0, W, H);
+                const img = await createThumbnail(null, W, H);
 
                 const texts = await e("div", "", videoBloc, {
                     display: "flex", flexDirection: "row",
@@ -659,7 +621,7 @@ async function main() {
     };
 
 
-    // MARK: BUTTONS
+    // MARK: LAYOUTS++
 
     const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
 
@@ -747,14 +709,14 @@ async function main() {
                 && !p.layou?.[layout]
             );
             const missingVideoBlocs = await Promise.all(
-                missingProjectVideoBlocs.map(p => LAYOUTS[layout].createVideoBloc(p))
+                missingProjectVideoBlocs.map(p => LAYOUTS[layout].createVideoBloc(p, layout))
             );
             for(const p of PROJECTS) {
                 if(p.tags.some(t => tags.has(t))) {
                     if(!p.layouts)
                         p.layouts = {};
                     if(!p.layouts[layout]) {
-                        p.layouts[layout] = await LAYOUTS[layout].createVideoBloc(p);
+                        p.layouts[layout] = await LAYOUTS[layout].createVideoBloc(p, layout);
                         LAYOUTS[layout].div.appendChild(p.layouts[layout]);
                     }
                     p.layouts[layout].style.display = "flex";
