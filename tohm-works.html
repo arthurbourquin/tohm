@@ -25,19 +25,18 @@ font-family: Roboto Slab, sans-serif;
 
 
 #control_Div {
-display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start;
+display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: space-between;
+margin-bottom: 20px;
 }
 
 
 #tagButtons_Div {
 display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px;
-margin: 0 auto;
 }
 
 
 #displaySizeButton_Div {
-display: grid;
-grid-template-columns: repeat(2, 55px);
+display: flex; flex-direction: row; flex-wrap: wrap;
 gap: 2px;
 }
 
@@ -61,8 +60,8 @@ gap: 2px;
 async function main() {
 
     const C = {
-        YELLOW: "#ffc300", MAGENTA: "#ea498b",
-        DARKGREY: "#222", LOWGREY: "#666", MEDIUMGREY: "#999", LOWWHITE: "#ddd"
+        yellow: "#ffc300", magenta: "#ea498b",
+        dark: "#222", darkGrey: "#444", dimGrey: "#666", midGrey: "#999", dimWhite: "#ddd"
     };
 
 
@@ -93,57 +92,46 @@ async function main() {
         return elm;
     };
 
-    async function getBtnStyle(mode, category) {
-        let col, bg, bor;
-        if(category === "tags") {
-            if(mode === "inactive") {
-                col = C.MEDIUMGREY; bg = C.DARKGREY;   bor = C.LOWGREY;
-            } else if(mode === "active") {
-                col = C.DARKGREY;   bg = C.MAGENTA;    bor = C.DARKGREY;
-            } else if(mode === "active:hover") {
-                col = C.DARKGREY;   bg = C.MEDIUMGREY; bor = C.MAGENTA;
-            } else if(mode === "inactive:hover") {
-                col = C.DARKGREY;   bg = C.MEDIUMGREY; bor = C.MEDIUMGREY;
-            } else {
-                col = "red";        bg = "#000";       bor = "red";
-            }
-        } else if(category === "layout") {
-            if(mode === "inactive") {
-                col = C.MEDIUMGREY; bg = C.DARKGREY;   bor = C.MEDIUMGREY;
-            } else if(mode === "active") {
-                col = C.DARKGREY;   bg = C.LOWWHITE;   bor = C.DARKGREY;
-            } else if(mode === "active:hover") {
-                col = C.DARKGREY;   bg = C.MEDIUMGREY; bor = C.DARKGREY;
-            } else if(mode === "inactive:hover") {
-                col = C.MEDIUMGREY; bg = C.DARKGREY;   bor = C.MEDIUMGREY;
-            } else {
-                col = "red";        bg = "#000";       bor = "red";
-            }
-        } else {
-                col = "red";        bg = "#000";       bor = "red";
-        }
-        return {color: col, backgroundColor: bg, border: `1px solid ${bor}`}
+    const BTN_STYLES = {
+        "inactive":       [C.midGrey, C.dark,    C.dimGrey],
+        "active":         [C.dark,    C.yellow,  C.dark   ],
+        "active:hover":   [C.dark,    C.midGrey, C.yellow ],
+        "inactive:hover": [C.dark,    C.midGrey, C.midGrey],
+        "error":          ["red",     "#000",    "red"    ],
+    };
+    function getBtnStyle(mode) {
+        const [co, bg, bo] = BTN_STYLES[mode] ?? BTN_STYLES.error;
+        return { color: co, backgroundColor: bg, border: `1px solid ${bo}` };
     }
 
 
     // thumbnails
 
-    function createThumbnail(url, W, H) {
+    async function createThumbnail(url, W, H) {
         const cvs = document.createElement("canvas");
         [cvs.width, cvs.height] = [W, H];
         const ctx = cvs.getContext("2d");
 
-        let src;
-        if(url.includes("youtube") || url.includes("youtu.be")) {
-            id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
-            src = `https://img.youtube.com/vi/${id}/default.jpg`; // smallest/fastest
-        } else if(url.includes("vimeo")) {
-            id = "ouais";
-            src = `vimeo.com/monimagec'est${id}`; // smallest/fastest
-        } else {
-            src = null;
+        let src = null;
+        if(url) {
+            if(url.includes("youtube") || url.includes("youtu.be")) {
+                const id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
+                src = `https://img.youtube.com/vi/${id}/default.jpg`; // smallest/fastest
+            } else if(url.includes("vimeo")) {
+                const id = "ouais";
+                src = `vimeo.com/monimagec'est${id}`; // smallest/fastest
+            } else {
+                src = null;
+            }
         }
-        if(src === null) {
+        const img = !src ? null : await new Promise((resolve, reject) => {
+            const img_ = new Image();
+            img_.crossOrigin = "anonymous";
+            img_.onload = () => resolve(img_);
+            img_.onerror = () => resolve(null);
+            img_.src = src;
+        });
+        if(!src || !img) {
             ctx.fillStyle = "#333";
             ctx.fillRect(0, 0, W, H);
             ctx.fillStyle = "#ddd";
@@ -152,50 +140,70 @@ async function main() {
             ctx.textBaseline = "middle";
             ctx.fillText("Pas d'aperçu disponible", W/2, H/2);
         } else {
-            const img = new Image();
-            img.crossOrigin = "crossOrigin";
-            img.src = src;
-            await new Promise(resolve => {
-                img.onload = resolve;
-                img.onerror = resolve;
-            });
             const cvs2 = new OffscreenCanvas(img.width, img.height);
             const ctx2 = cvs2.getContext("2d");
-            const u32 = ([_24,_16,_8,_0]) => _24<<24 | _16<<16 | _8<<8 | _0;
-            const u8 = (u32,littleEndian=true) => {littleEndian
-                const a =  u32 & 0xFF;
-                const b = (u32 & 0xFF00) >>> 8;
-                const c = (u32 & 0xFF0000) >>> 16;
-                const d = (u32 & 0xFF000000) >>> 24;
-                return littleEndian ? [d,c,b,a] : [a,b,c,d];
+            ctx2.drawImage(img, 0, 0);
+            const u32 = ([a,b,g,r]) => a<<24 | b<<16 | g<<8 | r;
+            const u8 = u => {
+                const a = (u >>> 24) & 0xFF;
+                const b = (u >>> 16) & 0xFF;
+                const g = (u >>> 8) & 0xFF;
+                const r =  u & 0xFF;
+                return [a, b, g, r];
             }
-            const buf32 = new Uint32Array(ctx2.getImageData(0, 0, W, H).data);
+            const hex = ([a,b,g,r]) => "#" + [r,g,b].map(v => v.toString(16).padStart(2, "0")).join("");
+            const buf32 = new Uint32Array(ctx2.getImageData(0, 0, img.width, img.height).data.buffer);
             const colors = {};
             for(let i = 0; i < buf32.length; i++) {
-                const rgba = u8(buf32[i]).map(v => v / 4); // snap/round value
-                const id = u32(rgba);
-                if(!color[id])
+                const [a, b, g, r] = u8(buf32[i]);
+                if(r + g + b < 12) continue; // avoid blacks
+                const id = u32([a, b, g, r]);
+                if(!colors[id])
                     colors[id] = 0;
                 colors[id]++;
             }
-            const colSort = Object.entries(colors).sort((p1, p2) => p1[1] - p1[1]);
-            const col3 = [colSort[0][0], 0, 0];
+            if(Object.keys(colors).length === 0)
+                colors[0] = 0;
+            const colSort =
+                Object.entries(colors)
+                .sort((p1, p2) => p2[1] - p1[1])
+                .map(([color, score]) => color);
+            const selectedColors = [u8(Number(colSort[0]))];
+            const selectedColorCount = 3;
+            const minDistSqr = 50 ** 2;
             let h = 0;
-            for(let i = 0; i < buf32.length; i++) {
-                const [ar, ag, ab] = [h[0] & 0xFF, (h[0] & 0xFF00) >>> 8, (h[0] & 0xFF0000) >>> 16];
-                const [br, bg, bb] = [h[1] & 0xFF, (h[1] & 0xFF00) >>> 8, (h[1] & 0xFF0000) >>> 16];
-                const [vr, vg, vb] = [ar - br, ag - bg, ab - bb];
-                const d2 = vr*vr + vg*vg +vb*vb;
-                if(d2 > 128) {
-                    col3[++h] = buf32
+            const distSqr = ([,b1,g1,r1],[,b2,g2,r2]) => (r1-r2)**2 + (g1-g2)**2 + (b1-b2)**2;
+            for(let i = 0; i < colSort.length; i++) {
+                const cand = u8(Number(colSort[i]));               
+                if(selectedColors.every(elected => distSqr(elected, cand) > minDistSqr)) {
+                    selectedColors.push(cand);
+                    h++;
                 }
+                if(h === selectedColorCount - 1)
+                    break;
             }
-
+            while(selectedColors.length < selectedColorCount)
+                selectedColors.push(selectedColors[0]);
+            let c = 0;
+            ctx.fillStyle = hex(selectedColors[c++]);
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = hex(selectedColors[c++]);
+            const r2 = H/7;
+            ctx.beginPath()
+            ctx.arc(W/2, H/2, r2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = hex(selectedColors[c++]);
+            ctx.beginPath();
+            const he = r2 * 0.55;
+            const wi = he * 0.866;
+            const woff = H/2 * 0.04;
+            ctx.moveTo(W/2 - wi + woff, H/2 - he);
+            ctx.lineTo(W/2 + wi + woff, H/2);
+            ctx.lineTo(W/2 - wi + woff, H/2 + he);
+            ctx.closePath();
+            ctx.fill();
         }
-
-
-        if (!id) return null;
-        return new Promise(le canvas si si c'est déjà dessiné sinon une promesse que ce sera fait SVP);
+        return cvs;
     }
 
     async function getYoutubeThumbnail(url) {
@@ -312,13 +320,14 @@ async function main() {
     // MARK: CATEGORIES
     //========//========//========//========//========//========//========//========
 
+    const _ACTIVE_ = true;
     const CATEGORIES = {
         courtMetrage: {
             cat: "Court-métrage", btn: null, active: false,
             tags: ["shortmovie", "videoclip", "fiction"],
         },
         commande : {
-            cat: "Commande", btn: null, active: true, // default active
+            cat: "Commande", btn: null, active: false,
             tags: ["commercial"],
         },
         animation: {
@@ -327,16 +336,11 @@ async function main() {
         },
         shooting: {
             cat: "Prise de vue réelle", btn: null, active: false,
-            tags: ["shooting", "liveaction"],
-        },
-        vfx: {
-            cat: "Effets numériques", btn: null, active: false,
-            tags: ["vfx"],
+            tags: ["shooting", "liveaction", "vfx"],
         },
         other: {
-            cat: "Autre", btn: null, active: false,
-            tags: ["documentary", "serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie"],
-
+            cat: "Autre", btn: null, active: _ACTIVE_,
+            tags: ["serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie"],
         }
     };
 
@@ -393,7 +397,7 @@ async function main() {
 
     const LAYOUTS = { // Base, filled later with more
         // MARK: Tiny
-        "mini": {
+        "mini": { // the key becomes the button label in UI
             active: false,
             containerStyle: {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
@@ -405,7 +409,7 @@ async function main() {
                 });
                 for(let i=0;i<p.links.length;i++) {
                     const a = await e("a", "lien " + i, videoBloc, {
-                        color: C.MAGENTA
+                        color: C.yellow
                     });
                     a.href = p.links[i].url
                 }
@@ -433,7 +437,7 @@ async function main() {
                 })
                 if(p.client)
                     await e("span", p.client, videoBloc, {
-                        textAlign: "right", color: C.MAGENTA,
+                        textAlign: "right", color: C.yellow,
                         fontFamily: "Roboto", fontWeight: "400", fontSize: "10px"
                     });
                 return videoBloc;
@@ -447,54 +451,57 @@ async function main() {
                 justifyContent: "center",
             },
             createVideoBloc: async p => {
-                const [W, H] = [400, 200];
+                const [W, H] = [350, 200];
                 const videoBloc = await e("div", "", null, {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
                 });
 
                 const header = await e("div", "", videoBloc, {
-                    display: "flex", flexDirection: "row", alignItems: "baseline", gap: "10px"
+                    display: "flex", flexDirection: "row", justifyContent: "space-between",
+                    alignItems: "baseline"
                 });
-                const title = await e("h3", p.title, header, {
-                    margin: "0"
+                const titleYear = await e("div", "", header, {
+                    display: "inline", lineHeight: "20px", maxWidth: "75%",
+                    height: "40px"
+                })
+                const title = await e("h3", p.title, titleYear, {
+                    fontFamily: "Roboto Slab", fontWeight: "600", fontSize: "20px",
+                    display: "inline", marginRight: "7px"
                 });
-                const year = await e("span", p.year, header, {
+                const year = await e("span", p.year, titleYear, {
                     fontFamily: "Roboto", fontWeight: "200", fontSize: "16px"
                 });
                 if(p.client !== null) {
                     const client = await e("span", p.client, header, {
+                        display: "flex", flexDirection: "row", flexWrap: "wrap",
+                        textAlign: "center",
+                        maxWidth: "25%",
                         fontFamily: "Roboto Slab", fontWeight: "700", fontSize: "12px",
-                        color: "#fff", backgroundColor: C.MAGENTA,
+                        color: "#fff", backgroundColor: C.magenta,
                         borderRadius: "4px",
-                        width: "fit-content",
                         padding: "3px 7px",
-                        marginLeft: "auto"
                     });
                 }
 
-                const link = p.links[0];
                 let videoElm;
+                if(!p.links) p.links = [];
+                if(p.links.length === 0) p.links.push({url: null, description: null, host: null});
+                const link = p.links[0]; // only displayed link (other in text buttons)
                 if(link.iframe) {
                     videoElm = link.iframe;
+                } else if(link.thumbnail) {
+                    videoElm = link.thumbnail;
                 } else {
-                    if(link.thumbnail) {
-                        videoElm = link.thumbnail;
-                    } else {
-                        videoElm =
-                            (link.url
-                                ? await getYoutubeThumbnail(link.url)
-                                : null)
-                            ?? await createVideoPicto(W, H);
-                        const thumbnail = videoElm;
-                        thumbnail.addEventListener("mouseenter", async () => {
-                            const iframe = await embedViedo(link.url);
-                            if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
-                            [iframe.width, iframe.height] = [W, H];
-                            link.iframe = iframe;
-                            thumbnail.replaceWith(iframe);
-                        });
-                        link.thumbnail = videoElm;
-                    }
+                    videoElm = await createThumbnail(link.url, W, H);
+                    const thumbnail = videoElm;
+                    thumbnail.addEventListener("mouseenter", async () => {
+                        const iframe = await embedViedo(link.url);
+                        if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
+                        [iframe.width, iframe.height] = [W, H]; // pas style, width et height "directs"
+                        link.iframe = iframe;
+                        thumbnail.replaceWith(iframe);
+                    });
+                    link.thumbnail = videoElm;
                 }
                 Object.assign(videoElm.style, {
                     width: `${W}px`, height: `${H}px`,
@@ -513,7 +520,7 @@ async function main() {
                 for(const person of p.people) {
                     if(person.name) {
                         const name = await e("span", person.name, people, {
-                            color: C.MEDIUMGREY
+                            color: C.midGrey
                         });
                     }
                     if(person.functions) {
@@ -521,7 +528,7 @@ async function main() {
                             const fun = await e("span", f, people, {
                                 display: "flex", flexDirection: "column",
                                 fontStyle: "italic",
-                                color: C.LOWGREY
+                                color: C.dimGrey
                             });
                         }
                     }
@@ -535,10 +542,25 @@ async function main() {
                 for(const t of p.tags) {
                     const tg = await e("span", t, tags, {
                         fontSize: "8px", fontWeight: "600", fontStyle: "italic",
-                        color: C.DARKGREY, backgroundColor: C.LOWGREY,
+                        color: C.dark    , backgroundColor: C.darkGrey,
                         padding: "0px 6px 2px 3px",
                         borderRadius: "10px",
                     });
+                }
+
+                if(p.links.length > 1) {
+                    const otherLinks = await e("div", "", videoBloc, {
+                        display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "2px",
+                        fontFamily: "Roboto", fontSize: "12px", color: C.yellow,
+                        fontWeight: "600"
+                    });
+                    for(let i = 1; i < p.links.length; i++) {
+                        const a = e("a", "vidéo " + (i+1), otherLinks, {
+                            color: C.dark, backgroundColor: C.yellow,
+                            padding: "1px 10px", borderRadius: "10px"
+                        });
+                        a.href = p.links[i].url;
+                    }
                 }
 
                 return videoBloc;
@@ -581,7 +603,7 @@ async function main() {
                 if(p.client) {
                     const client = await e("span", p.client, texts, {
                         fontFamily: "Roboto Slab", fontWeight: "700",
-                        color: "#fff", backgroundColor: C.MAGENTA,
+                        color: "#fff", backgroundColor: C.yellow,
                         borderRadius: "4px",
                         padding: "4px 10px",
                         width: "fit-content",
@@ -606,14 +628,14 @@ async function main() {
                         display: "flex", flexDirection: "column", maxWidth: "160px"
                     });
                     const name = await e("span", person.name, col, {
-                        color: C.MEDIUMGREY
+                        color: C.midGrey
                     });
                     if(person.functions) {
                         for(const f of person.functions) {
                             const fun = await e("span", f, col, {
                                 display: "flex", flexDirection: "column",
                                 fontStyle: "italic",
-                                color: C.LOWGREY
+                                color: C.dimGrey
                             });
                         }
                     }
@@ -626,7 +648,7 @@ async function main() {
                 for(const t of p.tags) {
                     const tg = await e("span", t, tags, {
                         fontWeight: "400", fontStyle: "italic",
-                        color: C.DARKGREY, backgroundColor: C.LOWGREY,
+                        color: C.dark    , backgroundColor: C.dimGrey,
                         padding: "0 16px",
                         borderRadius: "10px",
                     });
@@ -636,6 +658,9 @@ async function main() {
         }
     };
 
+
+    // MARK: BUTTONS
+
     const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
@@ -644,7 +669,7 @@ async function main() {
         v.btn = await e("button", k, displaySizeButton_Div, {
             fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
             border: "none", borderRadius: "5px",
-            padding: "3px 0",
+            width: "50px"
         });
         if(v.active)
             Object.assign(v.btn.style, await getBtnStyle("active", "layout"))
@@ -698,15 +723,16 @@ async function main() {
     }
 
 
-    async function display(layout=null) {
+    // MARK: DISPLAY
+
+    async function display(specificLayout=null) {
         await disableButtons();
         try {
-            if(layout === null)
-                layout = Object.keys(LAYOUTS).find(k => LAYOUTS[k].active);
-            if(layout === undefined)
-                layout = Object.keys(LAYOUTS)[0];
-            if(!Object.keys(LAYOUTS).includes(layout))
-                throw new SyntaxError(`${layout} not in ${Object.keys(LAYOUTS).join(",")}`)
+            const availableLayouts = Object.keys(LAYOUTS);
+            const layout = specificLayout && availableLayouts.includes(specificLayout)
+                ? specificLayout
+                : availableLayouts.find(k => LAYOUTS[k].active) ?? availableLayouts[0]
+            ;
             for(const [k, v] of Object.entries(LAYOUTS)) {
                 const disp = k === layout ? "flex" : "none";
                 v.div.style.display = disp;
@@ -716,6 +742,13 @@ async function main() {
                 if(cat.active)
                     for(const t of cat.tags)
                         tags.add(t);
+            const missingProjectVideoBlocs = PROJECTS.filter(p =>
+                p.tags.some(t => tags.has(t))
+                && !p.layou?.[layout]
+            );
+            const missingVideoBlocs = await Promise.all(
+                missingProjectVideoBlocs.map(p => LAYOUTS[layout].createVideoBloc(p))
+            );
             for(const p of PROJECTS) {
                 if(p.tags.some(t => tags.has(t))) {
                     if(!p.layouts)
@@ -730,6 +763,9 @@ async function main() {
                         p.layouts[layout].style.display = "none";
                 }
             }
+        } catch (e) {
+            console.error("Error in display()", e);
+            throw e;
         } finally {
             await enableButtons();
         }
