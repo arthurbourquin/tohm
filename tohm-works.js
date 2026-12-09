@@ -16,12 +16,9 @@ async function main() {
     const r = await fetch("./tohm-works.json", {cache: "no-store"});
     if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
     const PROJECTS = await r.json();
-
-    for(const p of PROJECTS)
-        for(const l of p.links) {
-            l.thumbnail = null;
-            l.iframe = null;
-    }
+    Object.values(PROJECTS).sort((p1, p2) => p2.year - p1.year).forEach(
+        (p, i) => p.order = i
+    );
 
 
 
@@ -49,7 +46,36 @@ async function main() {
 
 
 
-    // MARK: Thumbnails
+    // MARK: Images
+
+    let _pictoStar = null;
+    async function pictoStar() {
+        const S = 50;
+        if(!_pictoStar) {
+            const cvs = document.createElement("canvas");
+            const s = S / 2;
+            cvs.width = cvs.height = S;
+            const ctx = cvs.getContext("2d");
+            ctx.fillStyle = C.pink;
+            ctx.beginPath();
+            for(let i = 0; i < 10; i++) {
+                const t = Math.PI * 2 * i / 10;
+                const r = i % 2 === 0 ? s/2 : s;
+                const x = Math.cos(t) * r + s;
+                const y = Math.sin(t) * r + s;
+                if(i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            _pictoStar = cvs;
+        }
+        const cvs = document.createElement("canvas");
+        cvs.width = cvs.height = S;
+        const ctx = cvs.getContext("2d");
+        ctx.drawImage(_pictoStar, 0, 0);
+        return cvs;
+    }
 
     async function _thumbnailFallback(W, H) {
         const cvs = document.createElement("canvas");
@@ -244,7 +270,7 @@ async function main() {
 
     // MARK: Catergories
 
-    const DEFAULTCATEGORY = "commande";
+    const DEFAULTCATEGORY = "shortmovie";
     const CATEGORIES = {
         "shortmovie": {
             label: "Court-métrage", btn: null, active: true,
@@ -380,11 +406,23 @@ async function main() {
                     width: `${W}px`, height: `${H}px`,
                     backgroundColor: "#444"
                 });
-                videoBloc.appendChild(videoElm);                if(p.client)
+                videoBloc.appendChild(videoElm);
+                if(p.client)
                     await e("span", p.client, videoBloc, {
                         textAlign: "right", color: C.pink,
-                        fontFamily: "Roboto", fontWeight: "400", fontSize: "10px"
+                        fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
                     });
+                if(p.links.length > 1) {
+                    const otherLinks = await e("div", "", videoBloc, {
+                        display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "3px",
+                        fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
+                    });
+                    for(let i = 1; i < p.links.length; i++)
+                        await e("span", `vidéo ${i + 1}`, otherLinks, {
+                            color: C.dark, backgroundColor: C.midGrey,
+                            padding: "0 5px", borderRadius: "10px"
+                        });
+                }
                 return videoBloc;
             }
         },
@@ -521,7 +559,8 @@ async function main() {
             createVideoBloc: async (p, layout) => {
                 const [W, H] = [1200, 800];
                 const videoBloc = await e("div", "", null, {
-                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
+                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px",
+                    order: p.order
                 });
 
                 let videoElm;
@@ -557,18 +596,43 @@ async function main() {
                     alignItems: "baseline"
                 });
 
-                const title = await e("h3", p.title, texts, {
-                    whiteSpace: "nowrap", fontSize: "20px",
-                    margin: "0 15px 0 0"
+                const A = await e("div", "", texts, {
+                    display: "flex", flexDirection: "column", gap: "10px"
                 });
-                const year = await e("span", p.year, texts, {
+                const titleYear = await e("div", "", A, {
+                    display: "flex", flexDirection: "row", flexWrap: "no wrap", gap: "10px"
+                });
+                const title = await e("h3", p.title, titleYear, {
+                    whiteSpace: "nowrap", fontSize: "20px",
+                    margin: "0 15px 10px 0"
+                });
+                const year = await e("span", p.year, titleYear, {
                     fontFamily: "Roboto", fontWeight: "200", fontSize: "20px",
                     margin: "0 15px 0 0"
                 });
+                if(p.awards)
+                    for(const aw of p.awards) {
+                        const elm = await e("span", "", A, {
+                            display: "flex", flexDirection: "row", alignItems: "center", gap: "5px"
+                        });
+                        const medal = await pictoStar();elm.appendChild(medal);Object.assign(medal.style, {
+                            width: "20px"
+                        });
+                        const title = await e("span", aw.title, elm, {
+                            fontFamily: "Roboto Slab", fontStyle: "italic", fontWeight: "700"
+                        });
+                        const org = await e("span", aw.organisation, elm, {
+                            fontFamily: "Roboto", fontWeight: "300"
+                        });
+                        const year = await e("span", aw.year, elm, {
+                            fontFamily: "Roboto", fontWeight: "100"
+                        });
+                    }
+
                 if(p.client) {
                     const client = await e("span", p.client, texts, {
                         fontFamily: "Roboto Slab", fontWeight: "700",
-                        color: "#fff", backgroundColor: C.pink,
+                        color: C.dimWhite, backgroundColor: C.pink,
                         borderRadius: "4px",
                         padding: "4px 10px",
                         width: "fit-content",
@@ -632,7 +696,7 @@ async function main() {
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "mini";
+    const DEFAULTLAYOUT = "grand";
     // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
         ly.active = k === DEFAULTLAYOUT;

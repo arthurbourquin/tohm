@@ -179,8 +179,6 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "fiction",
-            "indie",
             "humour",
             "shooting",
             "motiondesign",
@@ -287,8 +285,8 @@
             "illustration",
             "animation"
         ],
-        "client": "Région Dents Du Midi",
-        "description": "Présentation de la nouvelle stratégie à mettre en place dans la région",
+        "client": "RDM",
+        "description": "Présentation d'une stratégie Région Dents Du Midi()",
         "people": [
             {
                 "name": "Tohm & Benohit",
@@ -488,8 +486,6 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "shortmovie",
-            "indie",
             "motiondesign",
             "illustration"
         ],
@@ -521,8 +517,6 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "fiction",
-            "indie",
             "humour",
             "shooting",
             "motiondesign",
@@ -934,7 +928,8 @@
                 "functions": [
                     "Scénario",
                     "Animation",
-                    "Sound design"
+                    "Sound design",
+                    "Acteur"
                 ]
             }
         ],
@@ -949,22 +944,28 @@
             {
                 "organisation": "Arkaös",
                 "year": 2008,
-                "titles": [
-                    "Prix mois",
+                "title": [
+                    "Prix mois"
+                ]
+            },
+            {
+                "organisation": "Arkaös",
+                "year": 2008,
+                "title": [
                     "Arkaös d'Or"
                 ]
             },
             {
                 "organisation": "Maison d'Ailleurs",
                 "year": null,
-                "titles": [
+                "title": [
                     "Prix du Public"
                 ]
             },
             {
                 "organisation": "Festival Prototype, Paris",
                 "year": 2009,
-                "titles": [
+                "title": [
                     "Prix du Public"
                 ]
             }
@@ -986,7 +987,8 @@
                 "functions": [
                     "Scénario",
                     "Animation",
-                    "Sound design"
+                    "Sound design",
+                    "Acteur"
                 ]
             }
         ],
@@ -1015,7 +1017,8 @@
                 "functions": [
                     "Scénario",
                     "Animation",
-                    "Sound design"
+                    "Sound design",
+                    "Acteur"
                 ]
             }
         ],
@@ -1049,7 +1052,21 @@
                 "functions": [
                     "Scénario",
                     "Animation",
-                    "Sound design"
+                    "Sound design",
+                    "Acteur"
+                ]
+            },
+            {
+                "name": "Loic Baud",
+                "functions": [
+                    "Scénario",
+                    "Acteur"
+                ]
+            },
+            {
+                "name": "Anne-Danielle Furrer",
+                "functions": [
+                    "Actrice"
                 ]
             }
         ],
@@ -1231,7 +1248,7 @@
                 "host": "youtube"
             }
         ],
-        "awards": []
+        "awards": null
     },
     {
         "title": "Randonnée Étoile",
@@ -1254,7 +1271,7 @@
         "description": "Court-métrage réalisé dans le cadre de Tournez-Court du VIFFF 2026",
         "people": [
             {
-                "name": "Arthur Bourquin",
+                "name": "Tohm",
                 "functions": [
                     "Scénario",
                     "Animation",
@@ -1277,14 +1294,14 @@
             {
                 "organisation": "Tournez Court !",
                 "year": 2026,
-                "titles": [
+                "title": [
                     "Prix du VIFFF"
                 ]
             },
             {
                 "organisation": "Tournez Court !",
                 "year": 2026,
-                "titles": [
+                "title": [
                     "Prix du Public"
                 ]
             }
@@ -1348,6 +1365,59 @@
                 "host": "youtube"
             }
         ],
-        "awards": []
+        "awards": null
+    },
+    {
+        "title": "Crépuscule",
+        "year": 2023,
+        "pitch": null,
+        "tags": [
+            "fiction",
+            "shortmovie",
+            "indie",
+            "vfx",
+            "shooting",
+            "liveaction",
+            "sounddesign",
+            "mix",
+            "animation"
+        ],
+        "client": null,
+        "description": "Court-métrage réalisé dans le cadre du 48 Hour Film Project Genève",
+        "people": [],
+        "credits": {
+            "artdirection": ["Yoan Falquet", "Baptiste Mesot"],
+            "script": ["Baptiste Mesot"],
+            "editing": ["Magali Croci", "Thibault Viglino"],
+            "storyboard": ["Arthur Bourquin"],
+            "animation": ["Yoan Falquet", "Laurent Rohrbasser", "Arthur Bourquin", "Valentin Babel", "Jordan Vaha", "Cyril Dellenbach", "Thibault Viglino"],
+            "sounddesign": ["Jason Tzanos"],
+            "music": ["Benjamin Roth"],
+            "voice": ["Laurette Heim", "Sara de Maio"]
+        },
+        "links": [
+            {
+                "url": "https://www.youtube.com/watch?app=desktop&v=VBvt8yBR3AU",
+                "description": null,
+                "host": "youtube"
+            }
+        ],
+        "awards": [
+            {
+                "title" : "Best Film",
+                "year": 2023,
+                "organisation": "48HFP Genève"
+            },
+            {
+                "title" : "Best Graphics",
+                "year": 2023,
+                "organisation": "48HFP Genève"
+            },
+            {
+                "title" : "Best Graphic Design",
+                "year": 2023,
+                "organisation": "Wordl 48HFP"
+            }
+        ]
     }
 ]
