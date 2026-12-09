@@ -65,7 +65,10 @@ async function main() {
     };
 
 
+
     // MARK: Fetch
+
+
     const r = await fetch("./tohm-works.json", {cache: "no-store"});
     if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
     const PROJECTS = await r.json();
@@ -78,11 +81,7 @@ async function main() {
 
 
 
-    //========//========//========//========//========//========//========//========
-    // MARK: HELPERS
-    //========//========//========//========//========//========//========//========
-
-    // html
+    // MARK: HTML
 
     async function e(name, innerHTML="", parent=document.body, style={}) {
         const elm = document.createElement(name);
@@ -105,13 +104,95 @@ async function main() {
     }
 
 
-    // MARK: thumbnails
 
-    async function createThumbnail(url, W, H) {
+    // MARK: Thumbnails
+
+    async function _thumbnailFallback(W, H) {
         const cvs = document.createElement("canvas");
         [cvs.width, cvs.height] = [W, H];
         const ctx = cvs.getContext("2d");
+        ctx.fillStyle = C.darkGrey;
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = C.dimGrey;
+        ctx.font = `bold ${H / 20}px 'Arial'`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Pas d'aperçu disponible", W/2, H/2);
+        return cvs;
+    }
 
+    async function palettize(img, colorCount) {
+        const cvs2 = new OffscreenCanvas(img.width, img.height);
+        const ctx2 = cvs2.getContext("2d");
+        ctx2.drawImage(img, 0, 0);
+        const u32 = ([a,b,g,r]) => a<<24 | b<<16 | g<<8 | r;
+        const u8 = u => {
+            const a = (u >>> 24) & 0xFF;
+            const b = (u >>> 16) & 0xFF;
+            const g = (u >>> 8) & 0xFF;
+            const r =  u & 0xFF;
+            return [a, b, g, r];
+        }
+        const hex = ([a,b,g,r]) => "#" + [r,g,b].map(v => v.toString(16).padStart(2, "0")).join("");
+        const buf32 = new Uint32Array(ctx2.getImageData(0, 0, img.width, img.height).data.buffer);
+        const colors = {};
+        for(let i = 0; i < buf32.length; i++) {
+            const [a, b, g, r] = u8(buf32[i]);
+            if(r + g + b < 12) continue; // avoid blacks
+            const id = u32([a, b, g, r]);
+            if(!colors[id])
+                colors[id] = 0;
+            colors[id]++;
+        }
+        if(Object.keys(colors).length === 0)
+            colors[0] = 0;
+        const colSort =
+            Object.entries(colors)
+            .sort((p1, p2) => p2[1] - p1[1])
+            .map(([color, score]) => color);
+        const selectedColors = [u8(Number(colSort[0]))];
+        const selectedColorCount = colorCount;
+        const minDistSqr = 50 ** 2;
+        let h = 0;
+        const distSqr = ([,b1,g1,r1],[,b2,g2,r2]) => (r1-r2)**2 + (g1-g2)**2 + (b1-b2)**2;
+        for(let i = 0; i < colSort.length; i++) {
+            const cand = u8(Number(colSort[i]));               
+            if(selectedColors.every(elected => distSqr(elected, cand) > minDistSqr)) {
+                selectedColors.push(cand);
+                h++;
+            }
+            if(h === selectedColorCount - 1)
+                break;
+        }
+        while(selectedColors.length < selectedColorCount)
+            selectedColors.push(selectedColors[0]);
+        return selectedColors;        
+    }
+
+    async function pictoPlayFromImage(img) {
+        const colors = await palettize(img, 3);
+        let c = 0;
+        ctx.fillStyle = hex(colors[c++]);
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = hex(colors[c++]);
+        const r2 = H/7;
+        ctx.beginPath()
+        ctx.arc(W/2, H/2, r2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = hex(colors[c++]);
+        ctx.beginPath();
+        const he = r2 * 0.55;
+        const wi = he * 0.866;
+        const woff = H/2 * 0.04;
+        ctx.moveTo(W/2 - wi + woff, H/2 - he);
+        ctx.lineTo(W/2 + wi + woff, H/2);
+        ctx.lineTo(W/2 - wi + woff, H/2 + he);
+        ctx.closePath();
+        ctx.fill();
+        return cvs;
+    }
+
+    async function createThumbnail(url, W, H, mode="poychrome") {
         let src = null;
         if(url) {
             if(url.includes("youtube") || url.includes("youtu.be")) {
@@ -132,79 +213,11 @@ async function main() {
             img_.src = src;
         });
         if(!src || !img) {
-            ctx.fillStyle = "#333";
-            ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = "#ddd";
-            ctx.font = "300 12px 'Arial'";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("Pas d'aperçu disponible", W/2, H/2);
-        } else {
-            const cvs2 = new OffscreenCanvas(img.width, img.height);
-            const ctx2 = cvs2.getContext("2d");
-            ctx2.drawImage(img, 0, 0);
-            const u32 = ([a,b,g,r]) => a<<24 | b<<16 | g<<8 | r;
-            const u8 = u => {
-                const a = (u >>> 24) & 0xFF;
-                const b = (u >>> 16) & 0xFF;
-                const g = (u >>> 8) & 0xFF;
-                const r =  u & 0xFF;
-                return [a, b, g, r];
-            }
-            const hex = ([a,b,g,r]) => "#" + [r,g,b].map(v => v.toString(16).padStart(2, "0")).join("");
-            const buf32 = new Uint32Array(ctx2.getImageData(0, 0, img.width, img.height).data.buffer);
-            const colors = {};
-            for(let i = 0; i < buf32.length; i++) {
-                const [a, b, g, r] = u8(buf32[i]);
-                if(r + g + b < 12) continue; // avoid blacks
-                const id = u32([a, b, g, r]);
-                if(!colors[id])
-                    colors[id] = 0;
-                colors[id]++;
-            }
-            if(Object.keys(colors).length === 0)
-                colors[0] = 0;
-            const colSort =
-                Object.entries(colors)
-                .sort((p1, p2) => p2[1] - p1[1])
-                .map(([color, score]) => color);
-            const selectedColors = [u8(Number(colSort[0]))];
-            const selectedColorCount = 3;
-            const minDistSqr = 50 ** 2;
-            let h = 0;
-            const distSqr = ([,b1,g1,r1],[,b2,g2,r2]) => (r1-r2)**2 + (g1-g2)**2 + (b1-b2)**2;
-            for(let i = 0; i < colSort.length; i++) {
-                const cand = u8(Number(colSort[i]));               
-                if(selectedColors.every(elected => distSqr(elected, cand) > minDistSqr)) {
-                    selectedColors.push(cand);
-                    h++;
-                }
-                if(h === selectedColorCount - 1)
-                    break;
-            }
-            while(selectedColors.length < selectedColorCount)
-                selectedColors.push(selectedColors[0]);
-            let c = 0;
-            ctx.fillStyle = hex(selectedColors[c++]);
-            ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = hex(selectedColors[c++]);
-            const r2 = H/7;
-            ctx.beginPath()
-            ctx.arc(W/2, H/2, r2, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = hex(selectedColors[c++]);
-            ctx.beginPath();
-            const he = r2 * 0.55;
-            const wi = he * 0.866;
-            const woff = H/2 * 0.04;
-            ctx.moveTo(W/2 - wi + woff, H/2 - he);
-            ctx.lineTo(W/2 + wi + woff, H/2);
-            ctx.lineTo(W/2 - wi + woff, H/2 + he);
-            ctx.closePath();
-            ctx.fill();
+        } else if(mode === ""){
+            return await pictoPlayFromImage(img);
         }
-        return cvs;
     }
+
 
 
     // MARK: iframes
@@ -260,49 +273,46 @@ async function main() {
 
 
 
+    // MARK: Catergories
 
-
-    //========//========//========//========//========//========//========//========
-    // MARK: CATEGORIES
-    //========//========//========//========//========//========//========//========
-
-    const _ACTIVE_ = true;
+    const DEFAULTCATEGORY = "commande";
     const CATEGORIES = {
-        courtMetrage: {
-            cat: "Court-métrage", btn: null, active: false,
+        "shortmovie": {
+            label: "Court-métrage", btn: null, active: true,
             tags: ["shortmovie", "videoclip", "fiction"],
         },
-        commande : {
-            cat: "Commande", btn: null, active: false,
+        "commande" : {
+            label: "Commande", btn: null, active: false,
             tags: ["commercial"],
         },
-        animation: {
-            cat: "Animation", btn: null, active: false,
+        "animation": {
+            label: "Animation", btn: null, active: false,
             tags: ["motiondesign", "animation", "2d", "3d", "illustration"],
         },
-        shooting: {
-            cat: "Prise de vue réelle", btn: null, active: false,
+        "shooting": {
+            label: "Prise de vue réelle", btn: null, active: false,
             tags: ["shooting", "liveaction", "vfx"],
         },
-        other: {
-            cat: "Autre", btn: null, active: _ACTIVE_,
-            tags: ["serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie"],
+        "other": {
+            label: "Autre", btn: null, active: false,
+            tags: ["serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie", "miscellaneous"],
         }
     };
+    for(const [k, cat] of Object.entries(CATEGORIES)) {
+        cat.active = k === DEFAULTCATEGORY;
+    }
 
     const tagButtons_Div = document.getElementById("tagButtons_Div");
 
-    for(const [k, v] of Object.entries(CATEGORIES)) {
-        const btn = await e("button", v.cat, tagButtons_Div, {
+    for(const cat of Object.values(CATEGORIES)) {
+        cat.btn = await e("button", cat.label, tagButtons_Div, {
             fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
             border: "none", borderRadius: "99px",
             padding: "2px 12px"
         });
-        if(v.active)
-            Object.assign(btn.style, await getBtnStyle("active"));
-        else
-            Object.assign(btn.style, await getBtnStyle("inactive"));
-        CATEGORIES[k].btn = btn;
+        Object.assign(cat.btn.style, await getBtnStyle(
+            cat.active ? "active" : "inactive"
+        ));
     }
 
     for(const [k, v] of Object.entries(CATEGORIES)) {
@@ -337,26 +347,29 @@ async function main() {
 
 
 
-    //========//========//========//========//========//========//========//========
-    // MARK: LAYOUTS
-    //========//========//========//========//========//========//========//========
+    // MARK: Layouts
 
     const LAYOUTS = { // Base, filled later with more
         // MARK: Tiny
         "mini": { // the key becomes the button label in UI
-            active: false,
             containerStyle: {
-                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
+                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "20px"
             },
             createVideoBloc: async (p, layout) => {
-                const videoBloc = document.createElement("span");
-                const title = await e("span", p.title, videoBloc, {
-                    fontWeight: "600"
+                const videoBloc = await e("span", "", null, {
+                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "7px",
+                    fontFamily: "Roboto", fontWeight: "500", fontSize: "14px"
                 });
-                for(let i=0;i<p.links.length;i++) {
-                    const a = await e("a", "lien " + i, videoBloc, {
-                        color: C.yellow
-                    });
+                for(let i = 0; i < p.links.length; i++) {
+                    let a;
+                    if(i === 0)
+                        a = await e("a", p.title, videoBloc, {
+                            color: C.dimWhite, fontWeight: "600"
+                        });
+                    else
+                        a = await e("a", `lien ${i + 1}`, videoBloc, {
+                            color: C.dimWhite, fontWeight: "300"
+                        });
                     a.href = p.links[i].url
                 }
                 return videoBloc;
@@ -364,7 +377,6 @@ async function main() {
         },
         // MARK: Small
         "petit": {
-            active: false,
             containerStyle: {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
             },
@@ -383,9 +395,7 @@ async function main() {
                 if(p.links.length === 0) p.links.push({url: null, description: null, host: null});
                 const link = p.links[0]; // only displayed link (others placed in a href)
                 if(!link[layout]) link[layout] = {};
-                if(link[layout].iframe) {
-                    videoElm = link[layout].iframe;
-                } else if(link[layout].thumbnail) {
+                if(link[layout].thumbnail) {
                     videoElm = link[layout].thumbnail;
                 } else {
                     videoElm = await createThumbnail(link.url, W, H);
@@ -413,13 +423,12 @@ async function main() {
         },
         // MARK: Meduim
         "moyen": {
-            active: true, // default active
             containerStyle: {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "80px 40px",
                 justifyContent: "center",
             },
             createVideoBloc: async (p, layout) => {
-                const [W, H] = [350, 200];
+                const [W, H] = [300, 200];
                 const videoBloc = await e("div", "", null, {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
                 });
@@ -536,7 +545,6 @@ async function main() {
         },
         // MARK: Big
         "grand": {
-            active: false,
             containerStyle: {
                 display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "80px 40px",
                 justifyContent: "center",
@@ -621,24 +629,27 @@ async function main() {
     };
 
 
-    // MARK: LAYOUTS++
+
+
+    // MARK: Layouts++
 
     const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    for(const [k, v] of Object.entries(LAYOUTS)) {
-        v.btn = await e("button", k, displaySizeButton_Div, {
+    const DEFAULTLAYOUT = "petit";
+    for(const [k, ly] of Object.entries(LAYOUTS)) {
+        ly.btn = await e("button", k, displaySizeButton_Div, {
             fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
             border: "none", borderRadius: "5px",
             width: "50px"
         });
-        if(v.active)
-            Object.assign(v.btn.style, await getBtnStyle("active", "layout"))
-        else
-            Object.assign(v.btn.style, await getBtnStyle("inactive", "layout"))
-        v.div = await e("div", "", videoGrid_Div, v.containerStyle);
-        v.div.style.display = v.active ? "flex" : "none";
+        ly.active = k === DEFAULTLAYOUT;
+        Object.assign(ly.btn.style, await getBtnStyle(
+            ly.active ? "active" : "inactive"
+        ));
+        ly.div = await e("div", "", videoGrid_Div, ly.containerStyle);
+        ly.div.style.display = ly.active ? "flex" : "none";
     }
 
     for(const [k, v] of Object.entries(LAYOUTS)) {
@@ -687,40 +698,46 @@ async function main() {
 
     // MARK: DISPLAY
 
-    async function display(specificLayout=null) {
+    let displayCount = 0;
+    async function display({
+        specificLayout=null,
+        specificTags=null
+    }={}) {
         await disableButtons();
         try {
+            // layout
             const availableLayouts = Object.keys(LAYOUTS);
             const layout = specificLayout && availableLayouts.includes(specificLayout)
                 ? specificLayout
                 : availableLayouts.find(k => LAYOUTS[k].active) ?? availableLayouts[0]
             ;
-            for(const [k, v] of Object.entries(LAYOUTS)) {
-                const disp = k === layout ? "flex" : "none";
-                v.div.style.display = disp;
-            }
-            const tags = new Set();
-            for(const cat of Object.values(CATEGORIES))
-                if(cat.active)
-                    for(const t of cat.tags)
-                        tags.add(t);
-            const missingProjectVideoBlocs = PROJECTS.filter(p =>
-                p.tags.some(t => tags.has(t))
+            for(const [k, ly] of Object.entries(LAYOUTS))
+                ly.div.style.display =
+                    k === layout ? "flex" : "none";
+            // tags
+            const tags = specificTags ?? new Set(
+                Object.values(CATEGORIES)
+                .filter(c => c.active)
+                .map(c => c.tags)
+                .flat()
             );
-            const missingVideoBlocs = await Promise.all(
-                missingProjectVideoBlocs.map(async p => {
-                    const vb = await LAYOUTS[layout].createVideoBloc(p, layout);
-                    LAYOUTS[layout].div.appendChild(vb);
+            const misP = PROJECTS.filter(p =>
+                p.tags.some(t => tags.has(t))
+                && !p[layout]
+            );
+            await Promise.all(
+                misP.map(async p => {
+                    p[layout] = {};
+                    p[layout].div = await LAYOUTS[layout].createVideoBloc(p, layout);
+                    LAYOUTS[layout].div.appendChild(p[layout].div);
             }));
             for(const p of PROJECTS) {
-                if(p.div)
-                    p.div.style.display =
+                if(p[layout])
+                    p[layout].div.style.display =
                         p.tags.some(t => tags.has(t))
                         ? "flex"
                         : "none";
             }
-            console.log(LAYOUTS[layout].div.style.display);
-            console.log(LAYOUTS[layout].div);
         } catch (e) {
             console.error("Error in display()", e);
             throw e;

@@ -43,15 +43,7 @@
         "year": 2023,
         "pitch": "Showreel",
         "tags": [
-            "commercial",
-            "shortmovie",
-            "fiction",
-            "indie",
-            "humour",
-            "shooting",
-            "motiondesign",
-            "vfx",
-            "illustration"
+            "miscellaneous"
         ],
         "client": null,
         "description": "Bande démo de Tohm Studio",
@@ -187,7 +179,6 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "shortmovie",
             "fiction",
             "indie",
             "humour",
@@ -363,8 +354,6 @@
         "pitch": "Share it as you live it.",
         "tags": [
             "commercial",
-            "shortmovie",
-            "fiction",
             "humour",
             "shooting",
             "liveaction",
@@ -467,9 +456,6 @@
         "pitch": "10 best practices before departure",
         "tags": [
             "commercial",
-            "shortmovie",
-            "fiction",
-            "indie",
             "humour",
             "motiondesign",
             "illustration"
@@ -503,7 +489,6 @@
         "tags": [
             "commercial",
             "shortmovie",
-            "fiction",
             "indie",
             "motiondesign",
             "illustration"
@@ -536,7 +521,6 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "shortmovie",
             "fiction",
             "indie",
             "humour",
@@ -621,9 +605,6 @@
         "pitch": "Project for Vagabond by Car Postal.",
         "tags": [
             "commercial",
-            "shortmovie",
-            "fiction",
-            "indie",
             "humour",
             "motiondesign",
             "illustration"
@@ -725,12 +706,9 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "shortmovie",
-            "fiction",
-            "indie",
-            "humour",
             "motiondesign",
-            "illustration"
+            "illustration",
+            "animation"
         ],
         "client": "LPV",
         "description": "Courte vidéo de sensibilisation de la Ligue Pulmonaire Vaudoise quant à une votation",
@@ -758,12 +736,10 @@
         "pitch": null,
         "tags": [
             "commercial",
-            "shortmovie",
-            "fiction",
-            "indie",
             "humour",
             "motiondesign",
-            "illustration"
+            "illustration",
+            "animation"
         ],
         "client": "HES-SO",
         "description": "Réalisation de 15 vidéos courtes présentant les filières de la HES-SO.",
@@ -862,7 +838,14 @@
         "year": 2021,
         "pitch": null,
         "tags": [
-            "humour", "commercial", "2d", "illustration", "motiondesign", "voiceover", "sounddesign", "shortmovie"
+            "humour",
+            "commercial",
+            "2d",
+            "illustration",
+            "motiondesign",
+            "voiceover",
+            "sounddesign",
+            "shortmovie"
         ],
         "client": "B-Groupe",
         "description": "Les défaillances des commodités domestiques deviennent vite de l'histoire ancienne face à la détermination, la puissance et la maîtrise de Super Dépanneur, tout droit sorti des anales de l'histoire de la bande dessinée américaine et au service des valaisans modernes.",
@@ -1046,11 +1029,17 @@
         "awards": null
     },
     {
-        "title": "Les Psychosmonautes",
+        "title": "Les PsyCosmonautes",
         "year": 2012,
-        "pitch": "Les Psycosmonautes vont-ils réussir à sauver le Terre de sa propre folie autodestructrice ?",
+        "pitch": "Les PsyCosmonautes vont-ils réussir à sauver le Terre de sa propre folie autodestructrice ?",
         "tags": [
-            "shortmovie", "liveaction", "vfx", "humour", "fiction", "indie", "shooting"
+            "shortmovie",
+            "liveaction",
+            "vfx",
+            "humour",
+            "fiction",
+            "indie",
+            "shooting"
         ],
         "client": null,
         "description": "Court-métrage futuriste humoristique réslisé dans le cadre du Festival d'Ailleurs (Maison d'Ailleurs, Yverdon).",
@@ -1257,7 +1246,6 @@
             "2d",
             "3d",
             "motiondesign",
-            "vfx",
             "sounddesign",
             "mix",
             "voiceover"
