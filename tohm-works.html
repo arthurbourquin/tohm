@@ -25,8 +25,12 @@ font-family: Roboto Slab, sans-serif;
 
 
 #control_Div {
-display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: space-between;
-margin-bottom: 20px;
+display: flex; flex-direction: row; flex-wrap: nowrap;
+gap: 20px; justify-content: space-evenly;
+padding: 5px 0 10px 0;
+border-bottom: 0.5px solid var(--lowgrey);
+background-color: var(--darkGy);
+position: sticky; top: 0; z-index: 1000;
 }
 
 
@@ -64,10 +68,13 @@ async function main() {
         dark: "#222", darkGrey: "#444", dimGrey: "#666", midGrey: "#999", dimWhite: "#ddd"
     };
 
+    // MARK: Helpers
+    const hex = ([a,b,g,r]) => "#" + [r,g,b].map(v => v.toString(16).padStart(2, "0")).join("");
+    const fTitle = t => t.replace(/\s([!?:])/g, "&nbsp;$1");
+
 
 
     // MARK: Fetch
-
 
     const r = await fetch("./tohm-works.json", {cache: "no-store"});
     if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
@@ -122,6 +129,13 @@ async function main() {
     }
 
     async function palettize(img, colorCount) {
+        if(!img) {
+            const c = [C.dimGrey, C.midGrey, C.dimWhite];
+            const r = [];
+            for(let i = 0; i < colorCount; i++)
+                r.push(c[i % 3])
+            return r;
+        }
         const cvs2 = new OffscreenCanvas(img.width, img.height);
         const ctx2 = cvs2.getContext("2d");
         ctx2.drawImage(img, 0, 0);
@@ -133,7 +147,6 @@ async function main() {
             const r =  u & 0xFF;
             return [a, b, g, r];
         }
-        const hex = ([a,b,g,r]) => "#" + [r,g,b].map(v => v.toString(16).padStart(2, "0")).join("");
         const buf32 = new Uint32Array(ctx2.getImageData(0, 0, img.width, img.height).data.buffer);
         const colors = {};
         for(let i = 0; i < buf32.length; i++) {
@@ -169,7 +182,12 @@ async function main() {
         return selectedColors;        
     }
 
-    async function pictoPlayFromImage(img) {
+    async function pictoPlayFromImage(img, W, H) {
+        if(!img)
+            return _thumbnailFallback(W, H);
+        const cvs = document.createElement("canvas");
+        [cvs.width, cvs.height] = [W, H];
+        const ctx = cvs.getContext("2d");
         const colors = await palettize(img, 3);
         let c = 0;
         ctx.fillStyle = hex(colors[c++]);
@@ -192,32 +210,46 @@ async function main() {
         return cvs;
     }
 
-    async function createThumbnail(url, W, H, mode="poychrome") {
-        let src = null;
-        if(url) {
-            if(url.includes("youtube") || url.includes("youtu.be")) {
-                const id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
-                src = `https://img.youtube.com/vi/${id}/default.jpg`; // smallest/fastest
-            } else if(url.includes("vimeo")) {
-                const id = "ouais";
-                src = `vimeo.com/monimagec'est${id}`; // smallest/fastest
-            } else {
-                src = null;
-            }
-        }
-        const img = !src ? null : await new Promise((resolve, reject) => {
-            const img_ = new Image();
-            img_.crossOrigin = "anonymous";
-            img_.onload = () => resolve(img_);
-            img_.onerror = () => resolve(null);
-            img_.src = src;
+    async function verticalColorsFromImage(img, W, H, colorCount) {
+        if(!img)
+            return _thumbnailFallback(W, H);
+        const cvs = document.createElement("canvas");
+        [cvs.width, cvs.height] = [W, H];
+        const ctx = cvs.getContext("2d");
+        const colors = await palettize(img, colorCount);
+        colors.forEach((c, i) => {
+            ctx.fillStyle = hex(c);
+            ctx.fillRect(W * i / colors.length, 0, W, H);
         });
-        if(!src || !img) {
-        } else if(mode === ""){
-            return await pictoPlayFromImage(img);
-        }
+        return cvs;
     }
 
+    const YOUTUBETHUMBNAILSSPECS = {
+        "default":         [120, 90],
+        "mqdefault":      [320, 180],
+        "hqdefault":      [480, 360],
+        "sddefault":      [640, 480],
+        "maxresdefault": [1280, 720]
+    }
+    async function getYoutubeThumbnail(url, size="default") {
+        if(!Object.keys(YOUTUBETHUMBNAILSSPECS).includes(size))
+            size = "default";
+        try {
+            const id = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/)?.[1];
+            const src = `https://img.youtube.com/vi/${id}/${size}.jpg`;
+            const img = await new Promise((resolve, reject) => {
+                const img_ = new Image();
+                img_.crossOrigin = "anonymous";
+                img_.onload = () => resolve(img_);
+                img_.onerror = () => resolve(null);
+                img_.src = src;
+            });
+            return img;
+        } catch {
+            const [W, H] = YOUTUBETHUMBNAILSSPECS[size];
+            return await _thumbnailFallback(W, H);
+        }
+    }
 
 
     // MARK: iframes
@@ -353,7 +385,9 @@ async function main() {
         // MARK: Tiny
         "mini": { // the key becomes the button label in UI
             containerStyle: {
-                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "20px"
+                display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "20px",
+                justifyContent: "space-between",
+                maxWidth: "400px", margin: "30px auto"
             },
             createVideoBloc: async (p, layout) => {
                 const videoBloc = await e("span", "", null, {
@@ -363,7 +397,7 @@ async function main() {
                 for(let i = 0; i < p.links.length; i++) {
                     let a;
                     if(i === 0)
-                        a = await e("a", p.title, videoBloc, {
+                        a = await e("a", fTitle(p.title), videoBloc, {
                             color: C.dimWhite, fontWeight: "600"
                         });
                     else
@@ -381,12 +415,12 @@ async function main() {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "10px"
             },
             createVideoBloc: async (p, layout) => {
-                const [W, H] = [150, 100];
+                const [W, H] = YOUTUBETHUMBNAILSSPECS["default"];
                 const videoBloc = await e("span", "", null, {
                     display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "3px",
                     width: `${W}px`
                 });
-                const title = await e("span", p.title, videoBloc, {
+                const title = await e("span", fTitle(p.title), videoBloc, {
                     display: "flex", alignItems: "flex-end",
                     fontSize: "12px", height: "40px",
                 });
@@ -398,14 +432,10 @@ async function main() {
                 if(link[layout].thumbnail) {
                     videoElm = link[layout].thumbnail;
                 } else {
-                    videoElm = await createThumbnail(link.url, W, H);
+                    videoElm = await getYoutubeThumbnail(link.url, "default");
                     const thumbnail = videoElm;
-                    thumbnail.addEventListener("mouseenter", async () => {
-                        const iframe = await embedViedo(link.url);
-                        if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
-                        [iframe.width, iframe.height] = [W, H]; // pas style, width et height "directs"
-                        link[layout].iframe = iframe;
-                        thumbnail.replaceWith(iframe);
+                    thumbnail.addEventListener("click", async () => {
+                        window.open(link.url, "_blank");
                     });
                     link[layout].thumbnail = videoElm;
                 }
@@ -441,7 +471,7 @@ async function main() {
                     display: "inline", lineHeight: "20px", maxWidth: "75%",
                     height: "40px"
                 })
-                const title = await e("h3", p.title, titleYear, {
+                const title = await e("h3", fTitle(p.title), titleYear, {
                     fontFamily: "Roboto Slab", fontWeight: "600", fontSize: "20px",
                     display: "inline", marginRight: "7px"
                 });
@@ -470,7 +500,8 @@ async function main() {
                 } else if(link[layout].thumbnail) {
                     videoElm = link[layout].thumbnail;
                 } else {
-                    videoElm = await createThumbnail(link.url, W, H);
+                    const img = await getYoutubeThumbnail(link.url, "default");
+                    videoElm = await verticalColorsFromImage(img, W, H, 5);
                     const thumbnail = videoElm;
                     thumbnail.addEventListener("mouseenter", async () => {
                         const iframe = await embedViedo(link.url);
@@ -483,7 +514,7 @@ async function main() {
                 }
                 Object.assign(videoElm.style, {
                     width: `${W}px`, height: `${H}px`,
-                    backgroundColor: "#444"
+                    backgroundColor: C.dark
                 });
                 videoBloc.appendChild(videoElm);
 
@@ -546,8 +577,9 @@ async function main() {
         // MARK: Big
         "grand": {
             containerStyle: {
-                display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "80px 40px",
-                justifyContent: "center",
+                display: "flex", flexDirection: "column", gap: "80px 40px",
+                alignItems: "center",
+                marginTop: "20px"
             },
             createVideoBloc: async (p, layout) => {
                 const [W, H] = [1200, 800];
@@ -555,7 +587,33 @@ async function main() {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
                 });
 
-                const img = await createThumbnail(null, W, H);
+                let videoElm;
+                if(!p.links) p.links = [];
+                if(p.links.length === 0) p.links.push({url: null, description: null, host: null});
+                const link = p.links[0]; // only displayed link (others placed in a href)
+                if(!link[layout]) link[layout] = {};
+                if(link[layout].iframe) {
+                    videoElm = link[layout].iframe;
+                } else if(link[layout].thumbnail) {
+                    videoElm = link[layout].thumbnail;
+                } else {
+                    const img = await getYoutubeThumbnail(link.url, "default");
+                    videoElm = await verticalColorsFromImage(img, W, H, 5);
+                    const thumbnail = videoElm;
+                    thumbnail.addEventListener("mouseenter", async () => {
+                        const iframe = await embedViedo(link.url);
+                        if(!iframe) return; // ça réessaie à chaque nouveau mouseenter si les précédents ont échoué
+                        [iframe.width, iframe.height] = [W, H]; // pas style, width et height "directs"
+                        link[layout].iframe = iframe;
+                        thumbnail.replaceWith(iframe);
+                    });
+                    link[layout].thumbnail = videoElm;
+                }
+                Object.assign(videoElm.style, {
+                    width: `${W}px`, height: `${H}px`,
+                    backgroundColor: C.dark
+                });
+                videoBloc.appendChild(videoElm);
 
                 const texts = await e("div", "", videoBloc, {
                     display: "flex", flexDirection: "row",
@@ -573,7 +631,7 @@ async function main() {
                 if(p.client) {
                     const client = await e("span", p.client, texts, {
                         fontFamily: "Roboto Slab", fontWeight: "700",
-                        color: "#fff", backgroundColor: C.yellow,
+                        color: "#fff", backgroundColor: C.pink,
                         borderRadius: "4px",
                         padding: "4px 10px",
                         width: "fit-content",
@@ -588,7 +646,7 @@ async function main() {
                 });
 
                 const people = await e("span", "", texts, {
-                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "12px",
+                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "15px",
                     fontFamily: "Roboto",
                     margin: "0 30px 0 0"
                 });
@@ -617,9 +675,9 @@ async function main() {
                 });
                 for(const t of p.tags) {
                     const tg = await e("span", t, tags, {
-                        fontWeight: "400", fontStyle: "italic",
+                        fontSize: "12px", fontWeight: "400", fontStyle: "italic",
                         color: C.dark    , backgroundColor: C.dimGrey,
-                        padding: "0 16px",
+                        padding: "0 13px 2px 10px",
                         borderRadius: "10px",
                     });
                 }
@@ -637,21 +695,48 @@ async function main() {
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "petit";
+    const DEFAULTLAYOUT = "mini";
+    // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
-        ly.btn = await e("button", k, displaySizeButton_Div, {
-            fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
-            border: "none", borderRadius: "5px",
-            width: "50px"
-        });
         ly.active = k === DEFAULTLAYOUT;
-        Object.assign(ly.btn.style, await getBtnStyle(
-            ly.active ? "active" : "inactive"
-        ));
         ly.div = await e("div", "", videoGrid_Div, ly.containerStyle);
         ly.div.style.display = ly.active ? "flex" : "none";
     }
-
+    // add buttons
+    if(Object.keys(LAYOUTS).length === 4) {
+        const labels = Object.keys(LAYOUTS);
+        let l = 0;
+        for(let i = 0; i < 2; i++) {
+            const gp = await e("div", "", displaySizeButton_Div, {
+                display: "flex", flexDirection: "row", flexWrap: "wrap"
+            });
+            for(let i = 0; i < 2; i++) {
+                const k = labels[l++];
+                LAYOUTS[k].btn = await e("button", k, gp, {
+                    fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
+                    border: "none", borderRadius: "5px",
+                    width: "50px"
+                });
+            }
+        }
+        for(const [k, ly] of Object.entries(LAYOUTS)) {
+            Object.assign(ly.btn.style, await getBtnStyle(
+                ly.active ? "active" : "inactive"
+            ));
+        }
+    } else {
+        for(const [k, ly] of Object.entries(LAYOUTS)) {
+            ly.btn = await e("button", k, displaySizeButton_Div, {
+                fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
+                border: "none", borderRadius: "5px",
+                width: "50px"
+            });
+            Object.assign(ly.btn.style, await getBtnStyle(
+                ly.active ? "active" : "inactive"
+            ));
+        }
+    }
+    // set buttons
     for(const [k, v] of Object.entries(LAYOUTS)) {
         v.btn.addEventListener("click", async () => {
             v.active = true;

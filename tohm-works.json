@@ -1,8 +1,8 @@
 [
     {
-        "title": "Unil",
+        "title": "Après l'Unil",
         "year": 2018,
-        "pitch": "Après l'Unil",
+        "pitch": null,
         "tags": [
             "commercial",
             "motiondesign",
@@ -63,7 +63,7 @@
         "awards": null
     },
     {
-        "title": "Hoot",
+        "title": "Demo",
         "year": 2020,
         "pitch": null,
         "tags": [
@@ -174,7 +174,7 @@
         "awards": null
     },
     {
-        "title": "Tipee",
+        "title": "L'App Tipee",
         "year": 2018,
         "pitch": null,
         "tags": [
@@ -215,7 +215,7 @@
         "awards": null
     },
     {
-        "title": "TFT",
+        "title": "Global Sensibilisation",
         "year": 2020,
         "pitch": "Project for TFT.",
         "tags": [
@@ -310,7 +310,7 @@
         "awards": null
     },
     {
-        "title": "Carte de Voeux Raiffeisen",
+        "title": "Lieux Emblématiques",
         "year": 2020,
         "pitch": null,
         "tags": [
@@ -422,7 +422,7 @@
         "awards": null
     },
     {
-        "title": "Ketl",
+        "title": "L'App Ketl",
         "year": 2019,
         "pitch": null,
         "tags": [
@@ -451,7 +451,7 @@
         "awards": null
     },
     {
-        "title": "10 Best Practices",
+        "title": "Best Practices",
         "year": 2019,
         "pitch": "10 best practices before departure",
         "tags": [
@@ -483,7 +483,7 @@
         "awards": null
     },
     {
-        "title": "Feng Shui",
+        "title": "Le Feng Shui",
         "year": 2018,
         "pitch": null,
         "tags": [
@@ -552,7 +552,7 @@
         "awards": null
     },
     {
-        "title": "La Cité Des Métiers",
+        "title": "Quels Métier Plus tard ?",
         "year": 2019,
         "pitch": null,
         "tags": [
@@ -600,7 +600,7 @@
         "awards": null
     },
     {
-        "title": "Vagabond",
+        "title": "Offre Vagabond",
         "year": 2020,
         "pitch": "Project for Vagabond by Car Postal.",
         "tags": [
@@ -632,7 +632,7 @@
         "awards": null
     },
     {
-        "title": "BCVs",
+        "title": "Cartes De Paiement",
         "year": 2020,
         "pitch": null,
         "tags": [
@@ -671,7 +671,7 @@
         "awards": null
     },
     {
-        "title": "Association Sécurité Riviera",
+        "title": "Voeux en timelapse",
         "year": 2019,
         "pitch": null,
         "tags": [
@@ -680,7 +680,7 @@
             "illustration"
         ],
         "client": "ASR",
-        "description": "Carte de voeux de fin d'année réalisée en timelapse.",
+        "description": "Carte de voeux de fin d'année réalisée en timelapse pour l'Association Sécurité Riviera.",
         "people": [
             {
                 "name": "Tohm",
@@ -701,7 +701,7 @@
         "awards": null
     },
     {
-        "title": "Campagne Enfants Sans Tabac",
+        "title": "Campagne LPV",
         "year": 2021,
         "pitch": null,
         "tags": [
@@ -731,7 +731,7 @@
         "awards": null
     },
     {
-        "title": "HES-SO",
+        "title": "Filières HES-SO",
         "year": 2020,
         "pitch": null,
         "tags": [
@@ -1063,7 +1063,7 @@
         "awards": null
     },
     {
-        "title": "Joyeux Noël masqué",
+        "title": "Joyeux Noël Masqué",
         "year": 2021,
         "pitch": null,
         "tags": [
