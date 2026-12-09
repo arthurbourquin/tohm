@@ -299,9 +299,9 @@ async function main() {
             padding: "2px 12px"
         });
         if(v.active)
-            Object.assign(btn.style, await getBtnStyle("active", "tags"));
+            Object.assign(btn.style, await getBtnStyle("active"));
         else
-            Object.assign(btn.style, await getBtnStyle("inactive", "tags"));
+            Object.assign(btn.style, await getBtnStyle("inactive"));
         CATEGORIES[k].btn = btn;
     }
 
@@ -309,22 +309,22 @@ async function main() {
         v.btn.addEventListener("click", async () => {
             v.active = !v.active;
             if(v.active)
-                Object.assign(v.btn.style, await getBtnStyle("active", "tags"));
+                Object.assign(v.btn.style, await getBtnStyle("active"));
             else
-                Object.assign(v.btn.style, await getBtnStyle("inactive", "tags"));
+                Object.assign(v.btn.style, await getBtnStyle("inactive"));
             await display();
         });
         v.btn.addEventListener("mouseenter", async () => {
             if(v.active)
-                Object.assign(v.btn.style, await getBtnStyle("active:hover", "tags"));
+                Object.assign(v.btn.style, await getBtnStyle("active:hover"));
             else
-                Object.assign(v.btn.style, await getBtnStyle("inactive:hover", "tags"));
+                Object.assign(v.btn.style, await getBtnStyle("inactive:hover"));
         });
         v.btn.addEventListener("mouseleave", async () => {
             if(v.active)
-                Object.assign(v.btn.style, await getBtnStyle("active", "tags"));
+                Object.assign(v.btn.style, await getBtnStyle("active"));
             else
-                Object.assign(v.btn.style, await getBtnStyle("inactive", "tags"));
+                Object.assign(v.btn.style, await getBtnStyle("inactive"));
         });
     }
 
@@ -638,7 +638,7 @@ async function main() {
         else
             Object.assign(v.btn.style, await getBtnStyle("inactive", "layout"))
         v.div = await e("div", "", videoGrid_Div, v.containerStyle);
-        v.div.style.display = "none";
+        v.div.style.display = v.active ? "flex" : "none";
     }
 
     for(const [k, v] of Object.entries(LAYOUTS)) {
@@ -706,25 +706,21 @@ async function main() {
                         tags.add(t);
             const missingProjectVideoBlocs = PROJECTS.filter(p =>
                 p.tags.some(t => tags.has(t))
-                && !p.layou?.[layout]
             );
             const missingVideoBlocs = await Promise.all(
-                missingProjectVideoBlocs.map(p => LAYOUTS[layout].createVideoBloc(p, layout))
-            );
+                missingProjectVideoBlocs.map(async p => {
+                    const vb = await LAYOUTS[layout].createVideoBloc(p, layout);
+                    LAYOUTS[layout].div.appendChild(vb);
+            }));
             for(const p of PROJECTS) {
-                if(p.tags.some(t => tags.has(t))) {
-                    if(!p.layouts)
-                        p.layouts = {};
-                    if(!p.layouts[layout]) {
-                        p.layouts[layout] = await LAYOUTS[layout].createVideoBloc(p, layout);
-                        LAYOUTS[layout].div.appendChild(p.layouts[layout]);
-                    }
-                    p.layouts[layout].style.display = "flex";
-                } else {
-                    if(p.layouts && p.layouts[layout])
-                        p.layouts[layout].style.display = "none";
-                }
+                if(p.div)
+                    p.div.style.display =
+                        p.tags.some(t => tags.has(t))
+                        ? "flex"
+                        : "none";
             }
+            console.log(LAYOUTS[layout].div.style.display);
+            console.log(LAYOUTS[layout].div);
         } catch (e) {
             console.error("Error in display()", e);
             throw e;
