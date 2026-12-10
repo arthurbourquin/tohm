@@ -32,31 +32,19 @@ async function main() {
         return elm;
     };
 
-    const BTN_STYLES = {
-        "inactive":       [C.midGrey, C.dark,    C.dimGrey],
-        "active":         [C.dark,    C.yellow,  C.dark   ],
-        "active:hover":   [C.dark,    C.midGrey, C.yellow ],
-        "inactive:hover": [C.dark,    C.midGrey, C.midGrey],
-        "error":          ["red",     "#000",    "red"    ],
-    };
-    function getBtnStyle(mode) {
-        const [co, bg, bo] = BTN_STYLES[mode] ?? BTN_STYLES.error;
-        return { color: co, backgroundColor: bg, border: `1px solid ${bo}` };
-    }
-
 
 
     // MARK: Images
 
     let _pictoStar = null;
-    async function pictoStar() {
+    async function pictoStar(color=C.pink) {
         const S = 50;
         if(!_pictoStar) {
             const cvs = document.createElement("canvas");
             const s = S / 2;
             cvs.width = cvs.height = S;
             const ctx = cvs.getContext("2d");
-            ctx.fillStyle = C.pink;
+            ctx.fillStyle = color;
             ctx.beginPath();
             for(let i = 0; i < 10; i++) {
                 const t = Math.PI * 2 * i / 10;
@@ -273,23 +261,23 @@ async function main() {
     const DEFAULTCATEGORY = "shortmovie";
     const CATEGORIES = {
         "shortmovie": {
-            label: "Court-métrage", btn: null, active: true,
+            label: "Court-métrage", state: 1,
             tags: ["shortmovie", "videoclip", "fiction"],
         },
         "commande" : {
-            label: "Commande", btn: null, active: false,
+            label: "Commande", state: -1,
             tags: ["commercial"],
         },
         "animation": {
-            label: "Animation", btn: null, active: false,
+            label: "Animation", state: 0,
             tags: ["motiondesign", "animation", "2d", "3d", "illustration"],
         },
         "shooting": {
-            label: "Prise de vue réelle", btn: null, active: false,
+            label: "Prise de vue réelle", state: 0,
             tags: ["shooting", "liveaction", "vfx"],
         },
         "other": {
-            label: "Autre", btn: null, active: false,
+            label: "Autre", state: 0,
             tags: ["serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie", "miscellaneous"],
         }
     };
@@ -299,43 +287,80 @@ async function main() {
 
     const tagButtons_Div = document.getElementById("tagButtons_Div");
 
-    for(const cat of Object.values(CATEGORIES)) {
-        cat.btn = await e("button", cat.label, tagButtons_Div, {
+    const BUTTONSTYLE = {
+        // type of button
+        tag: {
             fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
-            border: "none", borderRadius: "99px",
-            padding: "2px 12px"
-        });
-        Object.assign(cat.btn.style, await getBtnStyle(
-            cat.active ? "active" : "inactive"
-        ));
+            borderRadius: "99px", padding: "3px 12px",
+            border: `1px solid ${C.dark}`
+        },
+        layout: {
+            fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
+            borderRadius: "3px", width: "50px",
+            border: `1px solid ${C.dark}`
+        },
+        // state of button
+        positive: {
+            color: C.dark, backgroundColor: C.yellow,
+            textDecoration: "none",
+        },
+        neutral: {
+            color: C.dark, backgroundColor: C.darkGrey,
+            textDecoration: "none",
+        },
+        negative: {
+            color: C.midGrey, backgroundColor: C.dark,
+            textDecoration: "line-through", textDecorationThickness: "2px",
+        },
+        hover: {
+             border: `1px solid ${C.dark}`,
+        },
+        notHover: {
+             border: `1px solid ${C.dark}`,
+        }
+    }
+    BUTTONSTYLE.active   = BUTTONSTYLE.positive;
+    BUTTONSTYLE.inactive = BUTTONSTYLE.neutral;
+    BUTTONSTYLE[true]  = BUTTONSTYLE.positive;
+    BUTTONSTYLE[false] = BUTTONSTYLE.neutral;
+    BUTTONSTYLE[-1] = BUTTONSTYLE.negative;
+    BUTTONSTYLE[0]  = BUTTONSTYLE.neutral;
+    BUTTONSTYLE[1]  = BUTTONSTYLE.positive;
+
+    for(const cat of Object.values(CATEGORIES)) {
+        cat.btn = await e("button", cat.label, tagButtons_Div,
+            {...BUTTONSTYLE.tag, ...BUTTONSTYLE[cat.state]}
+        );
     }
 
     for(const [k, v] of Object.entries(CATEGORIES)) {
+        // click -> neutral or positive (simplified navigation)
+        // double click -> negative ("advanced" navigation)
         v.btn.addEventListener("click", async () => {
-            v.active = !v.active;
-            if(v.active)
-                Object.assign(v.btn.style, await getBtnStyle("active"));
-            else
-                Object.assign(v.btn.style, await getBtnStyle("inactive"));
+            v.state =
+                v.state ===  0 ?  1 :
+                v.state === -1 ?  1 :
+                v.state ===  1 ?  0 :
+                2; // error
+            if(v.state === 2) {
+                console.warn("Value error in button state"),
+                v.state = 0;
+            }
+            Object.assign(v.btn.style, BUTTONSTYLE[v.state]);
+            await display();
+        });
+        v.btn.addEventListener("dblclick", async () => {
+            v.state = -1;
+            Object.assign(v.btn.style, BUTTONSTYLE[v.state]);
             await display();
         });
         v.btn.addEventListener("mouseenter", async () => {
-            if(v.active)
-                Object.assign(v.btn.style, await getBtnStyle("active:hover"));
-            else
-                Object.assign(v.btn.style, await getBtnStyle("inactive:hover"));
+            Object.assign(v.btn.style, BUTTONSTYLE.hover);
         });
         v.btn.addEventListener("mouseleave", async () => {
-            if(v.active)
-                Object.assign(v.btn.style, await getBtnStyle("active"));
-            else
-                Object.assign(v.btn.style, await getBtnStyle("inactive"));
+            Object.assign(v.btn.style, BUTTONSTYLE.notHover);
         });
     }
-
-
-
-
 
 
 
@@ -355,7 +380,8 @@ async function main() {
             createVideoBloc: async (p, layout) => {
                 const videoBloc = await e("span", "", null, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "7px",
-                    fontFamily: "Roboto", fontWeight: "500", fontSize: "14px"
+                    fontFamily: "Roboto", fontWeight: "500", fontSize: "14px",
+                    order: p.order
                 });
                 for(let i = 0; i < p.links.length; i++) {
                     let a;
@@ -381,7 +407,8 @@ async function main() {
                 const [W, H] = YOUTUBETHUMBNAILSSPECS["default"];
                 const videoBloc = await e("span", "", null, {
                     display: "flex", flexDirection: "column", flexWrap: "wrap", gap: "3px",
-                    width: `${W}px`
+                    width: `${W}px`,
+                    order: p.order
                 });
                 const title = await e("span", fTitle(p.title), videoBloc, {
                     display: "flex", alignItems: "flex-end",
@@ -431,11 +458,13 @@ async function main() {
             containerStyle: {
                 display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "80px 40px",
                 justifyContent: "center",
+                marginTop: "30px"
             },
             createVideoBloc: async (p, layout) => {
                 const [W, H] = [300, 200];
                 const videoBloc = await e("div", "", null, {
-                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px"
+                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px",
+                    order: p.order
                 });
 
                 const header = await e("div", "", videoBloc, {
@@ -520,17 +549,25 @@ async function main() {
                         people.innerHTML += "&nbsp;"
                 }
 
-                const tags = await e("div", "", videoBloc, {
-                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "3px"
-                });
-                for(const t of p.tags) {
-                    const tg = await e("span", t, tags, {
-                        fontSize: "8px", fontWeight: "600", fontStyle: "italic",
-                        color: C.dark    , backgroundColor: C.darkGrey,
-                        padding: "0px 6px 2px 3px",
-                        borderRadius: "10px",
-                    });
-                }
+                if(p.awards)
+                    for(const aw of p.awards) {
+                        const elm = await e("span", "", videoBloc, {
+                            display: "flex", flexDirection: "row", alignItems: "center", gap: "5px",
+                            fontSize: "9px"
+                        });
+                        const medal = await pictoStar(C.dimWhite);elm.appendChild(medal);Object.assign(medal.style, {
+                            width: "9px"
+                        });
+                        const title = await e("span", aw.title, elm, {
+                            fontFamily: "Roboto Slab", fontStyle: "italic", fontWeight: "700"
+                        });
+                        const org = await e("span", aw.organisation, elm, {
+                            fontFamily: "Roboto", fontWeight: "300", color: C.pink
+                        });
+                        const year = await e("span", aw.year, elm, {
+                            fontFamily: "Roboto", fontWeight: "100"
+                        });
+                    }
 
                 if(p.links.length > 1) {
                     const otherLinks = await e("div", "", videoBloc, {
@@ -553,8 +590,7 @@ async function main() {
         "grand": {
             containerStyle: {
                 display: "flex", flexDirection: "column", gap: "80px 40px",
-                alignItems: "center",
-                marginTop: "20px"
+                alignItems: "center", marginTop: "20px",
             },
             createVideoBloc: async (p, layout) => {
                 const [W, H] = [1200, 800];
@@ -696,7 +732,7 @@ async function main() {
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "grand";
+    const DEFAULTLAYOUT = "moyen";
     // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
         ly.active = k === DEFAULTLAYOUT;
@@ -713,58 +749,33 @@ async function main() {
             });
             for(let i = 0; i < 2; i++) {
                 const k = labels[l++];
-                LAYOUTS[k].btn = await e("button", k, gp, {
-                    fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
-                    border: "none", borderRadius: "5px",
-                    width: "50px"
-                });
+                LAYOUTS[k].btn = await e("button", k, gp, {});
             }
         }
-        for(const [k, ly] of Object.entries(LAYOUTS)) {
-            Object.assign(ly.btn.style, await getBtnStyle(
-                ly.active ? "active" : "inactive"
-            ));
-        }
     } else {
-        for(const [k, ly] of Object.entries(LAYOUTS)) {
-            ly.btn = await e("button", k, displaySizeButton_Div, {
-                fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
-                border: "none", borderRadius: "5px",
-                width: "50px"
-            });
-            Object.assign(ly.btn.style, await getBtnStyle(
-                ly.active ? "active" : "inactive"
-            ));
-        }
+        for(const [k, ly] of Object.entries(LAYOUTS))
+            ly.btn = await e("button", k, displaySizeButton_Div, {});
     }
-    // set buttons
+    for(const ly of Object.values(LAYOUTS)) {
+        Object.assign(ly.btn.style, 
+            {...BUTTONSTYLE.layout, ...BUTTONSTYLE[ly.active]}
+        );
+    }
+
+    // button listeners
     for(const [k, v] of Object.entries(LAYOUTS)) {
         v.btn.addEventListener("click", async () => {
-            v.active = true;
-            Object.assign(v.btn.style, await getBtnStyle(
-                "active", "layout"
-            ));
             for(const [k2, v2] of Object.entries(LAYOUTS)) {
-                if(k !== k2) {
-                    v2.active = false;
-                    Object.assign(v2.btn.style, await getBtnStyle(
-                        "inactive", "layout"
-                    ));
-                }
+                v2.active = k === k2;
+                Object.assign(v2.btn.style, BUTTONSTYLE[v2.active]);
             }
             await display(k);
         });
         v.btn.addEventListener("mouseenter", async () => {
-            Object.assign(v.btn.style, await getBtnStyle(
-                LAYOUTS[k].active ? "active:hover" : "inactive:hover",
-                "layout"
-            ))
+            Object.assign(v.btn.style, BUTTONSTYLE.hover);
         });
         v.btn.addEventListener("mouseleave", async () => {
-            Object.assign(v.btn.style, await getBtnStyle(
-                LAYOUTS[k].active ? "active" : "inactive",
-                "layout"
-            ))
+            Object.assign(v.btn.style, BUTTONSTYLE.notHover);
         });
     }
 
@@ -781,10 +792,28 @@ async function main() {
             v.btn.disabled = false;
     }
 
-
+    async function getTags() {
+        return new Set(
+            Object.values(CATEGORIES)
+            .filter(c => c.active)
+            .map(c => c.tags)
+            .flat())
+    }
+    async function _getTags(v) {
+        return new Set(
+            Object.values(CATEGORIES)
+            .filter(c => c.state === v)
+            .map(c => c.tags)
+            .flat())
+    }
+    async function getTagsTer() {
+        return {
+            positive: await _getTags(1),
+            negative: await _getTags(-1),
+        }
+    }
     // MARK: DISPLAY
 
-    let displayCount = 0;
     async function display({
         specificLayout=null,
         specificTags=null
@@ -801,14 +830,10 @@ async function main() {
                 ly.div.style.display =
                     k === layout ? "flex" : "none";
             // tags
-            const tags = specificTags ?? new Set(
-                Object.values(CATEGORIES)
-                .filter(c => c.active)
-                .map(c => c.tags)
-                .flat()
-            );
+            const tags = specificTags ?? await getTagsTer();
             const misP = PROJECTS.filter(p =>
-                p.tags.some(t => tags.has(t))
+                p.tags.some(t => tags.positive.has(t))
+                && !p.tags.some(t => tags.negative.has(t))
                 && !p[layout]
             );
             await Promise.all(
@@ -820,7 +845,8 @@ async function main() {
             for(const p of PROJECTS) {
                 if(p[layout])
                     p[layout].div.style.display =
-                        p.tags.some(t => tags.has(t))
+                        p.tags.some(t => tags.positive.has(t))
+                        && !p.tags.some(t => tags.negative.has(t))
                         ? "flex"
                         : "none";
             }
