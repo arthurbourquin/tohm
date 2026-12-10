@@ -19,7 +19,15 @@ async function main() {
     Object.values(PROJECTS).sort((p1, p2) => p2.year - p1.year).forEach(
         (p, i) => p.order = i
     );
-
+    // put roles in tags
+    PROJECTS.forEach(w => {
+        if(!w.tags) w.tags = [];
+        w.credits.forEach(p => {
+            p.roles.forEach(r => {
+                w.tags.push(r);
+            });
+        });
+    });
 
 
     // MARK: HTML
@@ -262,23 +270,23 @@ async function main() {
     const CATEGORIES = {
         "shortmovie": {
             label: "Court-métrage", state: 1,
-            tags: ["shortmovie", "videoclip", "fiction"],
+            tags: ["Short Movie", "Self Production", "Fiction", "Music Video"],
         },
         "commande" : {
             label: "Commande", state: -1,
-            tags: ["commercial"],
+            tags: ["Commercial"],
         },
         "animation": {
             label: "Animation", state: 0,
-            tags: ["motiondesign", "animation", "2d", "3d", "illustration"],
+            tags: ["Illustration", "Animation", "Motion Design", "3D", ],
         },
         "shooting": {
             label: "Prise de vue réelle", state: 0,
-            tags: ["shooting", "liveaction", "vfx"],
+            tags: ["Diretor Of Photography", "VFX", "Acting", "Photography", ],
         },
         "other": {
             label: "Autre", state: 0,
-            tags: ["serie", "humour", "sounddesign", "mix", "voiceover", "ai", "indie", "miscellaneous"],
+            tags: ["Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"],
         }
     };
     for(const [k, cat] of Object.entries(CATEGORIES)) {
@@ -461,7 +469,7 @@ async function main() {
                 marginTop: "30px"
             },
             createVideoBloc: async (p, layout) => {
-                const [W, H] = [300, 200];
+                const [W, H] = [400, 210];
                 const videoBloc = await e("div", "", null, {
                     display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px",
                     order: p.order
@@ -472,15 +480,15 @@ async function main() {
                     alignItems: "baseline"
                 });
                 const titleYear = await e("div", "", header, {
-                    display: "inline", lineHeight: "20px", maxWidth: "75%",
-                    height: "40px"
+                    display: "inline", maxWidth: "75%",
+                    lineHeight: "26px", height: "50px" // 
                 })
                 const title = await e("h3", fTitle(p.title), titleYear, {
-                    fontFamily: "Roboto Slab", fontWeight: "600", fontSize: "20px",
-                    display: "inline", marginRight: "7px"
+                    fontFamily: "Roboto Slab", fontWeight: "600", fontSize: "22px",
+                    display: "inline", marginRight: "10px"
                 });
                 const year = await e("span", p.year, titleYear, {
-                    fontFamily: "Roboto", fontWeight: "200", fontSize: "16px"
+                    fontFamily: "Roboto", fontWeight: "100", fontSize: "22px"
                 });
                 if(p.client !== null) {
                     const client = await e("span", p.client, header, {
@@ -526,27 +534,27 @@ async function main() {
                     fontFamily: "Roboto", fontSize: "14px"
                 });
 
-                const people = await e("span", "", videoBloc, {
+                const credits = await e("span", "", videoBloc, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "2px",
                     fontSize: "10px", fontFamily: "Roboto"
                 });
-                for(const person of p.people) {
+                for(const person of p.credits) {
                     if(person.name) {
-                        const name = await e("span", person.name, people, {
+                        const name = await e("span", person.name, credits, {
                             color: C.midGrey
                         });
                     }
-                    if(person.functions) {
-                        for(const f of person.functions) {
-                            const fun = await e("span", f, people, {
+                    if(person.roles) {
+                        for(const f of person.roles) {
+                            const fun = await e("span", f, credits, {
                                 display: "flex", flexDirection: "column",
                                 fontStyle: "italic",
                                 color: C.dimGrey
                             });
                         }
                     }
-                    if(person.name || person.functions)
-                        people.innerHTML += "&nbsp;"
+                    if(person.name || person.roles)
+                        credits.innerHTML += "&nbsp;"
                 }
 
                 if(p.awards)
@@ -682,21 +690,21 @@ async function main() {
                     margin: "0 30px 0 0"
                 });
 
-                const people = await e("span", "", texts, {
+                const credits = await e("span", "", texts, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "15px",
                     fontFamily: "Roboto",
                     margin: "0 30px 0 0"
                 });
-                for(const person of p.people) {
+                for(const person of p.credits) {
                     if(!person.name) continue;
-                    const col = await e("div", "", people, {
+                    const col = await e("div", "", credits, {
                         display: "flex", flexDirection: "column", maxWidth: "160px"
                     });
                     const name = await e("span", person.name, col, {
                         color: C.midGrey
                     });
-                    if(person.functions) {
-                        for(const f of person.functions) {
+                    if(person.roles) {
+                        for(const f of person.roles) {
                             const fun = await e("span", f, col, {
                                 display: "flex", flexDirection: "column",
                                 fontStyle: "italic",
@@ -792,13 +800,6 @@ async function main() {
             v.btn.disabled = false;
     }
 
-    async function getTags() {
-        return new Set(
-            Object.values(CATEGORIES)
-            .filter(c => c.active)
-            .map(c => c.tags)
-            .flat())
-    }
     async function _getTags(v) {
         return new Set(
             Object.values(CATEGORIES)
