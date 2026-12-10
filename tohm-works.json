@@ -1460,17 +1460,22 @@
         ],
         "client": null,
         "description": "Court-métrage réalisé dans le cadre du 48 Hour Film Project Genève",
-        "people": [],
-        "credits": {
-            "artdirection": ["Yoan Falquet", "Baptiste Mesot"],
-            "script": ["Baptiste Mesot"],
-            "editing": ["Magali Croci", "Thibault Viglino"],
-            "storyboard": ["Arthur Bourquin"],
-            "animation": ["Yoan Falquet", "Laurent Rohrbasser", "Arthur Bourquin", "Valentin Babel", "Jordan Vaha", "Cyril Dellenbach", "Thibault Viglino"],
-            "sounddesign": ["Jason Tzanos"],
-            "music": ["Benjamin Roth"],
-            "voice": ["Laurette Heim", "Sara de Maio"]
-        },
+        "people": [
+            {"name": "Yoan Falquet", "functions": ["Direction Artistique", "Animation"]},
+            {"name": "Baptiste Mesot", "functions": ["Direction Artistique"]},
+            {"name": "Magali Croci", "functions": ["Montage"]},
+            {"name": "Thibault Viglino", "functions": ["Montage"]},
+            {"name": "Arthur Bourquin", "functions": ["Storyboard", "Animation"]},
+            {"name": "Laurent Rohrbasser", "functions": ["Animation"]},
+            {"name": "Valentin Babel", "functions": ["Animation"]},
+            {"name": "Jordan Vaha", "functions": ["Animation"]},
+            {"name": "Cyril Dellenbach", "functions": ["Animation"]},
+            {"name": "Thibault Viglino", "functions": ["Animation"]},
+            {"name": "Tason Tzanos", "functions": ["Sound Design"]},
+            {"name": "Benjamin Roth", "functions": ["Musique"]},
+            {"name": "Laurette Heim", "functions": ["Voix"]},
+            {"name": "Sara de Maio", "functions": ["Voix"]}
+        ],
         "links": [
             {
                 "url": "https://www.youtube.com/watch?app=desktop&v=VBvt8yBR3AU",
