@@ -13,21 +13,60 @@ async function main() {
 
     // MARK: Fetch
 
+    // fetch .json
     const r = await fetch("./tohm-works.json", {cache: "no-store"});
     if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
     const PROJECTS = await r.json();
+
+    // enrich json with tags from .csv
+    async function addTagsFromCsvFile(){
+        const r = await fetch("tohm-works.csv", {cache: "no-store"});
+        if(!r.ok) throw new Error(`csv file load failed: ${r.status}`);
+        const rawCsv = await r.text()
+        const csv = rawCsv.split("\n").map(row => row.split(","));
+        // verifications
+        const t1 = PROJECTS.map(p => p.title).sort();
+        const t2 = csv.map(row => row[0]).filter(str => str !== "").sort();
+        if(t1.length !== t2.length)
+            console.warn("project count mismatch");
+        for(let i = 0; i < t1.length; i++)
+            if(t1[i] !== t2[i])
+                console.warn("project mismatch", t1[i], t2[i])
+        // process
+        const tags = csv[0];
+        const tagsDict = {};
+        for(let i = 1; i < csv.length; i++) {
+            const row = csv[i];
+            const title = row[0];
+            tagsDict[title] = [];
+            for(let j = 1; j < tags.length; j++)
+                if(row[j] !== "")
+                    tagsDict[title].push(tags[j])
+        }
+        PROJECTS.forEach(p => {
+            p.tags = tagsDict[p.title];
+        })
+    }
+    await addTagsFromCsvFile();
+
+
+    // add order
     Object.values(PROJECTS).sort((p1, p2) => p2.year - p1.year).forEach(
         (p, i) => p.order = i
     );
+
     // put roles in tags
     PROJECTS.forEach(w => {
-        if(!w.tags) w.tags = [];
+        if(!w.tags) w.tags = new Set();
+        w.tags = new Set(w.tags);
         w.credits.forEach(p => {
             p.roles.forEach(r => {
-                w.tags.push(r);
+                w.tags.add(r);
             });
         });
+        w.tags = [...w.tags];
     });
+
 
 
     // MARK: HTML
@@ -203,6 +242,7 @@ async function main() {
                 img_.onerror = () => resolve(null);
                 img_.src = src;
             });
+            if(!img) throw new Error("youtube thumbnail failed");
             return img;
         } catch {
             const [W, H] = YOUTUBETHUMBNAILSSPECS[size];
@@ -266,14 +306,14 @@ async function main() {
 
     // MARK: Catergories
 
-    const DEFAULTCATEGORY = "shortmovie";
+    const BTNSTATE = {positive: 1, negative: -1, neutral: 0};
     const CATEGORIES = {
         "shortmovie": {
-            label: "Court-métrage", state: 1,
+            label: "Court-métrage", state: BTNSTATE.positive,
             tags: ["Short Movie", "Self Production", "Fiction", "Music Video"],
         },
         "commande" : {
-            label: "Commande", state: -1,
+            label: "Commande", state: BTNSTATE.neutral,
             tags: ["Commercial"],
         },
         "animation": {
@@ -281,22 +321,19 @@ async function main() {
             tags: ["Illustration", "Animation", "Motion Design", "3D", ],
         },
         "shooting": {
-            label: "Prise de vue réelle", state: 0,
+            label: "Prise de vue réelle", state: BTNSTATE.neutral,
             tags: ["Diretor Of Photography", "VFX", "Acting", "Photography", ],
         },
         "other": {
-            label: "Autre", state: 0,
+            label: "Autre", state: BTNSTATE.neutral,
             tags: ["Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"],
         }
     };
-    for(const [k, cat] of Object.entries(CATEGORIES)) {
-        cat.active = k === DEFAULTCATEGORY;
-    }
 
     const tagButtons_Div = document.getElementById("tagButtons_Div");
 
     const BUTTONSTYLE = {
-        // type of button
+        // type
         tag: {
             fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
             borderRadius: "99px", padding: "3px 12px",
@@ -307,7 +344,7 @@ async function main() {
             borderRadius: "3px", width: "50px",
             border: `1px solid ${C.dark}`
         },
-        // state of button
+        // state
         positive: {
             color: C.dark, backgroundColor: C.yellow,
             textDecoration: "none",
@@ -321,7 +358,7 @@ async function main() {
             textDecoration: "line-through", textDecorationThickness: "2px",
         },
         hover: {
-             border: `1px solid ${C.dark}`,
+             border: `1px solid ${C.midGrey}`,
         },
         notHover: {
              border: `1px solid ${C.dark}`,
@@ -442,6 +479,7 @@ async function main() {
                     backgroundColor: "#444"
                 });
                 videoBloc.appendChild(videoElm);
+
                 if(p.client)
                     await e("span", p.client, videoBloc, {
                         textAlign: "right", color: C.pink,
@@ -734,13 +772,13 @@ async function main() {
 
 
 
-    // MARK: Layouts++
+    // MARK: Layouts complete
 
     const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "moyen";
+    const DEFAULTLAYOUT = "grand";
     // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
         ly.active = k === DEFAULTLAYOUT;

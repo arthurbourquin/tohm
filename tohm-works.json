@@ -3,9 +3,6 @@
         "title": "Après l'Unil",
         "year": 2018,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "Unil",
         "description": "Vidéo de présentation du Service d'Orientation et Carrière de l'Unil.",
         "links": [
@@ -46,9 +43,6 @@
         "title": "Showreel 2023",
         "year": 2023,
         "pitch": "Showreel",
-        "tags": [
-            "Miscellaneous"
-        ],
         "client": null,
         "description": "Bande démo de Tohm Studio",
         "links": [
@@ -69,9 +63,6 @@
         "title": "Demo",
         "year": 2020,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "Hoot",
         "description": "Présentation de services : prises de vues réelles, retouches numériques, effets visuels numériques, montage, motion design, graphisme, habillage sonore et composition musicale.",
         "links": [
@@ -113,9 +104,6 @@
         "title": "Onboarding",
         "year": 2019,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "PMI",
         "description": "Mise en scène de tout le processus de recrutement sous forme humoristique et néanmoins professionnelle et sérieuse.",
         "links": [
@@ -150,9 +138,6 @@
         "title": "Vision 2025",
         "year": 2019,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "tl",
         "description": "Présentation de la Vision 2025 des Transports Lausannois",
         "links": [
@@ -187,10 +172,6 @@
         "title": "L'App Tipee",
         "year": 2018,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "Tipee",
         "description": "Présentation de la plateforme Tipee sous forme de court-métrage humoristique et tutoriel",
         "links": [
@@ -229,9 +210,6 @@
         "title": "Global Sensibilisation",
         "year": 2020,
         "pitch": "Project for TFT.",
-        "tags": [
-            "Commercial"
-        ],
         "client": "TFT",
         "description": "Vidéo de sensibilisation.",
         "links": [
@@ -254,9 +232,6 @@
         "title": "Smart Pet Care",
         "year": 2019,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "SPC",
         "description": "Présentation du produit Smart Pet Care, dispositif aidant les chats domestiques à garder la forme.",
         "links": [
@@ -291,10 +266,6 @@
         "title": "Nouveaux Sentiers",
         "year": 2021,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "RDM",
         "description": "Présentation d'une stratégie Région Dents Du Midi()",
         "links": [
@@ -329,10 +300,6 @@
         "title": "Lieux Emblématiques",
         "year": 2020,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "Raiffeisen",
         "description": "Carte de voeux mettant en scène les différents mieux emblématique de la région.",
         "links": [
@@ -364,10 +331,6 @@
         "title": "Odience",
         "year": 2021,
         "pitch": "Share it as you live it.",
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "Odience",
         "description": "Publicité pour l'application Odience.",
         "links": [
@@ -432,9 +395,6 @@
         "title": "L'App Ketl",
         "year": 2019,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "Ketl",
         "description": "Publicité pour Ketl, application de gestion de documents avec IA.",
         "links": [
@@ -467,10 +427,6 @@
         "title": "Best Practices",
         "year": 2019,
         "pitch": "10 best practices before departure",
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "FICC",
         "description": "Dix vidéos expliquant de manière ludique les précautions à prendre avant un voyage en caravane",
         "links": [
@@ -505,9 +461,6 @@
         "title": "Le Feng Shui",
         "year": 2018,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "FS",
         "description": "Première partie d'une vidéo de commande mettant en scène la génèse du Feng Shui.",
         "links": [
@@ -542,10 +495,6 @@
         "title": "Le Farinet",
         "year": 2020,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "Le Farinet",
         "description": "Présentation de la monnaie complémentaire locale valaisanne 'Le Farinet'",
         "links": [
@@ -577,14 +526,9 @@
         ]
     },
     {
-        "title": "Quels Métier Plus tard ?",
+        "title": "Après l'école",
         "year": 2019,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour",
-            "Self Production"
-        ],
         "client": "Cité Des Métiers",
         "description": "Quatre vidéos de présentation de la Cité des Métiers du Grand Genève",
         "links": [
@@ -631,10 +575,6 @@
         "title": "Offre Vagabond",
         "year": 2020,
         "pitch": "Project for Vagabond by Car Postal.",
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "Car Postal",
         "description": "Publicité pour un abonnement Car Postal.",
         "links": [
@@ -669,10 +609,6 @@
         "title": "Cartes De Paiement",
         "year": 2020,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "BCVs",
         "description": "Publicités, deux histoires et une publicité standard pour carte Maestro.",
         "links": [
@@ -715,9 +651,6 @@
         "title": "Voeux en timelapse",
         "year": 2019,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "ASR",
         "description": "Carte de voeux de fin d'année réalisée en timelapse pour l'Association Sécurité Riviera.",
         "links": [
@@ -742,9 +675,6 @@
         "title": "Campagne LPV",
         "year": 2021,
         "pitch": null,
-        "tags": [
-            "Commercial"
-        ],
         "client": "LPV",
         "description": "Courte vidéo de sensibilisation de la Ligue Pulmonaire Vaudoise quant à une votation",
         "links": [
@@ -768,10 +698,6 @@
         "title": "Filières HES-SO",
         "year": 2020,
         "pitch": null,
-        "tags": [
-            "Commercial",
-            "Humour"
-        ],
         "client": "HES-SO",
         "description": "Réalisation de 15 vidéos courtes présentant les filières de la HES-SO.",
         "links": [
@@ -862,11 +788,6 @@
         "title": "Super Dépanneur",
         "year": 2021,
         "pitch": null,
-        "tags": [
-            "Humour",
-            "Commercial",
-            "Short Movie"
-        ],
         "client": "B-Groupe",
         "description": "Les défaillances des commodités domestiques deviennent vite de l'histoire ancienne face à la détermination, la puissance et la maîtrise de Super Dépanneur, tout droit sorti des anales de l'histoire de la bande dessinée américaine et au service des valaisans modernes.",
         "links": [
@@ -917,10 +838,6 @@
         "title": "Les Tutos de Jacky",
         "year": 2014,
         "pitch": "Photo de profil",
-        "tags": [
-            "Humour",
-            "Short Movie"
-        ],
         "client": null,
         "description": "Une dizaine de tutoriels pour apprendre les ordinateurs mais aussi pour apprendre la vie.",
         "links": [
@@ -945,10 +862,6 @@
         "title": "Les Cosmorégulateurs",
         "year": 2008,
         "pitch": "Dans l'espace il y a des méchants, alors... il y a des gentils !",
-        "tags": [
-            "Humour",
-            "Short Movie"
-        ],
         "client": null,
         "description": "Court-métrage futuriste humoristique réalisé dans le cadre des courts-métrages mensuels organisé par Arkaös.",
         "links": [
@@ -1012,10 +925,6 @@
         "title": "La Faille Spatiotemporelle",
         "year": 2007,
         "pitch": "Ghl va-t-il réussir la mission confiée par son boss caféinomane ?",
-        "tags": [
-            "Humour",
-            "Short Movie"
-        ],
         "client": null,
         "description": "Court-métrage réalisé dans le cadre du Sismics Festival, notre premier court-métrage avec Benohit.",
         "links": [
@@ -1050,10 +959,6 @@
         "title": "Galaxien Coprophage",
         "year": 2014,
         "pitch": "Il est passé par ici, il repassera par là...",
-        "tags": [
-            "Humour",
-            "Short Movie"
-        ],
         "client": null,
         "description": "Court-métrage humoristique futuriste réalisé dans aucun cadre (ce qui – avec le recul – me laisse croire que ce n'est pas la meilleure option pour se faire connaître...).",
         "links": [
@@ -1088,12 +993,6 @@
         "title": "Les PsyCosmonautes",
         "year": 2012,
         "pitch": "Les PsyCosmonautes vont-ils réussir à sauver le Terre de sa propre folie autodestructrice ?",
-        "tags": [
-            "Short Movie",
-            "Humour",
-            "Fiction",
-            "Self Production"
-        ],
         "client": null,
         "description": "Court-métrage futuriste humoristique réslisé dans le cadre du Festival d'Ailleurs (Maison d'Ailleurs, Yverdon).",
         "links": [
@@ -1132,7 +1031,6 @@
         "title": "Joyeux Noël Masqué",
         "year": 2021,
         "pitch": null,
-        "tags": [],
         "client": null,
         "description": "Carte de voeux de Noël sous forme de vidéo humoristique en plein Covid.",
         "links": [
@@ -1157,10 +1055,6 @@
         "title": "Morgenstern",
         "year": 2021,
         "pitch": null,
-        "tags": [
-            "Music Video",
-            "Self Production"
-        ],
         "client": null,
         "description": "Vidéo démo du 'Morgenstern', rig pour prise de vue circulaire avec danseur crump.",
         "links": [
@@ -1213,10 +1107,6 @@
         "title": "Régie Cid",
         "year": null,
         "pitch": "Un jeux vidéo sans plus de pitié que le monde réel des régies immobilières.",
-        "tags": [
-            "Self Production",
-            "Humour"
-        ],
         "client": null,
         "description": "Court-métrage réalisé dans le cadre du Courge Métrage Festival",
         "links": [
@@ -1287,12 +1177,6 @@
         "title": "Randonnée Étoile",
         "year": 2026,
         "pitch": "Pour sauver les humains d'une éventuelle explosion encéphallique simultannée, une équipe de personnes tentent de rejoindre une planète où y aura peut-être la solution. Vont-ils y arriver ?",
-        "tags": [
-            "Fiction",
-            "Short Movie",
-            "Self Production",
-            "Humour"
-        ],
         "client": null,
         "description": "Court-métrage réalisé dans le cadre de Tournez-Court du VIFFF 2026",
         "links": [
@@ -1334,12 +1218,6 @@
         "title": "Terminaraison",
         "year": 2025,
         "pitch": "Aller retourner dans le passé du futur pour sauver le futur du présent passé : pas si simple !",
-        "tags": [
-            "Fiction",
-            "Short Movie",
-            "Self Production",
-            "Humour"
-        ],
         "client": null,
         "description": "Court-métrage réalisé dans le cadre de Tournez-Court du VIFFF 2026",
         "links": [
@@ -1404,12 +1282,6 @@
         "title": "Rainbow Fish",
         "year": 2014,
         "pitch": null,
-        "tags": [
-            "Fiction",
-            "Short Movie",
-            "Music Video",
-            "Self Production"
-        ],
         "client": null,
         "description": "Clip musical pour le morceau Rainbow Fish (Tohm)",
         "links": [
@@ -1463,11 +1335,6 @@
         "title": "Crépuscule",
         "year": 2023,
         "pitch": null,
-        "tags": [
-            "Fiction",
-            "Short Movie",
-            "Self Production"
-        ],
         "client": null,
         "description": "Court-métrage réalisé dans le cadre du 48 Hour Film Project Genève",
         "links": [
