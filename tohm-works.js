@@ -1,7 +1,16 @@
 async function main() {
 
     const C = {
-        yellow: "#ffc300", pink: "#ea498b",
+        yellow:     "#ffc300",
+        pink:       "#ea498b",
+        brown:      "#7a4b38",
+        red:        "#e83b30",
+        orange:     "#f16d20",
+        LightGreen: "#67ae40",
+        darkGreen:  "#1b7e4e",
+        cyan:       "#30bcd1",
+        blue:       "#424dec",
+        purple:     "#a161cb",
         dark: "#222", darkGrey: "#444", dimGrey: "#666", midGrey: "#999", dimWhite: "#ddd"
     };
 
@@ -112,7 +121,57 @@ async function main() {
         return cvs;
     }
 
-    async function _thumbnailFallback(W, H) {
+    let _pictoVimeo = null;
+    async function pictoVimeo() {
+        const S = 32;
+        if(!_pictoVimeo) {
+            const cvs = document.createElement("canvas");
+            cvs.width = cvs.height = S;
+            const ctx = cvs.getContext("2d");
+            ctx.fillStyle = "#fff";
+            ctx.beginPath();
+            ctx.arc(S/2, S/2, S/2, 0, Math.PI * 2);
+            ctx.fill()
+            ctx.fillStyle = "#284dab";
+            ctx.font = `bold ${S / 2}px 'Arial'`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("V", S/2, S/2);
+            _pictoVimeo = cvs;
+        }
+        const cvs = document.createElement("canvas");
+        cvs.width = cvs.height = S;
+        const ctx = cvs.getContext("2d");
+        ctx.drawImage(_pictoVimeo, 0, 0);
+        return cvs;
+    }
+
+    let _pictoYoutube = null;
+    async function pictoYoutube() {
+        const S = 32;
+        if(!_pictoVimeo) {
+            const cvs = document.createElement("canvas");
+            cvs.width = cvs.height = S;
+            const ctx = cvs.getContext("2d");
+            ctx.fillStyle = "#fff";
+            ctx.beginPath();
+            ctx.arc(S/2, S/2, S/2, 0, Math.PI * 2);
+            ctx.fill()
+            ctx.fillStyle = "#c62828";
+            ctx.font = `bold ${S / 2}px 'Arial'`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("Y", S/2, S/2);
+            _pictoVimeo = cvs;
+        }
+        const cvs = document.createElement("canvas");
+        cvs.width = cvs.height = S;
+        const ctx = cvs.getContext("2d");
+        ctx.drawImage(_pictoVimeo, 0, 0);
+        return cvs;
+    }
+
+    async function _thumbnailFallback(W, H, text="Pas d'aperçu disponible") {
         const cvs = document.createElement("canvas");
         [cvs.width, cvs.height] = [W, H];
         const ctx = cvs.getContext("2d");
@@ -122,7 +181,7 @@ async function main() {
         ctx.font = `bold ${H / 20}px 'Arial'`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("Pas d'aperçu disponible", W/2, H/2);
+        ctx.fillText(text, W/2, H/2);
         return cvs;
     }
 
@@ -309,11 +368,11 @@ async function main() {
     const BTNSTATE = {positive: 1, negative: -1, neutral: 0};
     const CATEGORIES = {
         "shortmovie": {
-            label: "Court-métrage", state: BTNSTATE.positive,
+            label: "Court-métrage", state: BTNSTATE.neutral,
             tags: ["Short Movie", "Self Production", "Fiction", "Music Video"],
         },
         "commande" : {
-            label: "Commande", state: BTNSTATE.neutral,
+            label: "Commande", state: BTNSTATE.positive,
             tags: ["Commercial"],
         },
         "animation": {
@@ -384,18 +443,12 @@ async function main() {
         v.btn.addEventListener("click", async () => {
             v.state =
                 v.state ===  0 ?  1 :
-                v.state === -1 ?  1 :
                 v.state ===  1 ?  0 :
                 2; // error
             if(v.state === 2) {
                 console.warn("Value error in button state"),
                 v.state = 0;
             }
-            Object.assign(v.btn.style, BUTTONSTYLE[v.state]);
-            await display();
-        });
-        v.btn.addEventListener("dblclick", async () => {
-            v.state = -1;
             Object.assign(v.btn.style, BUTTONSTYLE[v.state]);
             await display();
         });
@@ -476,13 +529,18 @@ async function main() {
                 }
                 Object.assign(videoElm.style, {
                     width: `${W}px`, height: `${H}px`,
-                    backgroundColor: "#444"
+                    backgroundColor: "#444", cursor: "pointer"
                 });
                 videoBloc.appendChild(videoElm);
 
                 if(p.client)
                     await e("span", p.client, videoBloc, {
                         textAlign: "right", color: C.pink,
+                        fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
+                    });
+                if(p.team)
+                    await e("span", p.team, videoBloc, {
+                        textAlign: "right", color: C.cyan,
                         fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
                     });
                 if(p.links.length > 1) {
@@ -514,29 +572,32 @@ async function main() {
                 });
 
                 const header = await e("div", "", videoBloc, {
-                    display: "flex", flexDirection: "row", justifyContent: "space-between",
-                    alignItems: "baseline"
+                    display: "flex", flexDirection: "row", flexWrap: "nowrap", gap: "5px",
+                    width: `${W}px`, height: "50px"
                 });
                 const titleYear = await e("div", "", header, {
-                    display: "inline", maxWidth: "75%",
-                    lineHeight: "26px", height: "50px" // 
+                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "5px",
+                    alignContent: "flex-end", alignItems: "flex-end",
+                    fontSize: "22px",
+                    width: "70%"
                 })
-                const title = await e("h3", fTitle(p.title), titleYear, {
-                    fontFamily: "Roboto Slab", fontWeight: "600", fontSize: "22px",
-                    display: "inline", marginRight: "10px"
+                const title = await e("div", fTitle(p.title), titleYear, {
                 });
-                const year = await e("span", p.year, titleYear, {
-                    fontFamily: "Roboto", fontWeight: "100", fontSize: "22px"
+                const year = await e("div", p.year, titleYear, {
+                    fontFamily: "Roboto", fontWeight: "100"
                 });
-                if(p.client !== null) {
-                    const client = await e("span", p.client, header, {
-                        display: "flex", flexDirection: "row", flexWrap: "wrap",
+                if (p.client !== null) {
+                    const cc = await e("div", "", header, {
+                        display: "flex", alignItems: "flex-end", justifyContent: "flex-end",
+                        width: "30%", height: "50px"
+                    });
+                    const client = await e("div", p.client, cc, {
+                        fontSize: "14px", fontWeight: "600",
                         textAlign: "center",
-                        maxWidth: "25%",
-                        fontFamily: "Roboto Slab", fontWeight: "700", fontSize: "12px",
                         color: "#fff", backgroundColor: C.pink,
-                        borderRadius: "4px",
-                        padding: "3px 7px",
+                        padding: "3px 5px", borderRadius: "4px",
+                        maxWidth: "100%", minWidth: "40px",
+                        boxSizing: "border-box"
                     });
                 }
 
@@ -771,14 +832,13 @@ async function main() {
 
 
 
-
     // MARK: Layouts complete
 
     const displaySizeButton_Div = document.getElementById("displaySizeButton_Div");
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "grand";
+    const DEFAULTLAYOUT = "moyen";
     // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
         ly.active = k === DEFAULTLAYOUT;
