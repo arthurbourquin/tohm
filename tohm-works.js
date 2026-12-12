@@ -365,26 +365,26 @@ async function main() {
 
     // MARK: Catergories
 
-    const BTNSTATE = {positive: 1, negative: -1, neutral: 0};
+    const BTNSTATE = {active: 1, negative: -1, inactive: 0};
     const CATEGORIES = {
         "shortmovie": {
-            label: "Court-métrage", state: BTNSTATE.neutral,
+            label: "Court-métrage", state: BTNSTATE.inactive, active: true,
             tags: ["Short Movie", "Self Production", "Fiction", "Music Video"],
         },
         "commande" : {
-            label: "Commande", state: BTNSTATE.positive,
+            label: "Commande", state: BTNSTATE.active, active: false,
             tags: ["Commercial"],
         },
         "animation": {
-            label: "Animation", state: 0,
+            label: "Animation", state: BTNSTATE.inactive, active: false,
             tags: ["Illustration", "Animation", "Motion Design", "3D", ],
         },
         "shooting": {
-            label: "Prise de vue réelle", state: BTNSTATE.neutral,
+            label: "Prise de vue réelle", state: BTNSTATE.inactive, active: false,
             tags: ["Diretor Of Photography", "VFX", "Acting", "Photography", ],
         },
         "other": {
-            label: "Autre", state: BTNSTATE.neutral,
+            label: "Autre", state: BTNSTATE.inactive, active: false,
             tags: ["Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"],
         }
     };
@@ -404,17 +404,13 @@ async function main() {
             border: `1px solid ${C.dark}`
         },
         // state
-        positive: {
+        active: {
             color: C.dark, backgroundColor: C.yellow,
             textDecoration: "none",
         },
-        neutral: {
+        inactive: {
             color: C.dark, backgroundColor: C.darkGrey,
             textDecoration: "none",
-        },
-        negative: {
-            color: C.midGrey, backgroundColor: C.dark,
-            textDecoration: "line-through", textDecorationThickness: "2px",
         },
         hover: {
              border: `1px solid ${C.midGrey}`,
@@ -423,33 +419,21 @@ async function main() {
              border: `1px solid ${C.dark}`,
         }
     }
-    BUTTONSTYLE.active   = BUTTONSTYLE.positive;
-    BUTTONSTYLE.inactive = BUTTONSTYLE.neutral;
-    BUTTONSTYLE[true]  = BUTTONSTYLE.positive;
-    BUTTONSTYLE[false] = BUTTONSTYLE.neutral;
-    BUTTONSTYLE[-1] = BUTTONSTYLE.negative;
-    BUTTONSTYLE[0]  = BUTTONSTYLE.neutral;
-    BUTTONSTYLE[1]  = BUTTONSTYLE.positive;
 
     for(const cat of Object.values(CATEGORIES)) {
+        const stateStyle = cat.active ? BUTTONSTYLE.active : BUTTONSTYLE.inactive;
         cat.btn = await e("button", cat.label, tagButtons_Div,
-            {...BUTTONSTYLE.tag, ...BUTTONSTYLE[cat.state]}
+            {...BUTTONSTYLE.tag, ...stateStyle}
         );
     }
 
     for(const [k, v] of Object.entries(CATEGORIES)) {
-        // click -> neutral or positive (simplified navigation)
+        // click -> inactive or active (simplified navigation)
         // double click -> negative ("advanced" navigation)
         v.btn.addEventListener("click", async () => {
-            v.state =
-                v.state ===  0 ?  1 :
-                v.state ===  1 ?  0 :
-                2; // error
-            if(v.state === 2) {
-                console.warn("Value error in button state"),
-                v.state = 0;
-            }
-            Object.assign(v.btn.style, BUTTONSTYLE[v.state]);
+            v.active = !v.active;
+            Object.assign(v.btn.style, 
+                v.active ? BUTTONSTYLE.active : BUTTONSTYLE.inactive);
             await display();
         });
         v.btn.addEventListener("mouseenter", async () => {
@@ -702,7 +686,7 @@ async function main() {
             createVideoBloc: async (p, layout) => {
                 const [W, H] = [1200, 800];
                 const videoBloc = await e("div", "", null, {
-                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "7px",
+                    display: "flex", flexDirection: "column", width: `${W}px`, gap: "15px",
                     order: p.order
                 });
 
@@ -735,31 +719,35 @@ async function main() {
                 videoBloc.appendChild(videoElm);
 
                 const texts = await e("div", "", videoBloc, {
-                    display: "flex", flexDirection: "row",
+                    display: "flex", flexDirection: "row", gap: "30px",
                     alignItems: "baseline"
                 });
 
                 const A = await e("div", "", texts, {
-                    display: "flex", flexDirection: "column", gap: "10px"
+                    display: "flex", flexDirection: "column", gap: "7px",
+                    alignItems: "flex-start",
                 });
                 const titleYear = await e("div", "", A, {
-                    display: "flex", flexDirection: "row", flexWrap: "no wrap", gap: "10px"
+                    display: "inline",
+                    paddingBottom: "10px", marginBottom: "10px", borderBottom: `1px solid ${C.dimWhite}`
                 });
-                const title = await e("h3", p.title, titleYear, {
-                    whiteSpace: "nowrap", fontSize: "20px",
-                    margin: "0 15px 10px 0"
+                const title = await e("div", p.title, titleYear, {
+                    display: "inline", whiteSpace: "nowrap",
+                    fontWeight: "600", fontSize: "24px",
+                    marginRight: "7px"
                 });
-                const year = await e("span", p.year, titleYear, {
-                    fontFamily: "Roboto", fontWeight: "200", fontSize: "20px",
-                    margin: "0 15px 0 0"
+                const year = await e("div", p.year, titleYear, {
+                    display: "inline",
+                    fontFamily: "Roboto", fontSize: "20px", fontWeight: "100",
                 });
                 if(p.awards)
                     for(const aw of p.awards) {
                         const elm = await e("span", "", A, {
-                            display: "flex", flexDirection: "row", alignItems: "center", gap: "5px"
+                            display: "flex", flexDirection: "row", flexWrap: "nowrap", alignItems: "center", gap: "5px",
+                            fontSize: "12px", whiteSpace: "nowrap", marginLeft: "10px"
                         });
                         const medal = await pictoStar();elm.appendChild(medal);Object.assign(medal.style, {
-                            width: "20px"
+                            width: "16px"
                         });
                         const title = await e("span", aw.title, elm, {
                             fontFamily: "Roboto Slab", fontStyle: "italic", fontWeight: "700"
@@ -774,20 +762,33 @@ async function main() {
 
                 if(p.client) {
                     const client = await e("span", p.client, texts, {
-                        fontFamily: "Roboto Slab", fontWeight: "700",
+                        fontFamily: "Roboto Slab", fontSize: "12px", fontWeight: "700",
                         color: C.dimWhite, backgroundColor: C.pink,
                         borderRadius: "4px",
-                        padding: "4px 10px",
+                        padding: "3px 10px",
                         width: "fit-content",
-                        margin: "0 50px 0 0"
                     });
                 }
 
-                const desc = await e("span", p.description, texts, {
-                    fontFamily: "Roboto", fontSize: "14px",
+                const B = await e("div", "", texts, {
+                    display: "flex", flexDirection: "column", gap: "15px",
                     maxWidth: "300px",
-                    margin: "0 30px 0 0"
                 });
+                const desc = await e("span", p.description, B, {
+                    fontFamily: "Roboto", fontSize: "14px",
+                });
+                const tags = await e("div", "", B, {
+                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "6px",
+                });
+                for(const t of p.tags) {
+                    const tg = await e("span", t, tags, {
+                        fontSize: "10px", fontWeight: "400", fontStyle: "italic",
+                        color: C.dark    , backgroundColor: C.dimGrey,
+                        padding: "0 13px 2px 10px",
+                        borderRadius: "10px",
+                    });
+                }
+
 
                 const credits = await e("span", "", texts, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "15px",
@@ -813,18 +814,6 @@ async function main() {
                     }
                 }
 
-                const tags = await e("div", "", texts, {
-                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "6px",
-                    maxWidth: "300px"
-                });
-                for(const t of p.tags) {
-                    const tg = await e("span", t, tags, {
-                        fontSize: "12px", fontWeight: "400", fontStyle: "italic",
-                        color: C.dark    , backgroundColor: C.dimGrey,
-                        padding: "0 13px 2px 10px",
-                        borderRadius: "10px",
-                    });
-                }
                 return videoBloc;
             }
         }
@@ -838,7 +827,7 @@ async function main() {
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "moyen";
+    const DEFAULTLAYOUT = "grand";
     // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
         ly.active = k === DEFAULTLAYOUT;
@@ -898,19 +887,14 @@ async function main() {
             v.btn.disabled = false;
     }
 
-    async function _getTags(v) {
+    async function getTags() {
         return new Set(
             Object.values(CATEGORIES)
-            .filter(c => c.state === v)
+            .filter(c => c.active)
             .map(c => c.tags)
-            .flat())
+            .flat());
     }
-    async function getTagsTer() {
-        return {
-            positive: await _getTags(1),
-            negative: await _getTags(-1),
-        }
-    }
+
     // MARK: DISPLAY
 
     async function display({
@@ -929,10 +913,9 @@ async function main() {
                 ly.div.style.display =
                     k === layout ? "flex" : "none";
             // tags
-            const tags = specificTags ?? await getTagsTer();
+            const tags = specificTags ?? await getTags();
             const misP = PROJECTS.filter(p =>
-                p.tags.some(t => tags.positive.has(t))
-                && !p.tags.some(t => tags.negative.has(t))
+                p.tags.some(t => tags.has(t))
                 && !p[layout]
             );
             await Promise.all(
@@ -944,8 +927,7 @@ async function main() {
             for(const p of PROJECTS) {
                 if(p[layout])
                     p[layout].div.style.display =
-                        p.tags.some(t => tags.positive.has(t))
-                        && !p.tags.some(t => tags.negative.has(t))
+                        p.tags.some(t => tags.has(t))
                         ? "flex"
                         : "none";
             }
