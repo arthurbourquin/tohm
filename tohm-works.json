@@ -8,6 +8,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/D5NxsleKgPg",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -15,11 +16,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Unicom",
@@ -44,6 +55,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/d5sdqU6XnP8",
+                "ageLimit": 12,
                 "description": null
             }
         ],
@@ -51,7 +63,9 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Editing"]
+                "roles": [
+                    "Editing"
+                ]
             }
         ],
         "team": [
@@ -67,6 +81,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/-5iHlYIECJw",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -74,7 +89,10 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Editing", "Motion Design"]
+                "roles": [
+                    "Editing",
+                    "Motion Design"
+                ]
             },
             {
                 "name": "Octarine",
@@ -105,6 +123,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/oh2Lsorg298",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -112,11 +131,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -129,6 +158,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/Qd9yo6J3V3Y",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -136,11 +166,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -153,10 +193,12 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/BQ3REYLuj_s",
+                "ageLimit": 0,
                 "description": "publicité"
             },
             {
                 "url": "https://www.youtube.com/embed/lhlSbgEKMoU",
+                "ageLimit": 0,
                 "description": "tutoriel"
             }
         ],
@@ -164,11 +206,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -181,6 +233,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/xEbXkxEQCFo",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -203,6 +256,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/zgUBlcSir8Q",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -210,11 +264,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -223,10 +287,11 @@
         "year": 2021,
         "pitch": null,
         "client": "RDM",
-        "description": "Présentation d'une stratégie Région Dents Du Midi()",
+        "description": "Présentation d'une stratégie Région Dents Du Midi",
         "links": [
             {
                 "url": "https://www.youtube.com/embed/cQW0SE4Q3qo",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -234,11 +299,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -251,6 +326,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/Gx7v-uBp3gk",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -258,11 +334,18 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Motion Design", "3D"]
+                "roles": [
+                    "Script",
+                    "Motion Design",
+                    "3D"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -275,6 +358,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/0eGShTdua4w",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -282,12 +366,12 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design", "VFX"]
-            },
-            {
-                "name": "TBNT, Anthony Dubuis, Mathias Millioud, Philippe Khodara",
                 "roles": [
-                    "Production"
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design",
+                    "VFX"
                 ]
             },
             {
@@ -304,7 +388,11 @@
             },
             {
                 "name": "Valentin Graff",
-                "roles": ["Acting", "Voice", "Sound Design"]
+                "roles": [
+                    "Acting",
+                    "Voice",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Pauline Seiterle",
@@ -316,6 +404,30 @@
                 "name": "Jessica",
                 "roles": [
                     "Acting"
+                ]
+            },
+            {
+                "name": "TBNT",
+                "roles": [
+                    "Production Management"
+                ]
+            },
+            {
+                "name": "Anthony Dubuis",
+                "roles": [
+                    "Production Management"
+                ]
+            },
+            {
+                "name": "Mathias Millioud",
+                "roles": [
+                    "Production Management"
+                ]
+            },
+            {
+                "name": "Philippe Khodara",
+                "roles": [
+                    "Production Management"
                 ]
             }
         ]
@@ -329,6 +441,7 @@
         "links": [
             {
                 "url": "https://youtube.com/shorts/37mqOt0A7v0?feature=share",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -336,11 +449,19 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation"
+                ]
             }
         ]
     },
@@ -353,6 +474,7 @@
         "links": [
             {
                 "url": "https://youtu.be/VXMJK9AxwX0",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -360,11 +482,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -377,6 +509,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/TYs29OsioJY",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -384,11 +517,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -401,6 +544,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/llldVODijAc",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -408,11 +552,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -425,18 +579,22 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/FaPNlJCw-2Q",
+                "ageLimit": 0,
                 "description": null
             },
             {
                 "url": "https://www.youtube.com/embed/40Kgsu0n-hs",
+                "ageLimit": 0,
                 "description": null
             },
             {
                 "url": "https://www.youtube.com/embed/llxPGopM72s",
+                "ageLimit": 0,
                 "description": null
             },
             {
                 "url": "https://www.youtube.com/embed/Kps_nTaXu4Y",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -444,11 +602,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -461,6 +629,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/Z5sY9V9SLu0",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -468,11 +637,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -485,14 +664,17 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/hPhpp4zrfjo",
+                "ageLimit": 0,
                 "description": "Histoire, Argent liquide"
             },
             {
                 "url": "https://youtube.com/shorts/5ZG7TbnVwKk?feature=share",
+                "ageLimit": 0,
                 "description": "Histoire, Perte porte-monnaie"
             },
             {
                 "url": "https://youtube.com/shorts/9nDcRM-7HoM?feature=share",
+                "ageLimit": 0,
                 "description": "Carte de Crédit"
             }
         ],
@@ -500,11 +682,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -517,6 +709,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/4Hl1to1aJck",
+                "ageLimit": 0,
                 "description": "Carte de voeux de fin d'année, dessin en timelapse"
             }
         ],
@@ -524,7 +717,11 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -537,6 +734,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/pXNxjOzfDao",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -544,7 +742,10 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Illustration", "Animation"]
+                "roles": [
+                    "Illustration",
+                    "Animation"
+                ]
             }
         ]
     },
@@ -557,62 +758,77 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/zmrEgCidwNg",
+                "ageLimit": 0,
                 "description": "Téléphonie mobile Swisscom"
             },
             {
                 "url": "https://www.youtube.com/embed/PV2gQFnc-aI",
+                "ageLimit": 0,
                 "description": "Observatoire du tourisme"
             },
             {
                 "url": "https://www.youtube.com/embed/-t7l6AyevVw",
+                "ageLimit": 0,
                 "description": "Rwanda power"
             },
             {
                 "url": "https://www.youtube.com/embed/-7gLLd9b1DQ",
+                "ageLimit": 0,
                 "description": "Team Academy"
             },
             {
                 "url": "https://www.youtube.com/embed/vYUJL-MrmRE",
+                "ageLimit": 0,
                 "description": "Megan Pro"
             },
             {
                 "url": "https://www.youtube.com/embed/CS8S43ZCgsk",
+                "ageLimit": 0,
                 "description": "Storage manager"
             },
             {
                 "url": "https://www.youtube.com/embed/e74Zlh3Q38A",
+                "ageLimit": 0,
                 "description": "Hydrolienne"
             },
             {
                 "url": "https://www.youtube.com/embed/BBtPEHeVx4A",
+                "ageLimit": 0,
                 "description": "Goflex"
             },
             {
                 "url": "https://www.youtube.com/embed/NG4LXmxD07U",
+                "ageLimit": 0,
                 "description": "Recyclage du phosphore"
             },
             {
                 "url": "https://www.youtube.com/embed/E6MfpCTvMaE",
+                "ageLimit": 0,
                 "description": "Melissa"
             },
             {
                 "url": "https://www.youtube.com/embed/_Gn1eSAl8FE",
+                "ageLimit": 0,
                 "description": "Swiss Chief Trial"
             },
             {
                 "url": "https://www.youtube.com/embed/3R9VLFGDt9k",
+                "ageLimit": 0,
                 "description": "Autonomie 2020"
             },
             {
                 "url": "https://www.youtube.com/embed/RKQryYgQHr8",
+                "ageLimit": 0,
                 "description": "Violences au sein du couple"
             },
             {
                 "url": "https://www.youtube.com/embed/ozn2VdNQ94Q",
+                "ageLimit": 0,
                 "description": "Activité physique, activité pédagogique"
             },
             {
                 "url": "https://www.youtube.com/embed/aszNZpCeb9Y",
+                "ageLimit": 0,
                 "description": "Présentation de la HEVS"
             }
         ],
@@ -620,11 +836,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
@@ -637,22 +863,27 @@
         "links": [
             {
                 "url": "https://vimeo.com/356840023?share=copy",
+                "ageLimit": 0,
                 "description": "Episode 5"
             },
             {
                 "url": "https://vimeo.com/356837925?share=copy",
+                "ageLimit": 0,
                 "description": "Episode 4"
             },
             {
                 "url": "https://vimeo.com/356836443?share=copy",
+                "ageLimit": 0,
                 "description": "Episode 3"
             },
             {
                 "url": "https://vimeo.com/267378375?share=copy",
+                "ageLimit": 0,
                 "description": "Episode 2, Tout baigne à Chermignon"
             },
             {
                 "url": "https://vimeo.com/267377649?share=copy",
+                "ageLimit": 0,
                 "description": "Episode 1, Fuite à Fully"
             }
         ],
@@ -660,31 +891,107 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Illustration", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Illustration",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ]
     },
     {
         "title": "Les Tutos de Jacky",
         "year": 2014,
-        "pitch": "Photo de profil",
+        "pitch": null,
         "client": null,
         "description": "Une dizaine de tutoriels pour apprendre les ordinateurs mais aussi pour apprendre la vie.",
         "links": [
             {
                 "url": "https://youtu.be/1WeiUK4mEAs",
-                "description": null
+                "ageLimit": 0,
+                "description": "Comment améliorer une photo de nous",
+                "rate": 2
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=qQ-kqEiszmc",
+                "ageLimit": 0,
+                "description": "Réparer un ordinateur",
+                "rate": 1
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=s-Hyeb8DsV0",
+                "ageLimit": 12,
+                "description": "Effacer Historique Web",
+                "rate": 1
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=uiDhIiTQ4xI",
+                "ageLimit": 0,
+                "description": "Musique (Dimitry)",
+                "rate": 1
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=IokbePUncdo",
+                "ageLimit": 12,
+                "description": "Trucage Cinema",
+                "rate": 0
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=dNkblZpJeJo",
+                "ageLimit": 12,
+                "description": "Télécharger une vidéo",
+                "rate": 0
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=9NWhe8l8OpM",
+                "ageLimit": 12,
+                "description": "Dating",
+                "rate": 0
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=YP8xdhol6LY",
+                "ageLimit": 0,
+                "description": "Ajouter une texture sur une photo",
+                "rate": 1
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=nRiZaTm6_6g&list=RDnRiZaTm6_6g&start_radio=1",
+                "ageLimit": 0,
+                "description": "Les opticals flares",
+                "rate": 0
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=rc65uZO8KIA",
+                "ageLimit": 0,
+                "description": "Slow Motion",
+                "rate": 0
+            },
+            {
+                "url": "https://www.youtube.com/watch?v=dNs0hrg7WHQ",
+                "ageLimit": 0,
+                "description": " Comment faire un super morceau de musique ",
+                "rate": 0
             }
         ],
         "awards": null,
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ],
         "team": [
@@ -700,6 +1007,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=CFcFmURJ3Dk&t=153s",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -736,11 +1044,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             }
         ],
         "team": [
@@ -756,6 +1074,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/ELXdMZi6B1Y",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -763,11 +1082,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             }
         ],
         "team": [
@@ -783,6 +1112,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/hQpSbub2up4",
+                "ageLimit": 12,
                 "description": null
             }
         ],
@@ -790,11 +1120,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             }
         ],
         "team": [
@@ -810,6 +1150,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/xpQeG5-oqww",
+                "ageLimit": 12,
                 "description": null
             }
         ],
@@ -817,11 +1158,19 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design",
+                    "Acting"
+                ]
             },
             {
                 "name": "Loic Baud",
-                "roles": ["Script", "Acting"]
+                "roles": [
+                    "Script",
+                    "Acting"
+                ]
             },
             {
                 "name": "Anne-Danielle Furrer",
@@ -841,6 +1190,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/embed/ztKWNLZKn3I",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -848,7 +1198,11 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Sound Design"
+                ]
             }
         ],
         "team": [
@@ -864,6 +1218,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=Pp9GRlHalTY",
+                "ageLimit": 12,
                 "description": null
             }
         ],
@@ -910,13 +1265,14 @@
     },
     {
         "title": "Régie Cid",
-        "year": null,
+        "year": 2017,
         "pitch": "Un jeux vidéo sans plus de pitié que le monde réel des régies immobilières.",
         "client": null,
         "description": "Court-métrage réalisé dans le cadre du Courge Métrage Festival",
         "links": [
             {
                 "url": "https://youtu.be/TF-7Ub0Y1eM",
+                "ageLimit": 12,
                 "description": null
             }
         ],
@@ -924,11 +1280,21 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Photography", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Photography",
+                    "Acting"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Photography", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Photography",
+                    "Sound Design",
+                    "Acting"
+                ]
             },
             {
                 "name": "Pauline Seiterle",
@@ -978,6 +1344,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=3qUY3e865to",
+                "ageLimit": 0,
                 "description": "Film hébergé sur la chaîne Youtube de Tournez Court !"
             }
         ],
@@ -1000,7 +1367,13 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Editing", "Voice", "Sound Design"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Editing",
+                    "Voice",
+                    "Sound Design"
+                ]
             }
         ],
         "team": [
@@ -1016,6 +1389,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=9ZYUIKc1cQg",
+                "ageLimit": 12,
                 "description": "Film hébergé sur la chaîne Youtube de Tournez Court !"
             }
         ],
@@ -1038,15 +1412,36 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "Editing", "VFX", "3D", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Editing",
+                    "VFX",
+                    "3D",
+                    "Acting"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Script", "Animation", "Editing", "Voice", "Sound Design", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Editing",
+                    "Voice",
+                    "Sound Design",
+                    "Acting"
+                ]
             },
             {
                 "name": "Laurent Rohrbasser",
-                "roles": ["Script", "Animation", "Editing", "VFX", "3D", "Acting"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "Editing",
+                    "VFX",
+                    "3D",
+                    "Acting"
+                ]
             }
         ],
         "team": "SRgB"
@@ -1060,6 +1455,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=NENsJWO3Iog",
+                "ageLimit": 12,
                 "description": null
             }
         ],
@@ -1067,7 +1463,13 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Music", "Directing", "Editing", "VFX"]
+                "roles": [
+                    "Script",
+                    "Music",
+                    "Directing",
+                    "Editing",
+                    "VFX"
+                ]
             },
             {
                 "name": "Steven Blatter",
@@ -1081,7 +1483,10 @@
             },
             {
                 "name": "Brian Bendahan",
-                "roles": ["Mix", "Mastering"]
+                "roles": [
+                    "Mix",
+                    "Mastering"
+                ]
             },
             {
                 "name": "Mathieu Werlen",
@@ -1108,6 +1513,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?app=desktop&v=VBvt8yBR3AU",
+                "ageLimit": 0,
                 "description": null
             }
         ],
@@ -1131,7 +1537,10 @@
         "credits": [
             {
                 "name": "Yoan Falquet",
-                "roles": ["Art Direction", "Animation"]
+                "roles": [
+                    "Art Direction",
+                    "Animation"
+                ]
             },
             {
                 "name": "Baptiste Mesot",
@@ -1153,7 +1562,10 @@
             },
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Storyboard", "Animation"]
+                "roles": [
+                    "Storyboard",
+                    "Animation"
+                ]
             },
             {
                 "name": "Laurent Rohrbasser",
@@ -1221,6 +1633,7 @@
         "links": [
             {
                 "url": "www.com",
+                "ageLimit": 12,
                 "description": "film"
             }
         ],
@@ -1228,7 +1641,12 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Animation", "2D", "3D"]
+                "roles": [
+                    "Script",
+                    "Animation",
+                    "2D",
+                    "3D"
+                ]
             }
         ]
     },
@@ -1242,6 +1660,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=UsBaUCicGxc&t=2s",
+                "ageLimit": 16,
                 "description": "film"
             }
         ],
@@ -1249,32 +1668,32 @@
             {
                 "title": "Prix du Public",
                 "organisation": "48HFP Genève",
-                "year": 2021 
+                "year": 2021
             },
             {
                 "title": "Meilleure Actrice",
                 "organisation": "48HFP Genève",
-                "year": 2021 
+                "year": 2021
             },
             {
                 "title": "Meilleur Scénario",
                 "organisation": "48HFP Genève",
-                "year": 2021 
+                "year": 2021
             },
             {
                 "title": "Meilleur Montage",
                 "organisation": "48HFP Genève",
-                "year": 2021 
+                "year": 2021
             },
             {
                 "title": "Meilleur Graphisme",
                 "organisation": "48HFP Genève",
-                "year": 2021 
+                "year": 2021
             },
             {
                 "title": "Contrainte Objet",
                 "organisation": "48HFP Genève",
-                "year": 2021 
+                "year": 2021
             }
         ],
         "credits": [
@@ -1282,7 +1701,10 @@
                 "name": "Jonas Lacôte",
                 "roles": [
                     "Directing",
-                    "Script", "Editing", "VFX", "Postproduction",
+                    "Script",
+                    "Editing",
+                    "VFX",
+                    "Postproduction",
                     "First Assistant Camera",
                     "Acting"
                 ]
@@ -1291,33 +1713,46 @@
                 "name": "Jean-Baptiste Andrez",
                 "roles": [
                     "Directing",
-                    "Script", "Editing", "VFX", "Postproduction",
+                    "Script",
+                    "Editing",
+                    "VFX",
+                    "Postproduction",
                     "Diretor Of Photography",
                     "Acting"
                 ]
             },
             {
                 "name": "Yoan Motta",
-                "roles": ["Sound"]
+                "roles": [
+                    "Sound"
+                ]
             },
             {
                 "name": "Tania Di Paola ",
-                "roles": ["Making Of"]
+                "roles": [
+                    "Making Of"
+                ]
             },
             {
                 "name": "Alice Christen",
-                "roles": ["Postproduction"]
+                "roles": [
+                    "Postproduction"
+                ]
             },
             {
                 "name": "Arthur Bourquin",
                 "roles": [
                     "Script",
-                    "Motion Design", "Animation", "Postproduction"
+                    "Motion Design",
+                    "Animation",
+                    "Postproduction"
                 ]
             },
             {
                 "name": "Gaïth Zehri",
-                "roles": ["Color Grading"]
+                "roles": [
+                    "Color Grading"
+                ]
             },
             {
                 "name": "Nadège Parent",
@@ -1335,59 +1770,87 @@
             },
             {
                 "name": "Brian Bendahan",
-                "roles": ["Music"]
+                "roles": [
+                    "Music"
+                ]
             },
             {
                 "name": "Jérémy Guerdat",
-                "roles": ["Make up"]
+                "roles": [
+                    "Make up"
+                ]
             },
             {
                 "name": "Amanda Verandi",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Patrice Bussy",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Cédric Imwinkelried",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Charles Mouron",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Christian Denisart",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Diana Meierhans",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Juliet Kennedy",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Jonas Lacôte",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Tania Di Paola",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Corinne Parent",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             },
             {
                 "name": "Ramon+Pedro",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             },
             {
                 "name": "Slow Hyperspace",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             }
         ]
     },
@@ -1401,6 +1864,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=z9MOKYWzZ0U",
+                "ageLimit": 16,
                 "description": "film"
             }
         ],
@@ -1429,27 +1893,45 @@
         "credits": [
             {
                 "name": "Jonas Lacôte",
-                "roles": ["Script", "Diretor Of Photography", "Postproduction"]
+                "roles": [
+                    "Script",
+                    "Diretor Of Photography",
+                    "Postproduction"
+                ]
             },
             {
                 "name": "Jean-Baptiste Andrez",
-                "roles": ["Script", "Diretor Of Photography", "Postproduction"]
+                "roles": [
+                    "Script",
+                    "Diretor Of Photography",
+                    "Postproduction"
+                ]
             },
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Motion Design", "Postproduction"]
+                "roles": [
+                    "Script",
+                    "Motion Design",
+                    "Postproduction"
+                ]
             },
             {
                 "name": "Oscar Lê",
-                "roles": ["Script"]
+                "roles": [
+                    "Script"
+                ]
             },
             {
                 "name": "Patrice Bussy",
-                "roles": ["Script"]
+                "roles": [
+                    "Script"
+                ]
             },
             {
                 "name": "Yoan Motta",
-                "roles": ["Sound"]
+                "roles": [
+                    "Sound"
+                ]
             },
             {
                 "name": "",
@@ -1457,47 +1939,72 @@
             },
             {
                 "name": "Nadège Parent",
-                "roles": ["Script", "Production Management"]
+                "roles": [
+                    "Script",
+                    "Production Management"
+                ]
             },
             {
                 "name": "Filipe Erid",
-                "roles": ["Music"]
+                "roles": [
+                    "Music"
+                ]
             },
             {
                 "name": "Brian Bendahan",
-                "roles": ["Mix", "Mastering"]
+                "roles": [
+                    "Mix",
+                    "Mastering"
+                ]
             },
             {
                 "name": "Marco Lungo",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Charles Mouron",
-                "roles": ["Acting", "Script"]
+                "roles": [
+                    "Acting",
+                    "Script"
+                ]
             },
             {
                 "name": "Giulia Crescenzi",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Christian Denisart",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Patrice Bussy",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Thibaud Pedraja",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Ramon + Pedro",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             },
             {
                 "name": "Nicolas Riederer",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             }
         ]
     },
@@ -1511,6 +2018,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=z4-qzFtt0qQ&t=33s",
+                "ageLimit": 16,
                 "description": "film"
             }
         ],
@@ -1554,71 +2062,113 @@
         "credits": [
             {
                 "name": "Jonas Lacôte",
-                "roles": ["Script", "Acting"]
+                "roles": [
+                    "Script",
+                    "Acting"
+                ]
             },
             {
                 "name": "Valentin Graff",
-                "roles": ["Script"]
+                "roles": [
+                    "Script"
+                ]
             },
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Acting", "Motion Design"]
+                "roles": [
+                    "Script",
+                    "Acting",
+                    "Motion Design"
+                ]
             },
             {
                 "name": "Christian Denisart",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Donatienne Amann",
-                "roles": ["Acting", "Script"]
+                "roles": [
+                    "Acting",
+                    "Script"
+                ]
             },
             {
                 "name": "Blaise Bersinger",
-                "roles": ["Acting", "Script"]
+                "roles": [
+                    "Acting",
+                    "Script"
+                ]
             },
             {
                 "name": "Charles E. Mouron",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Oscar Lê",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Angêle Peiry Lê",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Nora Lê",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Romain Béguin",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Nadège Parent",
-                "roles": ["Script", "Acting", "Production Management"]
+                "roles": [
+                    "Script",
+                    "Acting",
+                    "Production Management"
+                ]
             },
             {
                 "name": "Romain Chautems",
-                "roles": ["Script", "Production Management"]
+                "roles": [
+                    "Script",
+                    "Production Management"
+                ]
             },
             {
                 "name": "Alan Madiata",
-                "roles": ["Production Management"]
+                "roles": [
+                    "Production Management"
+                ]
             },
             {
                 "name": "Adriel Rufenacht",
-                "roles": ["Music"]
+                "roles": [
+                    "Music"
+                ]
             },
             {
                 "name": "Ramon + Pedro",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             },
             {
                 "name": "Minigolf Bellerive",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             }
         ]
     },
@@ -1632,6 +2182,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=G_mQbG6q8fk",
+                "ageLimit": 16,
                 "description": "film"
             }
         ],
@@ -1666,35 +2217,51 @@
             },
             {
                 "name": "Charles Mouron",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Donatienne Amann",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Blaise Bersinger",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Brian Bendahan",
-                "roles": ["Music"]
+                "roles": [
+                    "Music"
+                ]
             },
             {
                 "name": "Peace Is Just A Break",
-                "roles": ["Music"]
+                "roles": [
+                    "Music"
+                ]
             },
             {
                 "name": "Bryan Bagisha",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             },
             {
                 "name": "Nadège Parent,",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             },
             {
                 "name": "Laurianne Roldan Ageda",
-                "roles": ["Special Thanks"]
+                "roles": [
+                    "Special Thanks"
+                ]
             }
         ]
     },
@@ -1708,6 +2275,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=V4p7FdYQcl8",
+                "ageLimit": 12,
                 "description": "film"
             }
         ],
@@ -1733,7 +2301,8 @@
             {
                 "name": "Arthur Bourquin",
                 "roles": [
-                    "Script", "Storyboard",
+                    "Script",
+                    "Storyboard",
                     "Postproduction"
                 ]
             },
@@ -1746,43 +2315,63 @@
             },
             {
                 "name": "Maxime Descloux",
-                "roles": ["Sound"]
+                "roles": [
+                    "Sound"
+                ]
             },
             {
                 "name": "Brian Bendahan",
-                "roles": ["Music"]
+                "roles": [
+                    "Music"
+                ]
             },
             {
                 "name": "Laurianne Roldan Ageda",
-                "roles": ["Production Management"]
+                "roles": [
+                    "Production Management"
+                ]
             },
             {
                 "name": "Laura Emery",
-                "roles": ["Production Management"]
+                "roles": [
+                    "Production Management"
+                ]
             },
             {
                 "name": "Ilyes Destraz",
-                "roles": ["Production Management"]
+                "roles": [
+                    "Production Management"
+                ]
             },
             {
                 "name": "Simon Labarrière",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Donatienne Amann",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Victor Poltier",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Marie Fontannaz",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             },
             {
                 "name": "Laura Den Hondt",
-                "roles": ["Acting"]
+                "roles": [
+                    "Acting"
+                ]
             }
         ]
     },
@@ -1796,6 +2385,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=RFckMtJa6fA",
+                "ageLimit": 12,
                 "description": "film"
             }
         ],
@@ -1803,19 +2393,37 @@
         "credits": [
             {
                 "name": "Valentin Graff",
-                "roles": ["Script", "Editing", "VFX", "Directing"]
+                "roles": [
+                    "Script",
+                    "Editing",
+                    "VFX",
+                    "Directing"
+                ]
             },
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Script", "Editing", "VFX", "Acting"]
+                "roles": [
+                    "Script",
+                    "Editing",
+                    "VFX",
+                    "Acting"
+                ]
             },
             {
                 "name": "Oriel Steinmann",
-                "roles": ["Script", "Editing", "VFX"]
+                "roles": [
+                    "Script",
+                    "Editing",
+                    "VFX"
+                ]
             },
             {
                 "name": "",
-                "roles": ["Script", "Editing", "VFX"]
+                "roles": [
+                    "Script",
+                    "Editing",
+                    "VFX"
+                ]
             },
             {
                 "name": "",
@@ -1841,6 +2449,7 @@
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=nDdZ9_tMwi0",
+                "ageLimit": 10,
                 "description": "film"
             }
         ],
@@ -1854,13 +2463,22 @@
         "credits": [
             {
                 "name": "Arthur Bourquin",
-                "roles": ["Music", "Acting", "VFX", "Sing"]
+                "roles": [
+                    "Music",
+                    "Acting",
+                    "VFX",
+                    "Sing"
+                ]
             },
             {
                 "name": "Benoît Schmid",
-                "roles": ["Music", "Acting", "VFX", "Sing"]
+                "roles": [
+                    "Music",
+                    "Acting",
+                    "VFX",
+                    "Sing"
+                ]
             }
         ]
-
     }
 ]

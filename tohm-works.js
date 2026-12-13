@@ -1,46 +1,56 @@
 async function main() {
 
-    const C = {
-        yellow:     "#ffc300",
-        pink:       "#ea498b",
-        brown:      "#7a4b38",
-        red:        "#e83b30",
-        orange:     "#f16d20",
-        LightGreen: "#67ae40",
-        darkGreen:  "#1b7e4e",
-        cyan:       "#30bcd1",
-        blue:       "#424dec",
-        purple:     "#a161cb",
-        dark: "#222", darkGrey: "#444", dimGrey: "#666", midGrey: "#999", dimWhite: "#ddd"
-    };
-
     // MARK: Helpers
     const hex = ([a,b,g,r]) => "#" + [r,g,b].map(v => v.toString(16).padStart(2, "0")).join("");
     const fTitle = t => t.replace(/\s([!?:])/g, "&nbsp;$1");
 
-
+    // MARK: default values
+    const DEFAULTLAYOUT = "moyen";
+    const DEFAULTCATEGORIES = ["commercial"]
+    const DEFAULTAGELIMIT = 12;
+    const DEFAULTYEARLIMIT = 2020;
 
     // MARK: Fetch
+    async function fefetch(path, format, cacheNoStore=true) {
+        const r = await fetch(path, cacheNoStore ? {cache: "no-store"} : {});
+        if(!r.ok) throw new Error(`file load failed ${path} ${r.status}`);
+        if(format === "json"){
+            return await r.json();
+        } else if(format === "txt") {
+            return await r.text();
+        } else if(format === "csv") {
+            const r2 = await r.text();
+            return r2.split("\n").map(row => row.split(","));
+        } else if(format === "tsv") {
+            const r2 = await r.text();
+            return r2.split("\n").map(row => row.split("\t"));
+        }
+    }
 
-    // fetch .json
-    const r = await fetch("./tohm-works.json", {cache: "no-store"});
-    if(!r.ok) throw new Error(`Tohm Works file load failed: ${r.status}`);
-    const PROJECTS = await r.json();
+    // fetch colors
+    const COLORS_ = await fefetch("./colors.json", "json");
+    const C = COLORS_.tohmColors;
+    Object.assign(C, {
+        darkGrey: "#444", dimGrey: "#666", midGrey: "#888"
+    });
 
-    // enrich json with tags from .csv
+    // fetch projects
+    const PROJECTS = await fefetch("./tohm-works.json", "json");
+
+    // enrich projects
     async function addTagsFromCsvFile(){
-        const r = await fetch("tohm-works.csv", {cache: "no-store"});
-        if(!r.ok) throw new Error(`csv file load failed: ${r.status}`);
-        const rawCsv = await r.text()
-        const csv = rawCsv.split("\n").map(row => row.split(","));
+        const csv_ = await fefetch("tohm-works.tsv", "tsv");
+        const csv = csv_.map(row => row.map(str => str.replace(/"/g, "")));
         // verifications
         const t1 = PROJECTS.map(p => p.title).sort();
         const t2 = csv.map(row => row[0]).filter(str => str !== "").sort();
-        if(t1.length !== t2.length)
-            console.warn("project count mismatch");
-        for(let i = 0; i < t1.length; i++)
-            if(t1[i] !== t2[i])
-                console.warn("project mismatch", t1[i], t2[i])
+        if(t1.length !== t2.length) {
+            console.warn("project count mismatch, json:", t1.length, "csv:", t2.length);
+            for(const t of t1)
+                if(!t2.includes(t)) console.log(t, "not in csv");
+            for(const t of t2)
+                if(!t1.includes(t)) console.log(t, "not in json");
+        }
         // process
         const tags = csv[0];
         const tagsDict = {};
@@ -187,7 +197,7 @@ async function main() {
 
     async function palettize(img, colorCount) {
         if(!img) {
-            const c = [C.dimGrey, C.midGrey, C.dimWhite];
+            const c = [C.dimGrey, C.midGrey, C.light];
             const r = [];
             for(let i = 0; i < colorCount; i++)
                 r.push(c[i % 3])
@@ -368,26 +378,18 @@ async function main() {
     const BTNSTATE = {active: 1, negative: -1, inactive: 0};
     const CATEGORIES = {
         "shortmovie": {
-            label: "Court-métrage", state: BTNSTATE.inactive, active: true,
+            label: "Court-métrages",
             tags: ["Short Movie", "Self Production", "Fiction", "Music Video"],
         },
-        "commande" : {
-            label: "Commande", state: BTNSTATE.active, active: false,
+        "commercial" : {
+            label: "Commandes",
             tags: ["Commercial"],
-        },
-        "animation": {
-            label: "Animation", state: BTNSTATE.inactive, active: false,
-            tags: ["Illustration", "Animation", "Motion Design", "3D", ],
-        },
-        "shooting": {
-            label: "Prise de vue réelle", state: BTNSTATE.inactive, active: false,
-            tags: ["Diretor Of Photography", "VFX", "Acting", "Photography", ],
-        },
-        "other": {
-            label: "Autre", state: BTNSTATE.inactive, active: false,
-            tags: ["Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"],
         }
     };
+    for(const [k, cat] of Object.entries(CATEGORIES))
+        cat.active = DEFAULTCATEGORIES.includes(k);
+
+    const OTHERTAGS = ["Illustration", "Animation", "Motion Design", "3D", "Diretor Of Photography", "VFX", "Acting", "Photography", "Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"];
 
     const tagButtons_Div = document.getElementById("tagButtons_Div");
 
@@ -428,8 +430,6 @@ async function main() {
     }
 
     for(const [k, v] of Object.entries(CATEGORIES)) {
-        // click -> inactive or active (simplified navigation)
-        // double click -> negative ("advanced" navigation)
         v.btn.addEventListener("click", async () => {
             v.active = !v.active;
             Object.assign(v.btn.style, 
@@ -444,8 +444,39 @@ async function main() {
         });
     }
 
+    // MARK: Age restriction
 
+    const ageLimit_sel = await e("select", "", tagButtons_Div,
+        {...BUTTONSTYLE.tag, ...BUTTONSTYLE.active}
+    );
+    ageLimit_sel.addEventListener("change", () => {display();});
+    const ageLimitValues = [7, 12, 16];
+    const ageLimitLabel = await e("option", "Tout public", ageLimit_sel, {});
+    ageLimitLabel.value = 1;
+    for(const age of ageLimitValues) {
+        const opt = await e("option", `${age}+`, ageLimit_sel, {});
+        opt.value = age;
+    }
+    ageLimit_sel.value = DEFAULTAGELIMIT;
 
+    // MARK: Year limit
+
+    const yearLimit_sel = await e("select", "", tagButtons_Div,
+        {...BUTTONSTYLE.tag, ...BUTTONSTYLE.active}
+    );
+    yearLimit_sel.addEventListener("change", () => {display();});
+    const yearLimitValues = [
+        ["après 2025", 2025],
+        ["après 2020", 2020],
+        ["après 2015", 2015],
+        ["après 2010", 2010],
+        ["Tout", 0],
+    ];
+    for(const [label, value] of yearLimitValues) {
+        const opt = await e("option", label, yearLimit_sel, {});
+        opt.value = value;
+    }
+    yearLimit_sel.value = DEFAULTYEARLIMIT;
 
 
 
@@ -469,11 +500,11 @@ async function main() {
                     let a;
                     if(i === 0)
                         a = await e("a", fTitle(p.title), videoBloc, {
-                            color: C.dimWhite, fontWeight: "600"
+                            color: C.light, fontWeight: "600"
                         });
                     else
                         a = await e("a", `lien ${i + 1}`, videoBloc, {
-                            color: C.dimWhite, fontWeight: "300"
+                            color: C.light, fontWeight: "300"
                         });
                     a.href = p.links[i].url
                 }
@@ -560,15 +591,15 @@ async function main() {
                     width: `${W}px`, height: "50px"
                 });
                 const titleYear = await e("div", "", header, {
-                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "5px",
+                    display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "7px",
                     alignContent: "flex-end", alignItems: "flex-end",
-                    fontSize: "22px",
                     width: "70%"
                 })
                 const title = await e("div", fTitle(p.title), titleYear, {
+                    fontFamily: "Roboto Slab", fontSize: "22px", fontWeight: "700"
                 });
                 const year = await e("div", p.year, titleYear, {
-                    fontFamily: "Roboto", fontWeight: "100"
+                    fontFamily: "Roboto", fontSize: "22px", fontWeight: "100", color: C.midGrey
                 });
                 if (p.client !== null) {
                     const cc = await e("div", "", header, {
@@ -640,13 +671,16 @@ async function main() {
                         credits.innerHTML += "&nbsp;"
                 }
 
-                if(p.awards)
+                if(p.awards){
+                    const awards = await e("div", "", videoBloc, {
+                        display: "flex", flexDirection: "column"
+                    });
                     for(const aw of p.awards) {
-                        const elm = await e("span", "", videoBloc, {
+                        const elm = await e("span", "", awards, {
                             display: "flex", flexDirection: "row", alignItems: "center", gap: "5px",
                             fontSize: "9px"
                         });
-                        const medal = await pictoStar(C.dimWhite);elm.appendChild(medal);Object.assign(medal.style, {
+                        const medal = await pictoStar(C.light);elm.appendChild(medal);Object.assign(medal.style, {
                             width: "9px"
                         });
                         const title = await e("span", aw.title, elm, {
@@ -659,6 +693,7 @@ async function main() {
                             fontFamily: "Roboto", fontWeight: "100"
                         });
                     }
+                }
 
                 if(p.links.length > 1) {
                     const otherLinks = await e("div", "", videoBloc, {
@@ -668,7 +703,7 @@ async function main() {
                     });
                     for(let i = 1; i < p.links.length; i++) {
                         const a = e("a", "vidéo " + (i+1), otherLinks, {
-                            color: C.dark, backgroundColor: C.dimWhite,
+                            color: C.dark, backgroundColor: C.light,
                             padding: "1px 10px", borderRadius: "10px"
                         });
                         a.href = p.links[i].url;
@@ -729,7 +764,7 @@ async function main() {
                 });
                 const titleYear = await e("div", "", A, {
                     display: "inline",
-                    paddingBottom: "10px", marginBottom: "10px", borderBottom: `1px solid ${C.dimWhite}`
+                    paddingBottom: "10px", marginBottom: "10px", borderBottom: `1px solid ${C.light}`
                 });
                 const title = await e("div", p.title, titleYear, {
                     display: "inline", whiteSpace: "nowrap",
@@ -763,7 +798,7 @@ async function main() {
                 if(p.client) {
                     const client = await e("span", p.client, texts, {
                         fontFamily: "Roboto Slab", fontSize: "12px", fontWeight: "700",
-                        color: C.dimWhite, backgroundColor: C.pink,
+                        color: C.light, backgroundColor: C.pink,
                         borderRadius: "4px",
                         padding: "3px 10px",
                         width: "fit-content",
@@ -783,16 +818,15 @@ async function main() {
                 for(const t of p.tags) {
                     const tg = await e("span", t, tags, {
                         fontSize: "10px", fontWeight: "400", fontStyle: "italic",
-                        color: C.dark    , backgroundColor: C.dimGrey,
+                        color: C.dark    , backgroundColor: C.darkGrey,
                         padding: "0 13px 2px 10px",
                         borderRadius: "10px",
                     });
                 }
 
-
                 const credits = await e("span", "", texts, {
                     display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "15px",
-                    fontFamily: "Roboto",
+                    fontFamily: "Roboto", fontSize: "10px",
                     margin: "0 30px 0 0"
                 });
                 for(const person of p.credits) {
@@ -827,7 +861,6 @@ async function main() {
 
     const videoGrid_Div = document.getElementById("videoGrid_Div");
 
-    const DEFAULTLAYOUT = "grand";
     // add div
     for(const [k, ly] of Object.entries(LAYOUTS)) {
         ly.active = k === DEFAULTLAYOUT;
@@ -852,8 +885,9 @@ async function main() {
             ly.btn = await e("button", k, displaySizeButton_Div, {});
     }
     for(const ly of Object.values(LAYOUTS)) {
+        const stateStyle = ly.active ? BUTTONSTYLE.active : BUTTONSTYLE.inactive;
         Object.assign(ly.btn.style, 
-            {...BUTTONSTYLE.layout, ...BUTTONSTYLE[ly.active]}
+            {...BUTTONSTYLE.layout,...stateStyle}
         );
     }
 
@@ -862,7 +896,9 @@ async function main() {
         v.btn.addEventListener("click", async () => {
             for(const [k2, v2] of Object.entries(LAYOUTS)) {
                 v2.active = k === k2;
-                Object.assign(v2.btn.style, BUTTONSTYLE[v2.active]);
+                Object.assign(v2.btn.style,
+                    v2.active ? BUTTONSTYLE.active : BUTTONSTYLE.inactive
+                );
             }
             await display(k);
         });
@@ -899,7 +935,9 @@ async function main() {
 
     async function display({
         specificLayout=null,
-        specificTags=null
+        specificTags=null,
+        specificYear=null,
+        specificAgeLimit=null
     }={}) {
         await disableButtons();
         try {
@@ -912,12 +950,17 @@ async function main() {
             for(const [k, ly] of Object.entries(LAYOUTS))
                 ly.div.style.display =
                     k === layout ? "flex" : "none";
-            // tags
+            // tags (and age)
             const tags = specificTags ?? await getTags();
+            const yearLimit = specificYear ?? Number(yearLimit_sel.value) ?? 2024;
+            const ageLimit = specificAgeLimit ?? Number(ageLimit_sel.value) ?? 1;
             const misP = PROJECTS.filter(p =>
-                p.tags.some(t => tags.has(t))
-                && !p[layout]
+                !p[layout]
+                && p.tags.some(t => tags.has(t))
+                && p.links.some(l => l.ageLimit < ageLimit)
+                && (p.year && p.year >= yearLimit)
             );
+            // process
             await Promise.all(
                 misP.map(async p => {
                     p[layout] = {};
@@ -928,8 +971,9 @@ async function main() {
                 if(p[layout])
                     p[layout].div.style.display =
                         p.tags.some(t => tags.has(t))
-                        ? "flex"
-                        : "none";
+                        && p.links.some(l => l.ageLimit <= ageLimit)
+                        && (p.year && p.year >= yearLimit)
+                        ? "flex" : "none";
             }
         } catch (e) {
             console.error("Error in display()", e);
