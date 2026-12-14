@@ -442,7 +442,7 @@ async function main() {
     );
     ageLimit_sel.addEventListener("change", () => {display();});
     for(const [label, value] of  [
-        ["16+", 16],
+        ["Tout (16+)", 16],
         ["12+", 12],
         ["7+", 7],
         ["Tout public", 1]
