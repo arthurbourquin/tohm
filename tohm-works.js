@@ -6,9 +6,10 @@ async function main() {
 
     // MARK: default values
     const DEFAULTLAYOUT = "moyen";
-    const DEFAULTCATEGORIES = ["commercial"]
-    const DEFAULTAGELIMIT = 12;
+    const DEFAULTCATEGORY = "Commandes";
+    const DEFAULTAGELIMIT = 1;
     const DEFAULTYEARLIMIT = 2020;
+    const DEFAULTRATINGLIMIT = 3;
 
     // MARK: Fetch
     async function fefetch(path, format, cacheNoStore=true) {
@@ -375,34 +376,19 @@ async function main() {
 
     // MARK: Catergories
 
-    const BTNSTATE = {active: 1, negative: -1, inactive: 0};
-    const CATEGORIES = {
-        "shortmovie": {
-            label: "Court-métrages",
-            tags: ["Short Movie", "Self Production", "Fiction", "Music Video"],
-        },
-        "commercial" : {
-            label: "Commandes",
-            tags: ["Commercial"],
-        }
-    };
-    for(const [k, cat] of Object.entries(CATEGORIES))
-        cat.active = DEFAULTCATEGORIES.includes(k);
-
-    const OTHERTAGS = ["Illustration", "Animation", "Motion Design", "3D", "Diretor Of Photography", "VFX", "Acting", "Photography", "Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"];
-
     const tagButtons_Div = document.getElementById("tagButtons_Div");
 
     const BUTTONSTYLE = {
         // type
-        tag: {
-            fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
-            borderRadius: "99px", padding: "3px 12px",
-            border: `1px solid ${C.dark}`
-        },
         layout: {
             fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
             borderRadius: "3px", width: "50px",
+            border: `1px solid ${C.dark}`
+        },
+        select: {
+            fontFamily: "Roboto", fontSize: "12px", fontWeight: "600",
+            borderRadius: "99px",
+            padding: "4px 6px",
             border: `1px solid ${C.dark}`
         },
         // state
@@ -422,61 +408,82 @@ async function main() {
         }
     }
 
-    for(const cat of Object.values(CATEGORIES)) {
-        const stateStyle = cat.active ? BUTTONSTYLE.active : BUTTONSTYLE.inactive;
-        cat.btn = await e("button", cat.label, tagButtons_Div,
-            {...BUTTONSTYLE.tag, ...stateStyle}
-        );
-    }
+    // MARK: Limits
 
-    for(const [k, v] of Object.entries(CATEGORIES)) {
-        v.btn.addEventListener("click", async () => {
-            v.active = !v.active;
-            Object.assign(v.btn.style, 
-                v.active ? BUTTONSTYLE.active : BUTTONSTYLE.inactive);
-            await display();
-        });
-        v.btn.addEventListener("mouseenter", async () => {
-            Object.assign(v.btn.style, BUTTONSTYLE.hover);
-        });
-        v.btn.addEventListener("mouseleave", async () => {
-            Object.assign(v.btn.style, BUTTONSTYLE.notHover);
-        });
-    }
+    const selectStyle = {
+        ...BUTTONSTYLE.select,
+        ...BUTTONSTYLE.active,
+        textAlign: "center"
+    };
+    const optionStyle = {
+        textAlign: "center"
+    };
 
-    // MARK: Age restriction
+    const category_Sel = await e("select", "", tagButtons_Div,
+        selectStyle
+    );
+    category_Sel.addEventListener("change", () => {display();});
+    const CAT = {
+        "Commandes": ["Commercial"],
+        "Courts-métrages": ["Short Movie", "Self Production", "Fiction", "Music Video"],
+        "Tout": [
+            "Commercial", "Miscellaneous", "Humour", "Self Production", "Festival", "Short Movie", "Fiction", "Music Video",
+            "Illustration", "Animation", "Motion Design", "3D", "Diretor Of Photography", "VFX", "Acting", "Photography", "Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"
+        ]
+    }
+    for(const label of Object.keys(CAT)) {
+        const opt = await e("option", label, category_Sel, optionStyle);
+        opt.value = label;
+    }
+    category_Sel.value = DEFAULTCATEGORY;
 
     const ageLimit_sel = await e("select", "", tagButtons_Div,
-        {...BUTTONSTYLE.tag, ...BUTTONSTYLE.active}
+        selectStyle
     );
     ageLimit_sel.addEventListener("change", () => {display();});
-    const ageLimitValues = [7, 12, 16];
-    const ageLimitLabel = await e("option", "Tout public", ageLimit_sel, {});
-    ageLimitLabel.value = 1;
-    for(const age of ageLimitValues) {
-        const opt = await e("option", `${age}+`, ageLimit_sel, {});
-        opt.value = age;
+    for(const [label, value] of  [
+        ["16+", 16],
+        ["12+", 12],
+        ["7+", 7],
+        ["Tout public", 1]
+    ]){
+        const opt = await e("option", label, ageLimit_sel, optionStyle);
+        opt.value = value;
     }
     ageLimit_sel.value = DEFAULTAGELIMIT;
 
     // MARK: Year limit
 
     const yearLimit_sel = await e("select", "", tagButtons_Div,
-        {...BUTTONSTYLE.tag, ...BUTTONSTYLE.active}
+        selectStyle
     );
     yearLimit_sel.addEventListener("change", () => {display();});
-    const yearLimitValues = [
+    for(const [label, value] of  [
         ["après 2025", 2025],
         ["après 2020", 2020],
         ["après 2015", 2015],
         ["après 2010", 2010],
         ["Tout", 0],
-    ];
-    for(const [label, value] of yearLimitValues) {
-        const opt = await e("option", label, yearLimit_sel, {});
+    ]) {
+        const opt = await e("option", label, yearLimit_sel, optionStyle);
         opt.value = value;
     }
     yearLimit_sel.value = DEFAULTYEARLIMIT;
+
+    // MARK: Rating limit
+
+    const ratingLimit_Sel = await e("select", "", tagButtons_Div, 
+        selectStyle
+    );
+    for(const [label, value] of  [
+        ["★ Top", 5],
+        ["★ Bien", 3],
+        ["★ Tout", 0],
+    ]) {
+        const opt = await e("option", label, ratingLimit_Sel, optionStyle);
+        opt.value = value;
+    }
+    ratingLimit_Sel.value = DEFAULTRATINGLIMIT;
 
 
 
@@ -911,24 +918,12 @@ async function main() {
     }
 
     async function disableButtons() {
-        for(const v of Object.values(CATEGORIES))
-            v.btn.disabled = true;
         for(const v of Object.values(LAYOUTS))
             v.btn.disabled = true;
     }
     async function enableButtons() {
-        for(const v of Object.values(CATEGORIES))
-            v.btn.disabled = false;
         for(const v of Object.values(LAYOUTS))
             v.btn.disabled = false;
-    }
-
-    async function getTags() {
-        return new Set(
-            Object.values(CATEGORIES)
-            .filter(c => c.active)
-            .map(c => c.tags)
-            .flat());
     }
 
     // MARK: DISPLAY
@@ -937,7 +932,8 @@ async function main() {
         specificLayout=null,
         specificTags=null,
         specificYear=null,
-        specificAgeLimit=null
+        specificAgeL=null,
+        specificRtng=null
     }={}) {
         await disableButtons();
         try {
@@ -950,16 +946,17 @@ async function main() {
             for(const [k, ly] of Object.entries(LAYOUTS))
                 ly.div.style.display =
                     k === layout ? "flex" : "none";
-            // tags (and age)
-            const tags = specificTags ?? await getTags();
-            const yearLimit = specificYear ?? Number(yearLimit_sel.value) ?? 2024;
-            const ageLimit = specificAgeLimit ?? Number(ageLimit_sel.value) ?? 1;
-            const misP = PROJECTS.filter(p =>
-                !p[layout]
-                && p.tags.some(t => tags.has(t))
-                && p.links.some(l => l.ageLimit < ageLimit)
+            // tags and limits
+            const tags = new Set(specificTags ?? CAT[category_Sel.value]) ?? CAT[DEFAULTCATEGORY];
+            const yearLimit    = specificYear ?? Number(yearLimit_sel.value) ?? DEFAULTYEARLIMIT;
+            const ageLimit     = specificAgeL ?? Number(ageLimit_sel.value) ?? DEFAULTAGELIMIT;
+            const ratingLimit  = specificRtng ?? DEFAULTRATINGLIMIT;
+            const isOk = p =>
+                p.tags.some(t => tags.has(t))
+                && !p.links.some(l => l.ageLimit > ageLimit)
+                && p.links.some(l => l.rating >= ratingLimit)
                 && (p.year && p.year >= yearLimit)
-            );
+            const misP = PROJECTS.filter(p => !p[layout] && isOk(p));
             // process
             await Promise.all(
                 misP.map(async p => {
@@ -970,10 +967,7 @@ async function main() {
             for(const p of PROJECTS) {
                 if(p[layout])
                     p[layout].div.style.display =
-                        p.tags.some(t => tags.has(t))
-                        && p.links.some(l => l.ageLimit <= ageLimit)
-                        && (p.year && p.year >= yearLimit)
-                        ? "flex" : "none";
+                        isOk(p) ? "flex" : "none";
             }
         } catch (e) {
             console.error("Error in display()", e);

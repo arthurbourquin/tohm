@@ -9,6 +9,7 @@
             {
                 "url": "https://www.youtube.com/embed/D5NxsleKgPg",
                 "ageLimit": 0,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -56,6 +57,7 @@
             {
                 "url": "https://www.youtube.com/embed/d5sdqU6XnP8",
                 "ageLimit": 12,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -82,6 +84,7 @@
             {
                 "url": "https://www.youtube.com/embed/-5iHlYIECJw",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -124,6 +127,7 @@
             {
                 "url": "https://www.youtube.com/embed/oh2Lsorg298",
                 "ageLimit": 0,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -159,6 +163,7 @@
             {
                 "url": "https://www.youtube.com/embed/Qd9yo6J3V3Y",
                 "ageLimit": 0,
+                "rating": 1,
                 "description": null
             }
         ],
@@ -194,11 +199,13 @@
             {
                 "url": "https://www.youtube.com/embed/BQ3REYLuj_s",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": "publicité"
             },
             {
                 "url": "https://www.youtube.com/embed/lhlSbgEKMoU",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": "tutoriel"
             }
         ],
@@ -234,6 +241,7 @@
             {
                 "url": "https://www.youtube.com/embed/xEbXkxEQCFo",
                 "ageLimit": 0,
+                "rating": 0,
                 "description": null
             }
         ],
@@ -257,6 +265,7 @@
             {
                 "url": "https://www.youtube.com/embed/zgUBlcSir8Q",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -292,6 +301,7 @@
             {
                 "url": "https://www.youtube.com/embed/cQW0SE4Q3qo",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -327,6 +337,7 @@
             {
                 "url": "https://www.youtube.com/embed/Gx7v-uBp3gk",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -359,6 +370,7 @@
             {
                 "url": "https://www.youtube.com/embed/0eGShTdua4w",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": null
             }
         ],
@@ -442,6 +454,7 @@
             {
                 "url": "https://youtube.com/shorts/37mqOt0A7v0?feature=share",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -475,6 +488,7 @@
             {
                 "url": "https://youtu.be/VXMJK9AxwX0",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -510,6 +524,7 @@
             {
                 "url": "https://www.youtube.com/embed/TYs29OsioJY",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -545,6 +560,7 @@
             {
                 "url": "https://www.youtube.com/embed/llldVODijAc",
                 "ageLimit": 0,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -580,21 +596,25 @@
             {
                 "url": "https://www.youtube.com/embed/FaPNlJCw-2Q",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             },
             {
                 "url": "https://www.youtube.com/embed/40Kgsu0n-hs",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             },
             {
                 "url": "https://www.youtube.com/embed/llxPGopM72s",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             },
             {
                 "url": "https://www.youtube.com/embed/Kps_nTaXu4Y",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -630,6 +650,7 @@
             {
                 "url": "https://www.youtube.com/embed/Z5sY9V9SLu0",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -665,16 +686,19 @@
             {
                 "url": "https://www.youtube.com/embed/hPhpp4zrfjo",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Histoire, Argent liquide"
             },
             {
                 "url": "https://youtube.com/shorts/5ZG7TbnVwKk?feature=share",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Histoire, Perte porte-monnaie"
             },
             {
                 "url": "https://youtube.com/shorts/9nDcRM-7HoM?feature=share",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Carte de Crédit"
             }
         ],
@@ -710,6 +734,7 @@
             {
                 "url": "https://www.youtube.com/embed/4Hl1to1aJck",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": "Carte de voeux de fin d'année, dessin en timelapse"
             }
         ],
@@ -735,6 +760,7 @@
             {
                 "url": "https://www.youtube.com/embed/pXNxjOzfDao",
                 "ageLimit": 0,
+                "rating": 1,
                 "description": null
             }
         ],
@@ -759,76 +785,91 @@
             {
                 "url": "https://www.youtube.com/embed/zmrEgCidwNg",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Téléphonie mobile Swisscom"
             },
             {
                 "url": "https://www.youtube.com/embed/PV2gQFnc-aI",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Observatoire du tourisme"
             },
             {
                 "url": "https://www.youtube.com/embed/-t7l6AyevVw",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Rwanda power"
             },
             {
                 "url": "https://www.youtube.com/embed/-7gLLd9b1DQ",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": "Team Academy"
             },
             {
                 "url": "https://www.youtube.com/embed/vYUJL-MrmRE",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Megan Pro"
             },
             {
                 "url": "https://www.youtube.com/embed/CS8S43ZCgsk",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Storage manager"
             },
             {
                 "url": "https://www.youtube.com/embed/e74Zlh3Q38A",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Hydrolienne"
             },
             {
                 "url": "https://www.youtube.com/embed/BBtPEHeVx4A",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Goflex"
             },
             {
                 "url": "https://www.youtube.com/embed/NG4LXmxD07U",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": "Recyclage du phosphore"
             },
             {
                 "url": "https://www.youtube.com/embed/E6MfpCTvMaE",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Melissa"
             },
             {
                 "url": "https://www.youtube.com/embed/_Gn1eSAl8FE",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Swiss Chief Trial"
             },
             {
                 "url": "https://www.youtube.com/embed/3R9VLFGDt9k",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Autonomie 2020"
             },
             {
                 "url": "https://www.youtube.com/embed/RKQryYgQHr8",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Violences au sein du couple"
             },
             {
                 "url": "https://www.youtube.com/embed/ozn2VdNQ94Q",
                 "ageLimit": 0,
+                "rating": 2,
                 "description": "Activité physique, activité pédagogique"
             },
             {
                 "url": "https://www.youtube.com/embed/aszNZpCeb9Y",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": "Présentation de la HEVS"
             }
         ],
@@ -864,26 +905,31 @@
             {
                 "url": "https://vimeo.com/356840023?share=copy",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": "Episode 5"
             },
             {
                 "url": "https://vimeo.com/356837925?share=copy",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": "Episode 4"
             },
             {
                 "url": "https://vimeo.com/356836443?share=copy",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": "Episode 3"
             },
             {
                 "url": "https://vimeo.com/267378375?share=copy",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": "Episode 2, Tout baigne à Chermignon"
             },
             {
                 "url": "https://vimeo.com/267377649?share=copy",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": "Episode 1, Fuite à Fully"
             }
         ],
@@ -920,67 +966,67 @@
                 "url": "https://youtu.be/1WeiUK4mEAs",
                 "ageLimit": 0,
                 "description": "Comment améliorer une photo de nous",
-                "rate": 2
+                "rating": 4
             },
             {
                 "url": "https://www.youtube.com/watch?v=qQ-kqEiszmc",
                 "ageLimit": 0,
                 "description": "Réparer un ordinateur",
-                "rate": 1
+                "rating": 3
             },
             {
                 "url": "https://www.youtube.com/watch?v=s-Hyeb8DsV0",
                 "ageLimit": 12,
                 "description": "Effacer Historique Web",
-                "rate": 1
+                "rating": 3
             },
             {
                 "url": "https://www.youtube.com/watch?v=uiDhIiTQ4xI",
                 "ageLimit": 0,
                 "description": "Musique (Dimitry)",
-                "rate": 1
+                "rating": 3
             },
             {
                 "url": "https://www.youtube.com/watch?v=IokbePUncdo",
                 "ageLimit": 12,
                 "description": "Trucage Cinema",
-                "rate": 0
+                "rating": 1
             },
             {
                 "url": "https://www.youtube.com/watch?v=dNkblZpJeJo",
                 "ageLimit": 12,
                 "description": "Télécharger une vidéo",
-                "rate": 0
+                "rating": 1
             },
             {
                 "url": "https://www.youtube.com/watch?v=9NWhe8l8OpM",
                 "ageLimit": 12,
                 "description": "Dating",
-                "rate": 0
+                "rating": 1
             },
             {
                 "url": "https://www.youtube.com/watch?v=YP8xdhol6LY",
                 "ageLimit": 0,
                 "description": "Ajouter une texture sur une photo",
-                "rate": 1
+                "rating": 2
             },
             {
                 "url": "https://www.youtube.com/watch?v=nRiZaTm6_6g&list=RDnRiZaTm6_6g&start_radio=1",
                 "ageLimit": 0,
                 "description": "Les opticals flares",
-                "rate": 0
+                "rating": 1
             },
             {
                 "url": "https://www.youtube.com/watch?v=rc65uZO8KIA",
                 "ageLimit": 0,
                 "description": "Slow Motion",
-                "rate": 0
+                "rating": 1
             },
             {
                 "url": "https://www.youtube.com/watch?v=dNs0hrg7WHQ",
                 "ageLimit": 0,
                 "description": " Comment faire un super morceau de musique ",
-                "rate": 0
+                "rating": 1
             }
         ],
         "awards": null,
@@ -1008,6 +1054,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=CFcFmURJ3Dk&t=153s",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": null
             }
         ],
@@ -1075,6 +1122,7 @@
             {
                 "url": "https://www.youtube.com/embed/ELXdMZi6B1Y",
                 "ageLimit": 0,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -1113,6 +1161,7 @@
             {
                 "url": "https://www.youtube.com/embed/hQpSbub2up4",
                 "ageLimit": 12,
+                "rating": 5,
                 "description": null
             }
         ],
@@ -1151,6 +1200,7 @@
             {
                 "url": "https://www.youtube.com/embed/xpQeG5-oqww",
                 "ageLimit": 12,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -1191,6 +1241,7 @@
             {
                 "url": "https://www.youtube.com/embed/ztKWNLZKn3I",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -1219,6 +1270,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=Pp9GRlHalTY",
                 "ageLimit": 12,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -1273,6 +1325,7 @@
             {
                 "url": "https://youtu.be/TF-7Ub0Y1eM",
                 "ageLimit": 12,
+                "rating": 5,
                 "description": null
             }
         ],
@@ -1345,6 +1398,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=3qUY3e865to",
                 "ageLimit": 0,
+                "rating": 5,
                 "description": "Film hébergé sur la chaîne Youtube de Tournez Court !"
             }
         ],
@@ -1390,6 +1444,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=9ZYUIKc1cQg",
                 "ageLimit": 12,
+                "rating": 4,
                 "description": "Film hébergé sur la chaîne Youtube de Tournez Court !"
             }
         ],
@@ -1456,6 +1511,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=NENsJWO3Iog",
                 "ageLimit": 12,
+                "rating": 4,
                 "description": null
             }
         ],
@@ -1514,6 +1570,7 @@
             {
                 "url": "https://www.youtube.com/watch?app=desktop&v=VBvt8yBR3AU",
                 "ageLimit": 0,
+                "rating": 3,
                 "description": null
             }
         ],
@@ -1634,6 +1691,7 @@
             {
                 "url": "www.com",
                 "ageLimit": 12,
+                "rating": 2,
                 "description": "film"
             }
         ],
@@ -1661,6 +1719,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=UsBaUCicGxc&t=2s",
                 "ageLimit": 16,
+                "rating": 3,
                 "description": "film"
             }
         ],
@@ -1865,6 +1924,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=z9MOKYWzZ0U",
                 "ageLimit": 16,
+                "rating": 3,
                 "description": "film"
             }
         ],
@@ -2019,6 +2079,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=z4-qzFtt0qQ&t=33s",
                 "ageLimit": 16,
+                "rating": 3,
                 "description": "film"
             }
         ],
@@ -2183,6 +2244,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=G_mQbG6q8fk",
                 "ageLimit": 16,
+                "rating": 3,
                 "description": "film"
             }
         ],
@@ -2276,6 +2338,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=V4p7FdYQcl8",
                 "ageLimit": 12,
+                "rating": 4,
                 "description": "film"
             }
         ],
@@ -2386,6 +2449,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=RFckMtJa6fA",
                 "ageLimit": 12,
+                "rating": 2,
                 "description": "film"
             }
         ],
@@ -2450,6 +2514,7 @@
             {
                 "url": "https://www.youtube.com/watch?v=nDdZ9_tMwi0",
                 "ageLimit": 10,
+                "rating": 5,
                 "description": "film"
             }
         ],
