@@ -5,10 +5,10 @@ async function main() {
     const fTitle = t => t.replace(/\s([!?:])/g, "&nbsp;$1");
 
     // MARK: default values
-    const DEFAULTLAYOUT = "moyen";
+    const DEFAULTLAYOUT = "grand";
     const DEFAULTCATEGORY = "Commandes";
-    const DEFAULTAGELIMIT = 1;
-    const DEFAULTYEARLIMIT = 2020;
+    const DEFAULTAGELIMIT = 16;
+    const DEFAULTYEARLIMIT = 2010;
     const DEFAULTRATINGLIMIT = 3;
 
     // MARK: Fetch
@@ -579,11 +579,14 @@ async function main() {
                         display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "3px",
                         fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
                     });
-                    for(let i = 1; i < p.links.length; i++)
-                        await e("span", `vidéo ${i + 1}`, otherLinks, {
+                    for(let i = 1; i < p.links.length; i++) {
+                        const a = await e("a", `vidéo ${i + 1}`, otherLinks, {
                             color: C.dark, backgroundColor: C.midGrey,
+                            fontSize: "8px", textDecoration: "none",
                             padding: "0 5px", borderRadius: "10px"
                         });
+                        a.href = p.links[i].url;
+                    }
                 }
                 return videoBloc;
             }
@@ -710,21 +713,21 @@ async function main() {
                         });
                     }
                 }
-
                 if(p.links.length > 1) {
                     const otherLinks = await e("div", "", videoBloc, {
-                        display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "2px",
-                        fontFamily: "Roboto", fontSize: "12px", color: C.yellow,
-                        fontWeight: "600"
+                        display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "5px",
+                        fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
                     });
                     for(let i = 1; i < p.links.length; i++) {
-                        const a = e("a", "vidéo " + (i+1), otherLinks, {
-                            color: C.dark, backgroundColor: C.light,
-                            padding: "1px 10px", borderRadius: "10px"
+                        const a = await e("a", `vidéo ${i + 1}`, otherLinks, {
+                            color: C.dark, backgroundColor: C.midGrey,
+                            fontSize: "12px", textDecoration: "none",
+                            padding: "0 10px", borderRadius: "10px"
                         });
                         a.href = p.links[i].url;
                     }
                 }
+
                 return videoBloc;
             }
         },
@@ -861,6 +864,21 @@ async function main() {
                                 color: C.dimGrey
                             });
                         }
+                    }
+                }
+
+                if(p.links.length > 1) {
+                    const otherLinks = await e("div", "", texts, {
+                        display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "5px",
+                        fontFamily: "Roboto", fontWeight: "600", fontSize: "10px"
+                    });
+                    for(let i = 1; i < p.links.length; i++) {
+                        const a = await e("a", `vidéo ${i + 1}`, otherLinks, {
+                            color: C.dark, backgroundColor: C.midGrey,
+                            fontSize: "12px", textDecoration: "none",
+                            padding: "0 10px", borderRadius: "10px"
+                        });
+                        a.href = p.links[i].url;
                     }
                 }
 
