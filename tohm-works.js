@@ -424,12 +424,21 @@ async function main() {
     );
     category_Sel.addEventListener("change", () => {display();});
     const CAT = {
-        "Commandes": ["Commercial"],
-        "Courts-métrages": ["Short Movie", "Self Production", "Fiction", "Music Video"],
-        "Tout": [
-            "Commercial", "Miscellaneous", "Humour", "Self Production", "Festival", "Short Movie", "Fiction", "Music Video",
-            "Illustration", "Animation", "Motion Design", "3D", "Diretor Of Photography", "VFX", "Acting", "Photography", "Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"
-        ]
+        "Commandes": {
+            pos: ["Commercial"],
+            neg: ["Self Production"]
+        },
+        "Courts-métrages": {
+            pos: ["Short Movie", "Self Production", "Fiction", "Music Video"],
+            neg: ["Commercial"]
+        },
+        "Tout": {
+            pos: [
+                "Commercial", "Miscellaneous", "Humour", "Self Production", "Festival", "Short Movie", "Fiction", "Music Video",
+                "Illustration", "Animation", "Motion Design", "3D", "Diretor Of Photography", "VFX", "Acting", "Photography", "Miscellaneous", "Humour", "Script", "Sound Design", "Production", "Editing", "Music", "Other", "Voice", "Directing", "Mastering", "Mix", "Art Direction", "Storyboard"
+            ],
+            neg: []
+        }
     }
     for(const label of Object.keys(CAT)) {
         const opt = await e("option", label, category_Sel, optionStyle);
@@ -930,7 +939,7 @@ async function main() {
 
     async function display({
         specificLayout=null,
-        specificTags=null,
+        specificTags=null, // {pos: [], neg: []}
         specificYear=null,
         specificAgeL=null,
         specificRtng=null
@@ -947,12 +956,17 @@ async function main() {
                 ly.div.style.display =
                     k === layout ? "flex" : "none";
             // tags and limits
-            const tags = new Set(specificTags ?? CAT[category_Sel.value]) ?? CAT[DEFAULTCATEGORY];
+            const tagsPos = new Set(specificTags?.pos ?? CAT[category_Sel.value].pos) ?? CAT[DEFAULTCATEGORY].pos;
+            const tagsNeg = new Set(specificTags?.neg ?? CAT[category_Sel.value].neg) ?? CAT[DEFAULTCATEGORY].neg;
+            const allTags = !specificTags && category_Sel.value === "Tout";
             const yearLimit    = specificYear ?? Number(yearLimit_sel.value) ?? DEFAULTYEARLIMIT;
             const ageLimit     = specificAgeL ?? Number(ageLimit_sel.value) ?? DEFAULTAGELIMIT;
             const ratingLimit  = specificRtng ?? DEFAULTRATINGLIMIT;
             const isOk = p =>
-                p.tags.some(t => tags.has(t))
+                allTags || (
+                    p.tags.some(t => tagsPos.has(t))
+                    && !p.tags.some(t => tagsNeg.has(t))
+                )
                 && !p.links.some(l => l.ageLimit > ageLimit)
                 && p.links.some(l => l.rating >= ratingLimit)
                 && (p.year && p.year >= yearLimit)
