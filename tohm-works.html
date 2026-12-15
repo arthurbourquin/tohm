@@ -1,62 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<title>Arthur</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tohm Studio — Réalisations</title>
+<meta name="description" content="Films d'animation, motion design et courts-métrages de Tohm Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
---yellow: #ffc300; --mgenta: #ea498b;
---darkGy: #222;    --lowgrey: #666;   --medGry: #999; --lWhite: #ddd;
---ouais: #fff4;
+:root{--bg:#161616;--panel:#222;--line:#333;--ink:#f2f2f2;--dim:#9a9a9a;--red:#e83b30;--yellow:#ffc300}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Roboto Slab",Georgia,serif;margin:0;line-height:1.1}
+
+header{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
+.bar{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
+.brand img{height:44px;width:auto}
+.brand h1{font-size:20px;font-weight:700;color:var(--dim)}
+#layouts{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#layouts button{font:500 16px Roboto,sans-serif;color:var(--ink);background:var(--panel);border:0;min-height:40px;padding:0 14px;cursor:pointer}
+#layouts button:hover{background:var(--line)}
+#layouts button[aria-pressed=true]{background:var(--yellow);color:#161616}
+#filters{max-width:1240px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:12px 32px}
+fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0}
+legend{float:left;margin-right:6px;font-size:13px;color:var(--dim)}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+fieldset span{display:block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:#ccc;transition:background .15s,color .15s,border-color .15s}
+fieldset label:hover span{border-color:var(--dim);color:var(--ink)}
+fieldset input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+#cats input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 64px}
+#count{color:var(--dim);margin:0 0 24px}
+#grid{display:grid;gap:56px 28px}
+.card[hidden]{display:none}
+.thumb{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:var(--panel);border-radius:6px;overflow:hidden;cursor:pointer;border:0}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.thumb:hover img{transform:scale(1.03)}
+.thumb .play{position:relative;width:64px;height:64px;border-radius:50%;background:var(--red);box-shadow:0 4px 18px #0008}
+.thumb .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-block:12px solid transparent}
+.thumb .host{position:absolute;top:12px;left:14px;font:700 14px Roboto,sans-serif;color:var(--dim)}
+.thumb.none{cursor:default;color:var(--dim);font-size:14px}
+.thumb:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.info{display:grid;gap:12px;margin-top:14px}
+h2{font-size:22px;font-weight:700}
+h2 .name{all:unset;cursor:pointer}
+h2 .name:hover{text-decoration:underline;text-decoration-color:var(--red)}
+h2 .name:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.year{font:300 18px Roboto,sans-serif;color:var(--dim)}
+.client{display:inline-block;margin:8px 6px 0 0;padding:2px 10px;border-radius:4px;background:var(--red);color:#fff;font:700 13px "Roboto Slab",serif}
+ul{list-style:none;margin:0;padding:0}
+.awards{margin-top:10px;display:grid;gap:4px;font-size:13px;color:var(--dim)}
+.awards li::before{content:"★ ";color:var(--yellow)}
+.awards b{color:var(--ink);font-style:italic}
+.desc{margin:0;white-space:pre-line;font-size:15px;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.more button{font:500 13px Roboto,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
+.more button:hover{border-color:var(--yellow)}
+dialog{width:min(1200px,94vw);padding:0;border:0;border-radius:8px;background:#000;color:var(--ink)}
+dialog::backdrop{background:#000d}
+dialog .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--panel)}
+dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
+#player-close{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+#player-close:hover{background:var(--line)}
+#frame{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 60px);border:0}
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;font-size:13px;color:var(--dim);align-content:start}
+.credits b{display:block;color:var(--ink);font-weight:500}
+
+/* Grand : une vidéo par ligne, infos en 3 colonnes */
+[data-layout=grand]{max-width:1100px;margin:auto}
+[data-layout=grand] .info{grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:20px}
+[data-layout=grand] h2{font-size:clamp(24px,3vw,32px)}
+/* Moyen : grille de cartes */
+[data-layout=moyen]{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+[data-layout=moyen] .tags,[data-layout=moyen] .credits{display:none}
+/* Petit : vignettes */
+[data-layout=petit]{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:28px 18px}
+[data-layout=petit] :is(.body,.credits,.awards){display:none}
+[data-layout=petit] h2{font-size:16px}
+[data-layout=petit] .year{font-size:14px}
+[data-layout=petit] .client{font-size:11px}
+[data-layout=petit] .play{width:40px;height:40px}
+[data-layout=petit] .play::after{left:16px;top:12px;border-left-width:12px;border-block-width:8px}
+/* Liste : titres seuls */
+[data-layout=mini]{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 28px}
+[data-layout=mini] :is(.thumb,.body,.credits,.awards){display:none}
+[data-layout=mini] .info{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+[data-layout=mini] h2{font-size:17px}
+[data-layout=mini] .client{display:none}
+
+@media(max-width:800px){
+  #layouts button{padding-inline:12px}
+  #filters{gap:10px}
+  legend{width:100%;margin-bottom:2px}
+  [data-layout=grand] .info{grid-template-columns:minmax(0,1fr);gap:14px}
+  .brand img{height:36px}
+  .brand h1{display:none}
 }
-
-body {
-display: flex; flex-direction: column;
-background-color: #222;
-color: var(--lWhite);
-font-family: Roboto Slab, sans-serif;
-}
-
-
-
-#control_Div {
-display: flex; flex-direction: row; flex-wrap: nowrap;
-gap: 20px; justify-content: space-evenly;
-padding: 5px 0 10px 0;
-border-bottom: 0.5px solid var(--lowgrey);
-background-color: var(--darkGy);
-position: sticky; top: 0; z-index: 1000;
-}
-
-
-#tagButtons_Div {
-display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px;
-}
-
-
-#displaySizeButton_Div {
-display: flex; flex-direction: row; flex-wrap: wrap;
-gap: 2px;
-}
-
-
+@media(prefers-reduced-motion:reduce){.thumb img,fieldset span{transition:none}}
 </style>
-
 </head>
-    <body>
-        <div id="control_Div">
-            <div id="tagButtons_Div"></div>
-            <div id="displaySizeButton_Div"></div>
-        </div>
-        <div id="videoGrid_Div"></div>
-
-        <script type="module" src="./tohm-works.js"></script>
-
-    </body>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="./"><img src="img/LogoTohmStudio.png" alt="Tohm Studio" width="1807" height="1005"><h1>Réalisations</h1></a>
+    <div id="layouts" role="group" aria-label="Affichage">
+      <button data-layout="mini" aria-pressed="false">Liste</button>
+      <button data-layout="petit" aria-pressed="false">Petit</button>
+      <button data-layout="moyen" aria-pressed="false">Moyen</button>
+      <button data-layout="grand" aria-pressed="true">Grand</button>
+    </div>
+  </div>
+  <form id="filters">
+    <fieldset id="cats"><legend>Catégorie</legend></fieldset>
+    <fieldset><legend>Public</legend>
+      <label><input type="radio" name="age" value="16" checked><span>Tous</span></label>
+      <label><input type="radio" name="age" value="12"><span>12+</span></label>
+      <label><input type="radio" name="age" value="7"><span>7+</span></label>
+      <label><input type="radio" name="age" value="1"><span>Tout public</span></label>
+    </fieldset>
+    <fieldset><legend>Depuis</legend>
+      <label><input type="radio" name="year" value="2025"><span>2025</span></label>
+      <label><input type="radio" name="year" value="2020"><span>2020</span></label>
+      <label><input type="radio" name="year" value="2015"><span>2015</span></label>
+      <label><input type="radio" name="year" value="2010" checked><span>2010</span></label>
+      <label><input type="radio" name="year" value="0"><span>Toujours</span></label>
+    </fieldset>
+    <fieldset><legend>Sélection</legend>
+      <label><input type="radio" name="rating" value="5"><span>★ Coups de cœur</span></label>
+      <label><input type="radio" name="rating" value="3" checked><span>Sélection</span></label>
+      <label><input type="radio" name="rating" value="0"><span>Tout</span></label>
+    </fieldset>
+  </form>
+</header>
+<main>
+  <p id="count" aria-live="polite">Chargement…</p>
+  <div id="grid" data-layout="grand"></div>
+</main>
+ <dialog id="player" aria-labelledby="player-title">
+  <div class="top"><h3 id="player-title"></h3><button id="player-close" aria-label="Fermer">✕</button></div>
+  <iframe id="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</dialog>
+<script type="module" src="./tohm-works.js"></script>
+</body>
 </html>

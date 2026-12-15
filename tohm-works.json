@@ -1686,10 +1686,10 @@
         "pitch": null,
         "client": null,
         "team": "Cheap Motion Pictures",
-        "desrciption": null,
+        "description": null,
         "links": [
             {
-                "url": "www.com",
+                "url": null,
                 "ageLimit": 12,
                 "rating": 2,
                 "description": "film"
@@ -1714,7 +1714,7 @@
         "pitch": null,
         "client": null,
         "team": "30 Seconds Late",
-        "desrciption": "Réalisé dans le cadre du 48h film project de Genève 2021\nEléments imposés :\nGenre : Film de femme / Passage à l'âge adulte\nPersonnage : Marc / Monique Leclerc\nObjet : Un instrument de musique\nLigne de Dialogue: \"Certainement pas. Ce n'est pas possible\"",
+        "description": "Réalisé dans le cadre du 48h film project de Genève 2021\nEléments imposés :\nGenre : Film de femme / Passage à l'âge adulte\nPersonnage : Marc / Monique Leclerc\nObjet : Un instrument de musique\nLigne de Dialogue: \"Certainement pas. Ce n'est pas possible\"",
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=UsBaUCicGxc&t=2s",
@@ -1919,7 +1919,7 @@
         "pitch": null,
         "client": null,
         "team": "30 Seconds Late",
-        "desrciption": "Réalisé dans le cadre du 48h film project de Genève/Lausanne 2020\nEléments imposés :\nGenre : Film d'action\nPersonnage : Eric Blanc, Banquier\nObjet : Un dictionnaire\nLigne de Dialogue: \"Est-ce qu'il y a un volontaire?\"",
+        "description": "Réalisé dans le cadre du 48h film project de Genève/Lausanne 2020\nEléments imposés :\nGenre : Film d'action\nPersonnage : Eric Blanc, Banquier\nObjet : Un dictionnaire\nLigne de Dialogue: \"Est-ce qu'il y a un volontaire?\"",
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=z9MOKYWzZ0U",
@@ -2074,7 +2074,7 @@
         "pitch": null,
         "client": null,
         "team": "30 Seconds Late",
-        "desrciption": "Réalisé au cours du 48h film project de Lausanne (5-7 octobre 2018)\nEléments imposés : \nGenre : Film de vacances\nPersonnage : Vincent ou Viola Vargas, \nMaitre-nageur/euse (Vincent or Viola Vargas, Lifeguard)\nObjet : Une brosse à dents (A toothbrush)\nLigne de Dialogue: \"Ça va changer !\" (\"It's going to change!\")",
+        "description": "Réalisé au cours du 48h film project de Lausanne (5-7 octobre 2018)\nEléments imposés : \nGenre : Film de vacances\nPersonnage : Vincent ou Viola Vargas, \nMaitre-nageur/euse (Vincent or Viola Vargas, Lifeguard)\nObjet : Une brosse à dents (A toothbrush)\nLigne de Dialogue: \"Ça va changer !\" (\"It's going to change!\")",
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=z4-qzFtt0qQ&t=33s",
@@ -2239,7 +2239,7 @@
         "pitch": null,
         "client": null,
         "team": "30 Seconds Late",
-        "desrciption": "Eléments imposés : tartine\nGenre : Film de potes / Conte, fable\nPersonnage : Carole Perez, Infimière\nObjet : un grille pain\nPhrase : \"C'est exactement 42(er) secondes.\"",
+        "description": "Eléments imposés : tartine\nGenre : Film de potes / Conte, fable\nPersonnage : Carole Perez, Infimière\nObjet : un grille pain\nPhrase : \"C'est exactement 42(er) secondes.\"",
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=G_mQbG6q8fk",
@@ -2333,7 +2333,7 @@
         "pitch": null,
         "client": null,
         "team": "2 Mégapixels",
-        "desrciption": "Film réalisé dans le cadre du 48 Hour Film Project Lausanne 2016, rendu 30 secondes en retars, fixant un nom d'équipe pour les prochains.",
+        "description": "Film réalisé dans le cadre du 48 Hour Film Project Lausanne 2016, rendu 30 secondes en retars, fixant un nom d'équipe pour les prochains.",
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=V4p7FdYQcl8",
@@ -2444,7 +2444,7 @@
         "pitch": null,
         "client": null,
         "team": "4 Cas",
-        "desrciption": null,
+        "description": null,
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=RFckMtJa6fA",
@@ -2509,7 +2509,7 @@
         "pitch": null,
         "team": "Tohm & Benohit",
         "client": null,
-        "desrciption": "A la base simple moment musical absurde dans un long-métrage qui n'a (encore) jamais vu le jour, récupéré et mis en images.",
+        "description": "A la base simple moment musical absurde dans un long-métrage qui n'a (encore) jamais vu le jour, récupéré et mis en images.",
         "links": [
             {
                 "url": "https://www.youtube.com/watch?v=nDdZ9_tMwi0",
