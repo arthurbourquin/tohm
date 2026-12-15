@@ -9,72 +9,72 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#161616;--panel:#222;--line:#333;--ink:#f2f2f2;--dim:#9a9a9a;--red:#e83b30;--yellow:#ffc300}
+:root{--bg:#161616;--darkGy:#222;--line:#333;--light:#f2f2f2;--medGry:#999;--red:#e83b30;--yellow:#ffc300}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--light);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2{font-family:"Roboto Slab",Georgia,serif;margin:0;line-height:1.1}
 
 header{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
-.bar{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+#control_Div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
 .brand img{height:44px;width:auto}
-.brand h1{font-size:20px;font-weight:700;color:var(--dim)}
-#layouts{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-#layouts button{font:500 16px Roboto,sans-serif;color:var(--ink);background:var(--panel);border:0;min-height:40px;padding:0 14px;cursor:pointer}
-#layouts button:hover{background:var(--line)}
-#layouts button[aria-pressed=true]{background:var(--yellow);color:#161616}
-#filters{max-width:1240px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:12px 32px}
+.brand h1{font-size:20px;font-weight:700;color:var(--medGry)}
+#displaySizeButton_Div{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#displaySizeButton_Div button{font:500 16px Roboto,sans-serif;color:var(--light);background:var(--darkGy);border:0;min-height:40px;padding:0 14px;cursor:pointer}
+#displaySizeButton_Div button:hover{background:var(--line)}
+#displaySizeButton_Div button[aria-pressed=true]{background:var(--yellow);color:#161616}
+#filters_Form{max-width:1240px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:12px 32px}
 fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0}
-legend{float:left;margin-right:6px;font-size:13px;color:var(--dim)}
+legend{float:left;margin-right:6px;font-size:13px;color:var(--medGry)}
 fieldset label{position:relative}
 fieldset input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 fieldset span{display:block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:#ccc;transition:background .15s,color .15s,border-color .15s}
-fieldset label:hover span{border-color:var(--dim);color:var(--ink)}
-fieldset input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
-#cats input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+fieldset label:hover span{border-color:var(--medGry);color:var(--light)}
+fieldset input:checked+span{background:var(--light);border-color:var(--light);color:var(--bg);font-weight:500}
+#category_Fs input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
 fieldset input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 64px}
-#count{color:var(--dim);margin:0 0 24px}
-#grid{display:grid;gap:56px 28px}
+#count_P{color:var(--medGry);margin:0 0 24px}
+#videoGrid_Div{display:grid;gap:56px 28px}
 .card[hidden]{display:none}
-.thumb{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:var(--panel);border-radius:6px;overflow:hidden;cursor:pointer;border:0}
+.thumb{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:var(--darkGy);border-radius:6px;overflow:hidden;cursor:pointer;border:0}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .thumb:hover img{transform:scale(1.03)}
 .thumb .play{position:relative;width:64px;height:64px;border-radius:50%;background:var(--red);box-shadow:0 4px 18px #0008}
 .thumb .play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-block:12px solid transparent}
-.thumb .host{position:absolute;top:12px;left:14px;font:700 14px Roboto,sans-serif;color:var(--dim)}
-.thumb.none{cursor:default;color:var(--dim);font-size:14px}
+.thumb .host{position:absolute;top:12px;left:14px;font:700 14px Roboto,sans-serif;color:var(--medGry)}
+.thumb.none{cursor:default;color:var(--medGry);font-size:14px}
 .thumb:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .info{display:grid;gap:12px;margin-top:14px}
 h2{font-size:22px;font-weight:700}
 h2 .name{all:unset;cursor:pointer}
 h2 .name:hover{text-decoration:underline;text-decoration-color:var(--red)}
 h2 .name:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.year{font:300 18px Roboto,sans-serif;color:var(--dim)}
+.year{font:300 18px Roboto,sans-serif;color:var(--medGry)}
 .client{display:inline-block;margin:8px 6px 0 0;padding:2px 10px;border-radius:4px;background:var(--red);color:#fff;font:700 13px "Roboto Slab",serif}
 ul{list-style:none;margin:0;padding:0}
-.awards{margin-top:10px;display:grid;gap:4px;font-size:13px;color:var(--dim)}
+.awards{margin-top:10px;display:grid;gap:4px;font-size:13px;color:var(--medGry)}
 .awards li::before{content:"★ ";color:var(--yellow)}
-.awards b{color:var(--ink);font-style:italic}
+.awards b{color:var(--light);font-style:italic}
 .desc{margin:0;white-space:pre-line;font-size:15px;max-width:62ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tags span{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.tags span{font-size:13px;color:var(--medGry);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
 .more{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.more button{font:500 13px Roboto,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
+.more button{font:500 13px Roboto,sans-serif;color:var(--light);background:var(--darkGy);border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
 .more button:hover{border-color:var(--yellow)}
-dialog{width:min(1200px,94vw);padding:0;border:0;border-radius:8px;background:#000;color:var(--ink)}
+dialog{width:min(1200px,94vw);padding:0;border:0;border-radius:8px;background:#000;color:var(--light)}
 dialog::backdrop{background:#000d}
-dialog .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--panel)}
+dialog .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--darkGy)}
 dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
-#player-close{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:22px;cursor:pointer}
-#player-close:hover{background:var(--line)}
-#frame{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 60px);border:0}
-.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;font-size:13px;color:var(--dim);align-content:start}
-.credits b{display:block;color:var(--ink);font-weight:500}
+#playerClose_Btn{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--light);font-size:22px;cursor:pointer}
+#playerClose_Btn:hover{background:var(--line)}
+#player_Ifr{display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 60px);border:0}
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px;font-size:13px;color:var(--medGry);align-content:start}
+.credits b{display:block;color:var(--light);font-weight:500}
 
 /* Grand : une vidéo par ligne, infos en 3 colonnes */
 [data-layout=grand]{max-width:1100px;margin:auto}
@@ -99,8 +99,8 @@ dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
 [data-layout=mini] .client{display:none}
 
 @media(max-width:800px){
-  #layouts button{padding-inline:12px}
-  #filters{gap:10px}
+  #displaySizeButton_Div button{padding-inline:12px}
+  #filters_Form{gap:10px}
   legend{width:100%;margin-bottom:2px}
   [data-layout=grand] .info{grid-template-columns:minmax(0,1fr);gap:14px}
   .brand img{height:36px}
@@ -111,17 +111,17 @@ dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
 </head>
 <body>
 <header>
-  <div class="bar">
+  <div id="control_Div">
     <a class="brand" href="./"><img src="img/LogoTohmStudio.png" alt="Tohm Studio" width="1807" height="1005"><h1>Réalisations</h1></a>
-    <div id="layouts" role="group" aria-label="Affichage">
+    <div id="displaySizeButton_Div" role="group" aria-label="Affichage">
       <button data-layout="mini" aria-pressed="false">Liste</button>
       <button data-layout="petit" aria-pressed="false">Petit</button>
       <button data-layout="moyen" aria-pressed="false">Moyen</button>
       <button data-layout="grand" aria-pressed="true">Grand</button>
     </div>
   </div>
-  <form id="filters">
-    <fieldset id="cats"><legend>Catégorie</legend></fieldset>
+  <form id="filters_Form">
+    <fieldset id="category_Fs"><legend>Catégorie</legend></fieldset>
     <fieldset><legend>Public</legend>
       <label><input type="radio" name="age" value="16" checked><span>Tous</span></label>
       <label><input type="radio" name="age" value="12"><span>12+</span></label>
@@ -143,12 +143,12 @@ dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
   </form>
 </header>
 <main>
-  <p id="count" aria-live="polite">Chargement…</p>
-  <div id="grid" data-layout="grand"></div>
+  <p id="count_P" aria-live="polite">Chargement…</p>
+  <div id="videoGrid_Div" data-layout="grand"></div>
 </main>
- <dialog id="player" aria-labelledby="player-title">
-  <div class="top"><h3 id="player-title"></h3><button id="player-close" aria-label="Fermer">✕</button></div>
-  <iframe id="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+ <dialog id="player_Dlg" aria-labelledby="playerTitle_H3">
+  <div class="top"><h3 id="playerTitle_H3"></h3><button id="playerClose_Btn" aria-label="Fermer">✕</button></div>
+  <iframe id="player_Ifr" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 </dialog>
 <script type="module" src="./tohm-works.js"></script>
 </body>

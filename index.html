@@ -28,7 +28,8 @@ a:focus-visible{outline:3px solid #ffc300;outline-offset:3px}
 </main>
 <script>
 {
-    const BG = "22,22,22";
+    // MARK: Canvas
+    const BG = "22,22,22"; // couleur du fond, pour l'effacement en traînée
     const COLORS = ["#ffc300", "#e83b30", "#f2f2f2", "#ea498b", "#30bcd1"];
     const cvs = document.createElement("canvas");
     document.body.prepend(cvs);
@@ -45,23 +46,34 @@ a:focus-visible{outline:3px solid #ffc300;outline-offset:3px}
     resize();
     addEventListener("resize", resize);
 
-    let cursor = {x: w / 2, y: h / 2};
+    // MARK: Cursor
+    let cursor = {x: w / 2, y: h / 2}; // position du pointeur, px CSS
     addEventListener("pointermove", e => cursor = {x: e.clientX, y: e.clientY});
     document.addEventListener("pointerleave", () => cursor = {x: w / 2, y: h / 2});
 
-    const PART = Array.from({length: 24}, (_, i) => {
-        const pos = {x: Math.random() * w, y: Math.random() * h};
-        return {pos, prev: {...pos}, vel: {x: 0, y: 0}, color: COLORS[i % COLORS.length]};
-    });
-    const DRAG = 100, AMP = 10000, RADIUS = 100;
+    // MARK: Particles
+    class Particle {
+        constructor(x, y, color) {
+            this.pos = {x, y};
+            this.vel = {x: 0, y: 0};
+            this.prevPos = {x, y};
+            this.color = color;
+        }
+    }
+    const PART = Array.from({length: 24}, (_, i) =>
+        new Particle(Math.random() * w, Math.random() * h, COLORS[i % COLORS.length]));
+    const drag = 100; // [0,inf)
 
+    // MARK: Force Field
     // champ en orbite autour du curseur : (x,y) px -> accélération px/s²
-    function orbit(p) {
+    function orbitField(p) {
+        const radius = 100, amp = 10000;
         const dx = p.x - cursor.x, dy = p.y - cursor.y;
-        const a = Math.atan2(dy, dx) + Math.atan(Math.hypot(dx, dy) / RADIUS) * 2;
-        return {x: Math.cos(a) * AMP, y: Math.sin(a) * AMP};
+        const a = Math.atan2(dy, dx) + Math.atan(Math.hypot(dx, dy) / radius) * 2;
+        return {x: Math.cos(a) * amp, y: Math.sin(a) * amp};
     }
 
+    // MARK: Draw
     let pt = performance.now();
     function draw(t) {
         // onglet caché = pas de frame : sans limite, un grand dt envoie les particules à des km
@@ -71,14 +83,14 @@ a:focus-visible{outline:3px solid #ffc300;outline-offset:3px}
         ctx.fillRect(0, 0, w, h);
         ctx.lineWidth = 5;
         for (const p of PART) {
-            p.prev = {...p.pos};
-            const f = orbit(p.pos);
-            const k = Math.exp(-DRAG * dt);
+            p.prevPos = {...p.pos};
+            const f = orbitField(p.pos);
+            const k = Math.exp(-drag * dt);
             p.vel = {x: p.vel.x * k + f.x * dt, y: p.vel.y * k + f.y * dt};
             p.pos = {x: p.pos.x + p.vel.x * dt, y: p.pos.y + p.vel.y * dt};
             ctx.strokeStyle = p.color;
             ctx.beginPath();
-            ctx.moveTo(p.prev.x, p.prev.y);
+            ctx.moveTo(p.prevPos.x, p.prevPos.y);
             ctx.lineTo(p.pos.x, p.pos.y);
             ctx.stroke();
         }
