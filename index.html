@@ -1,117 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playwrite+NG+Modern:wght@100..400&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-        rel="stylesheet">
-    <title>Tohm Studio</title>
-    <style>
-        body {
-            background-color: seagreen;
-        }
-        canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: -1;
-        }
-        #perf {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 20px;
-            font-weight: bold;
-            width: fit-content;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tohm Studio</title>
+<meta name="description" content="Tohm Studio : films d'animation, motion design et courts-métrages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:seagreen;color:#f2f2f2;font:17px/1.5 Roboto,system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}
+canvas{position:fixed;top:0;left:0;z-index:-1}
+img{width:min(560px,80vw);height:auto;filter:drop-shadow(0 12px 30px #0009)}
+p{color:#f2f2f2;margin:20px 0 32px;text-shadow:0 1px 3px #0006}
+.cta{display:inline-block;padding:14px 28px;border-radius:999px;background:#ffc300;color:#222;font:700 18px "Roboto Slab",Georgia,serif;text-decoration:none;box-shadow:0 6px 20px #0003}
+.cta:hover{background:#ffd23f}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.site{display:block;margin-top:22px;color:#f2f2f2;font-size:15px;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 3px #0006}
+</style>
 </head>
-
 <body>
-    <div id="perf"></div>
-
-    <script>
-
+<main>
+  <img src="img/LogoTohmStudio.png" alt="Tohm Studio" width="1807" height="1005">
+  <p>Animation, motion design et courts-métrages.</p>
+  <a class="cta" href="tohm-works.html">Voir les réalisations</a>
+  <a class="site" href="https://www.arthurbourquin.ch/">arthurbourquin.ch</a>
+</main>
+<script>
+{
 const{floor,abs,sqrt,exp,atan2,atan,cos,sin,hypot,PI,random}=Math;
 
 const rd=(a,b=null)=>b?random()*(b-a)+a:random()*a;
-const rdi=(a,b=null)=>b?floor(random()*(b-a))+a:floor(random()*a);
-
-const snap=(v,s)=>s*floor(v/2);
-const _minormax=(a,i,c)=>{let r=i;for(let j=0;j<a.length;j++)r=c(a[j],r)?a[j]:r;return r;}
-const min=(...args)=>_minormax(args.flat(),Infinity,(x,y)=>x<y);
-const max=(...args)=>_minormax(args.flat(),-Infinity,(x,y)=>x>y);
-const clamp=(v, min_, max_)=>min(max(v, min_),max_);
-const mapRange=(v,fm,fM,tm,tM)=>(v-fm)*(tM-tm)/(fM-fm)+tm;
 
 // In place
-function add_(v,v0){v.x+=v0.x;v.y+=v0.y;}
-function sub_(v,v0){v.x-=v0.x;v.y-=v0.y;}
-function mul_(v,v0){v.x*=v0.x;v.y*=v0.y;}
-function div_(v,v0){v.x/=v0.x;v.y/=v0.y;}
-function scl_(v,s){v.x*=s;v.y*=s;}
 function set_(v,r){v.x=r.x;v.y=r.y;};
 
 // return
-const add=(v1,v2)=>({x: v1.x+v2.x, y: v1.y+v2.y });
 const sub=(v1,v2)=>({x: v1.x-v2.x, y: v1.y-v2.y });
-const mul=(v1,v2)=>({x: v1.x*v2.x, y: v1.y*v2.y });
-const div=(v1,v2)=>({x: v1.x/v2.x, y: v1.y/v2.y });
 const scl=(v,s)  =>({x: v.x*s, y: v.y*s });
-const op =(a,b,_op)=>({x: _op(a.x, b.x), y: _op(a.y, b.y)})
-const fn =(v,_fn)  =>({x: _fn(v.x), y: _fn(v.y)})
 
 
-
-async function main() {
-        const perfDiv = document.getElementById("perf");
-
+function main() {
+        // MARK: Canvas
         const cvs = document.createElement('canvas');
-        document.body.appendChild(cvs);
+        document.body.prepend(cvs);
         const ctx = cvs.getContext('2d');
 
-        const wdpr = window.devicePixelRatio;
-        let dpr = wdpr < 1 ? 1/2 : wdpr > 1 ? 2 : 1; // starting dpr, 0.5 or 1 or 2
-        const perf = {[dpr]: [0, 0, 0, 0]};     // perf = {dpr value: [slow, ok, fast]}
-        const fcv = cv => cv / dpr;          // from canvas pixels to default/css pixel
+        const dpr = Math.min(window.devicePixelRatio || 1, 2); // 1 ou 2
         const tcv = css => css * dpr;        // from defaul/css pixel to canvas pixel
-        const tcv_ = css => floor(tcv(css)); // from defaul/css pixel to canvas pixel floored
 
         let [w, h] = [window.innerWidth, window.innerHeight]; // default/css pixels
-        let [W, H] = [tcv_(w), tcv_(h)];                      // canvas pixels
-        [cvs.width, cvs.height] = [W, H];
-        cvs.style.width = w + 'px';
-        cvs.style.height = h + 'px';
-        let imageData = ctx.getImageData(0, 0, W, H);
-        let data = imageData.data;
-        let cursor = {x: w / 2, y: h / 2}; // user cursor/pointer/mouse position, default/css pixels
+        function redraw() {
+            [w, h] = [window.innerWidth, window.innerHeight];
+            [cvs.width, cvs.height] = [floor(tcv(w)), floor(tcv(h))];
+            cvs.style.width = w + 'px';
+            cvs.style.height = h + 'px';
+        }
+        redraw();
+        window.addEventListener('resize', redraw);
 
-        cvs.addEventListener('mousemove', e => {
-            set_(cursor, {x: e.offsetX, y: e.offsetY});
+        // MARK: Cursor
+        let cursor = {x: w / 2, y: h / 2}; // user cursor/pointer/mouse position, default/css pixels
+        // sur window et pas sur le canvas : le logo et le bouton sont par-dessus le canvas
+        window.addEventListener('pointermove', e => {
+            set_(cursor, {x: e.clientX, y: e.clientY});
         });
-        cvs.addEventListener('mouseleave', e => {
+        document.addEventListener('pointerleave', e => {
             set_(cursor, {x: w/2, y: h/2});
         });
 
-
-        let redraws = 0;
-        async function redraw() {
-            [w, h] = [window.innerWidth, window.innerHeight];
-            cvs.style.width = w + 'px';
-            cvs.style.height = h + 'px';
-            [W, H] = [w, h].map(tcv_).map(S => clamp(S, 10, 3000));
-            [cvs.width, cvs.height] = [W, H];
-            imageData = ctx.createImageData(W, H);
-            data = imageData.data;
-            redraws++;
-        }
-        window.addEventListener('resize', redraw);
-
+        // MARK: Particles
         class Particle {
             constructor(x, y) {
                 this.pos = {x: x, y: y};
@@ -126,9 +86,9 @@ async function main() {
 
         const drag = 100; // [0,inf)
 
-        // Force Field
+        // MARK: Force Field
         // (x,y) px -> (x,y) px/sec^2
-        async function orbitField(xy) {
+        function orbitField(xy) {
             const radius = 100;
             const d = sub(xy, cursor);
             const dist = hypot(d.x, d.y);
@@ -139,129 +99,116 @@ async function main() {
             return [x, y];
         }
 
-        async function drawField2D(field2D) {
-            for(let py = 0; py < H; py++) {
-                for(let px = 0; px < W; px++) {
-                    const [x, y] = [fcv(px), fcv(py)];
-                    const o = await field2D(x, y);
-                    const [r, g] = o.map(abs);
-                    const i = (py * W + px) * 4;
-                    data[i + 0] = r * 255;
-                    data[i + 1] = g * 255;
-                    data[i + 2] = 0;
-                    data[i + 3] = 255;
-                }
-            }
-            ctx.putImageData(imageData, 0, 0);
-        }
-
-        async function updateParticle(p, dt) {
+        function updateParticle(p, dt) {
             dt /= 1000; // to seconds
             [p.prevPos.x, p.prevPos.y] = [p.pos.x, p.pos.y];
-            const [ox, oy] = await orbitField(p.pos);
+            const [ox, oy] = orbitField(p.pos);
             p.vel = scl(p.vel, exp(-drag * dt));
             p.vel.x += ox * dt;
             p.vel.y += oy * dt;
             p.pos.x += p.vel.x * dt;
             p.pos.y += p.vel.y * dt;
         }
-        async function updateParticles(particles, dt) {
+        function updateParticles(particles, dt) {
             for(const p of particles)
-                await updateParticle(p, dt);
+                updateParticle(p, dt);
         }
 
+        // MARK: Sticks
+        // repris de arthurbourquin.ch/Tohm.html : une grille de bâtons dont le bout se tend vers le curseur
+        const spacing = 50;
+        const STICKS = [];
+        function setSticks() {
+            STICKS.length = 0;
+            const wX = floor(w / spacing) + 1;
+            const hY = floor(h / spacing) + 1;
+            for (let x = 0; x < wX; x++) {
+                for (let y = 0; y < hY; y++) {
+                    STICKS.push({
+                        o: { x: x * spacing + spacing / 2, y: y * spacing + spacing / 2 }, // origine fixe
+                        p: { x: x * spacing + spacing / 2, y: y * spacing + spacing / 2 }, // bout mobile
+                        w: 0
+                    });
+                }
+            }
+        }
+        setSticks();
+        window.addEventListener('resize', setSticks);
 
-
-        async function dim(f255=1) {
-            f255 = clamp(f255, 0, 255);
-            for(let i = 3; i < data.length; i += 4)
-                data[i] -= f255;
-            ctx.putImageData(imageData, 0, 0);
+        function updateSticks(stick, x, y) {
+            const dx = stick.o.x - x;
+            const dy = stick.o.y - y;
+            const distSq = dx * dx + dy * dy;
+            stick.w = exp(-distSq / 5000); // 1 sous le curseur, ~0 au-delà de ~150 px
+            stick.p.x = stick.o.x * (1 - stick.w) + x * stick.w;
+            stick.p.y = stick.o.y * (1 - stick.w) + y * stick.w;
         }
 
-        async function drawParticle(p) {
+        function drawSticks(stick) {
+            const [ox, oy, px, py] = [stick.o.x, stick.o.y, stick.p.x, stick.p.y].map(tcv);
+            const size = tcv(3);
+            ctx.save();
+            ctx.strokeStyle = ctx.fillStyle = "#1b5e3b"; // vert foncé : son brun ressort mal sur seagreen
+            ctx.lineWidth = tcv(1.5);
+
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            // rond creux : on efface d'abord le trait sous le rond, puis on dessine son contour
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(px, py, size, 0, 2 * PI);
+            ctx.fill();
+
+            ctx.globalCompositeOperation = "source-over";
+            ctx.beginPath();
+            ctx.arc(px, py, size, 0, 2 * PI);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // MARK: Draw
+        function drawParticle(p) {
             const [a, b, c, d] = [p.prevPos.x, p.prevPos.y, p.pos.x, p.pos.y].map(tcv);
             ctx.beginPath();
             ctx.moveTo(a, b);
             ctx.lineTo(c, d);
             ctx.stroke();
         }
-        async function drawParticles(particles) {
+        function drawParticles(particles) {
             ctx.strokeStyle = "#ddd";
             ctx.globalAlpha = 1;
             ctx.lineWidth = tcv(5);
             for(const p of particles)
-                await drawParticle(p);
+                drawParticle(p);
         }
 
-        async function stats(dt) {
-            const p = PART[0];
-            const [a, b, c, d] = [p.pos.x, p.pos.y, p.vel.x, p.vel.y].map(floor);
-            perfDiv.innerHTML =
-                `dt: ${dt}, dpr: ${dpr}, redraws: ${redraws}<br>` +
-                `scores:<br>${Object.entries(perf).map(
-                    ([k,v]) => `${k}: ${v}`
-                ).join("<br>")}<br>` +
-                `dim: ${W} ${H}, ${w} ${h}<br>` +
-                `x:${a} y:${b}, x:${c} y:${d}, `
-            ;
-        }
-
-        const START = performance.now();
-        let pt = START;
-        let redraw_ = false;
-        async function draw() {
-            let t = performance.now();
-            const dt = t - pt;
-            if(redraw_)
-                await redraw(); // we don't consider redraw time for perf calculation
-
-            const start = performance.now();
-            await dim();
-            await updateParticles(PART, dt);
-            await drawParticles(PART);
-            await stats(dt);
-            const elapsed = performance.now() - start;
-
-            let runScore = null;
-            if(elapsed > 10) {
-                perf[dpr][0]++; // overwhelmed
-                runScore = -1;
-            } else if (elapsed < 5 && dpr < wdpr) {
-                perf[dpr][2]++; // lazzy
-                runScore = 1;
-            } else {
-                perf[dpr][1]++; // good
-                runScore = 0;
+        let pt = performance.now();
+        function draw() {
+            const t = performance.now();
+            // onglet caché = pas de frame : sans limite, un grand dt envoie les particules à des km
+            const dt = Math.min(t - pt, 50);
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            for (const stick of STICKS) {
+                updateSticks(stick, cursor.x, cursor.y);
+                drawSticks(stick);
             }
-            const [s, g, f, _s] = perf[dpr];
-            perf[dpr][3] = 1 - (s+f) / (g+s+f); // success rate
-            if(runScore === 0) {
-                redraw_ = false;
-            } else {
-                if(runScore === -1 && !perf[dpr/2]) perf[dpr/2] = [0, 0, 0, 0];
-                if(runScore ===  1 && !perf[dpr*2]) perf[dpr*2] = [0, 0, 0, 0];
-                const newDpr = Object.entries(perf).reduce(
-                    (best, [dpr, [s, g, f, score]]) =>
-                            score > best.score ? {dpr, score} : best,
-                        {dpr: null, score: -Infinity}
-                    ).dpr;
-                if(newDpr === dpr) {
-                    redraw_ = false;
-                } else {
-                    console.log(dpr, "to", newDpr)
-                    dpr = newDpr;
-                    redraw_ = true;
-                }
+            if (!reducedMotion) {
+                updateParticles(PART, dt);
+                drawParticles(PART);
             }
             pt = t;
             requestAnimationFrame(draw);
         }
+        // mouvement réduit demandé : pas de particules, les bâtons suivent seulement le curseur
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         requestAnimationFrame(draw);
 
 }
 main();
-
-
-    </script>
+}
+</script>
 </body>
+</html>
