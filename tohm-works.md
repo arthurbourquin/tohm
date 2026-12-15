@@ -5,7 +5,7 @@
     - `tohm-works.js` : charge les données, crée les cartes, gère filtres, layouts et lecteur
         - `tohm-works.json` : les projets (titre, année, client, description, liens, prix, crédits)
         - `tohm-works.tsv` : les tags de chaque projet (une colonne par tag, case non vide = tag présent)
-    - `filters.mjs` : `CAT` (les catégories) et `isOk` (la règle de filtrage)
+    - `filters.mjs` : `CAT` (les catégories), `isOk` (la règle de filtrage) et `matchesSearch` (la recherche)
 - `filters.test.mjs` : tests du filtre
 - `colors.json` : palettes de référence (non chargé par le site)
 
@@ -44,6 +44,8 @@ Tests du filtre (Node 18+) :
 **Ajouter des valeurs de filtre** : copier une ligne `<label><input type="radio" ...>` dans le `<fieldset>` voulu de `tohm-works.html`.
 
 **Modifier un layout** (mini, petit, moyen, grand) : c'est uniquement du CSS, dans les blocs `[data-layout=...]` de `tohm-works.html`. Chaque carte contient toujours toutes les infos ; un layout masque ce qu'il ne montre pas.
+
+**Changer ce que la recherche parcourt** : la liste des champs dans `matchesSearch` de `filters.mjs`. Pendant une recherche, seul le filtre d'âge reste actif.
 
 **Changer les couleurs** : les variables `:root` en haut du CSS de `tohm-works.html`.
 

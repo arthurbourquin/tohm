@@ -11,93 +11,203 @@
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#161616;color:#f2f2f2;font:17px/1.5 Roboto,system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}
-canvas{position:fixed;inset:0;z-index:-1}
+body{margin:0;background:seagreen;color:#f2f2f2;font:17px/1.5 Roboto,system-ui,sans-serif;display:grid;place-items:center;text-align:center;padding:24px}
+canvas{position:fixed;top:0;left:0;z-index:-1}
 img{width:min(560px,80vw);height:auto;filter:drop-shadow(0 12px 30px #0009)}
-p{color:#bbb;margin:20px 0 32px}
-a{display:inline-block;padding:14px 28px;border-radius:999px;background:#e83b30;color:#fff;font:700 18px "Roboto Slab",Georgia,serif;text-decoration:none;box-shadow:0 6px 20px #e83b3055}
-a:hover{background:#ff4b3e}
-a:focus-visible{outline:3px solid #ffc300;outline-offset:3px}
+p{color:#f2f2f2;margin:20px 0 32px;text-shadow:0 1px 3px #0006}
+.cta{display:inline-block;padding:14px 28px;border-radius:999px;background:#ffc300;color:#222;font:700 18px "Roboto Slab",Georgia,serif;text-decoration:none;box-shadow:0 6px 20px #0003}
+.cta:hover{background:#ffd23f}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.site{display:block;margin-top:22px;color:#f2f2f2;font-size:15px;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 3px #0006}
 </style>
 </head>
 <body>
 <main>
   <img src="img/LogoTohmStudio.png" alt="Tohm Studio" width="1807" height="1005">
   <p>Animation, motion design et courts-métrages.</p>
-  <a href="tohm-works.html">Voir les réalisations</a>
+  <a class="cta" href="tohm-works.html">Voir les réalisations</a>
+  <a class="site" href="https://www.arthurbourquin.ch/">arthurbourquin.ch</a>
 </main>
 <script>
 {
-    // MARK: Canvas
-    const BG = "22,22,22"; // couleur du fond, pour l'effacement en traînée
-    const COLORS = ["#ffc300", "#e83b30", "#f2f2f2", "#ea498b", "#30bcd1"];
-    const cvs = document.createElement("canvas");
-    document.body.prepend(cvs);
-    const ctx = cvs.getContext("2d");
-    let w, h, dpr;
-    function resize() {
-        dpr = Math.min(devicePixelRatio || 1, 2);
-        [w, h] = [innerWidth, innerHeight];
-        [cvs.width, cvs.height] = [w * dpr, h * dpr];
-        Object.assign(cvs.style, {width: w + "px", height: h + "px"});
-        ctx.scale(dpr, dpr);
-        ctx.lineCap = "round";
-    }
-    resize();
-    addEventListener("resize", resize);
+const{floor,abs,sqrt,exp,atan2,atan,cos,sin,hypot,PI,random}=Math;
 
-    // MARK: Cursor
-    let cursor = {x: w / 2, y: h / 2}; // position du pointeur, px CSS
-    addEventListener("pointermove", e => cursor = {x: e.clientX, y: e.clientY});
-    document.addEventListener("pointerleave", () => cursor = {x: w / 2, y: h / 2});
+const rd=(a,b=null)=>b?random()*(b-a)+a:random()*a;
 
-    // MARK: Particles
-    class Particle {
-        constructor(x, y, color) {
-            this.pos = {x, y};
-            this.vel = {x: 0, y: 0};
-            this.prevPos = {x, y};
-            this.color = color;
+// In place
+function set_(v,r){v.x=r.x;v.y=r.y;};
+
+// return
+const sub=(v1,v2)=>({x: v1.x-v2.x, y: v1.y-v2.y });
+const scl=(v,s)  =>({x: v.x*s, y: v.y*s });
+
+
+function main() {
+        // MARK: Canvas
+        const cvs = document.createElement('canvas');
+        document.body.prepend(cvs);
+        const ctx = cvs.getContext('2d');
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2); // 1 ou 2
+        const tcv = css => css * dpr;        // from defaul/css pixel to canvas pixel
+
+        let [w, h] = [window.innerWidth, window.innerHeight]; // default/css pixels
+        function redraw() {
+            [w, h] = [window.innerWidth, window.innerHeight];
+            [cvs.width, cvs.height] = [floor(tcv(w)), floor(tcv(h))];
+            cvs.style.width = w + 'px';
+            cvs.style.height = h + 'px';
         }
-    }
-    const PART = Array.from({length: 24}, (_, i) =>
-        new Particle(Math.random() * w, Math.random() * h, COLORS[i % COLORS.length]));
-    const drag = 100; // [0,inf)
+        redraw();
+        window.addEventListener('resize', redraw);
 
-    // MARK: Force Field
-    // champ en orbite autour du curseur : (x,y) px -> accélération px/s²
-    function orbitField(p) {
-        const radius = 100, amp = 10000;
-        const dx = p.x - cursor.x, dy = p.y - cursor.y;
-        const a = Math.atan2(dy, dx) + Math.atan(Math.hypot(dx, dy) / radius) * 2;
-        return {x: Math.cos(a) * amp, y: Math.sin(a) * amp};
-    }
+        // MARK: Cursor
+        let cursor = {x: w / 2, y: h / 2}; // user cursor/pointer/mouse position, default/css pixels
+        // sur window et pas sur le canvas : le logo et le bouton sont par-dessus le canvas
+        window.addEventListener('pointermove', e => {
+            set_(cursor, {x: e.clientX, y: e.clientY});
+        });
+        document.addEventListener('pointerleave', e => {
+            set_(cursor, {x: w/2, y: h/2});
+        });
 
-    // MARK: Draw
-    let pt = performance.now();
-    function draw(t) {
-        // onglet caché = pas de frame : sans limite, un grand dt envoie les particules à des km
-        const dt = Math.min(t - pt, 50) / 1000;
-        pt = t;
-        ctx.fillStyle = `rgba(${BG},0.08)`; // efface lentement = traînées
-        ctx.fillRect(0, 0, w, h);
-        ctx.lineWidth = 5;
-        for (const p of PART) {
-            p.prevPos = {...p.pos};
-            const f = orbitField(p.pos);
-            const k = Math.exp(-drag * dt);
-            p.vel = {x: p.vel.x * k + f.x * dt, y: p.vel.y * k + f.y * dt};
-            p.pos = {x: p.pos.x + p.vel.x * dt, y: p.pos.y + p.vel.y * dt};
-            ctx.strokeStyle = p.color;
+        // MARK: Particles
+        class Particle {
+            constructor(x, y) {
+                this.pos = {x: x, y: y};
+                this.vel = {x: 0, y: 0};
+                this.prevPos = {x: x, y: y};
+            }
+        }
+        const PART = [];
+        for(let i = 0; i < 10; i++)
+            PART.push(new Particle(rd(w), rd(h)))
+
+
+        const drag = 100; // [0,inf)
+
+        // MARK: Force Field
+        // (x,y) px -> (x,y) px/sec^2
+        function orbitField(xy) {
+            const radius = 100;
+            const d = sub(xy, cursor);
+            const dist = hypot(d.x, d.y);
+            const alpha = atan2(d.y, d.x) + atan(dist / radius) * 2;
+            const f = 1;
+            const amp = 10000 * f;
+            const [x, y] = [cos(alpha) * amp, sin(alpha) * amp];
+            return [x, y];
+        }
+
+        function updateParticle(p, dt) {
+            dt /= 1000; // to seconds
+            [p.prevPos.x, p.prevPos.y] = [p.pos.x, p.pos.y];
+            const [ox, oy] = orbitField(p.pos);
+            p.vel = scl(p.vel, exp(-drag * dt));
+            p.vel.x += ox * dt;
+            p.vel.y += oy * dt;
+            p.pos.x += p.vel.x * dt;
+            p.pos.y += p.vel.y * dt;
+        }
+        function updateParticles(particles, dt) {
+            for(const p of particles)
+                updateParticle(p, dt);
+        }
+
+        // MARK: Sticks
+        // repris de arthurbourquin.ch/Tohm.html : une grille de bâtons dont le bout se tend vers le curseur
+        const spacing = 50;
+        const STICKS = [];
+        function setSticks() {
+            STICKS.length = 0;
+            const wX = floor(w / spacing) + 1;
+            const hY = floor(h / spacing) + 1;
+            for (let x = 0; x < wX; x++) {
+                for (let y = 0; y < hY; y++) {
+                    STICKS.push({
+                        o: { x: x * spacing + spacing / 2, y: y * spacing + spacing / 2 }, // origine fixe
+                        p: { x: x * spacing + spacing / 2, y: y * spacing + spacing / 2 }, // bout mobile
+                        w: 0
+                    });
+                }
+            }
+        }
+        setSticks();
+        window.addEventListener('resize', setSticks);
+
+        function updateSticks(stick, x, y) {
+            const dx = stick.o.x - x;
+            const dy = stick.o.y - y;
+            const distSq = dx * dx + dy * dy;
+            stick.w = exp(-distSq / 5000); // 1 sous le curseur, ~0 au-delà de ~150 px
+            stick.p.x = stick.o.x * (1 - stick.w) + x * stick.w;
+            stick.p.y = stick.o.y * (1 - stick.w) + y * stick.w;
+        }
+
+        function drawSticks(stick) {
+            const [ox, oy, px, py] = [stick.o.x, stick.o.y, stick.p.x, stick.p.y].map(tcv);
+            const size = tcv(3);
+            ctx.save();
+            ctx.strokeStyle = ctx.fillStyle = "#1b5e3b"; // vert foncé : son brun ressort mal sur seagreen
+            ctx.lineWidth = tcv(1.5);
+
             ctx.beginPath();
-            ctx.moveTo(p.prevPos.x, p.prevPos.y);
-            ctx.lineTo(p.pos.x, p.pos.y);
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            // rond creux : on efface d'abord le trait sous le rond, puis on dessine son contour
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(px, py, size, 0, 2 * PI);
+            ctx.fill();
+
+            ctx.globalCompositeOperation = "source-over";
+            ctx.beginPath();
+            ctx.arc(px, py, size, 0, 2 * PI);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // MARK: Draw
+        function drawParticle(p) {
+            const [a, b, c, d] = [p.prevPos.x, p.prevPos.y, p.pos.x, p.pos.y].map(tcv);
+            ctx.beginPath();
+            ctx.moveTo(a, b);
+            ctx.lineTo(c, d);
             ctx.stroke();
         }
+        function drawParticles(particles) {
+            ctx.strokeStyle = "#ddd";
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = tcv(5);
+            for(const p of particles)
+                drawParticle(p);
+        }
+
+        let pt = performance.now();
+        function draw() {
+            const t = performance.now();
+            // onglet caché = pas de frame : sans limite, un grand dt envoie les particules à des km
+            const dt = Math.min(t - pt, 50);
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            for (const stick of STICKS) {
+                updateSticks(stick, cursor.x, cursor.y);
+                drawSticks(stick);
+            }
+            if (!reducedMotion) {
+                updateParticles(PART, dt);
+                drawParticles(PART);
+            }
+            pt = t;
+            requestAnimationFrame(draw);
+        }
+        // mouvement réduit demandé : pas de particules, les bâtons suivent seulement le curseur
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         requestAnimationFrame(draw);
-    }
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        requestAnimationFrame(t => { pt = t; draw(t); });
+
+}
+main();
 }
 </script>
 </body>

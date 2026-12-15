@@ -15,30 +15,49 @@ body{margin:0;background:var(--bg);color:var(--light);font:16px/1.5 Roboto,syste
 a{color:inherit}
 h1,h2{font-family:"Roboto Slab",Georgia,serif;margin:0;line-height:1.1}
 
-header{border-bottom:1px solid var(--line);padding:12px max(4vw,16px)}
-#control_Div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+/* bandeau du logo : un fond clair pour que l'ombre noire du logo reste visible */
+#control_Div{background:var(--yellow);padding:12px max(4vw,16px,calc((100% - 1240px) / 2));display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
-.brand img{height:44px;width:auto}
-.brand h1{font-size:20px;font-weight:700;color:var(--medGry)}
+.brand img{height:56px;width:auto}
+.brand h1{font-size:20px;font-weight:700;color:#222}
 #displaySizeButton_Div{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 #displaySizeButton_Div button{font:500 16px Roboto,sans-serif;color:var(--light);background:var(--darkGy);border:0;min-height:40px;padding:0 14px;cursor:pointer}
 #displaySizeButton_Div button:hover{background:var(--line)}
-#displaySizeButton_Div button[aria-pressed=true]{background:var(--yellow);color:#161616}
-#filters_Form{max-width:1240px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:12px 32px}
-fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:0;margin:0;padding:0}
-legend{float:left;margin-right:6px;font-size:13px;color:var(--medGry)}
+#displaySizeButton_Div button[aria-pressed=true]{background:var(--light);color:#161616} /* blanc : le jaune se confondrait avec le bandeau */
+/* filtres : catégories en onglets, puis les autres filtres en sélecteurs compacts sur une ligne */
+#filters_Form{margin-top:16px;padding-inline:max(4vw,16px,calc((100% - 1240px) / 2));display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0}
 fieldset label{position:relative}
 fieldset input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-fieldset span{display:block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:#ccc;transition:background .15s,color .15s,border-color .15s}
-fieldset label:hover span{border-color:var(--medGry);color:var(--light)}
-fieldset input:checked+span{background:var(--light);border-color:var(--light);color:var(--bg);font-weight:500}
-#category_Fs input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
 fieldset input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.top_Div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;border-bottom:1px solid var(--line)}
+#category_Fs{display:flex;flex-wrap:wrap;gap:4px 28px;align-self:flex-end}
+#search_Inp{flex:0 1 340px;margin-bottom:8px;padding:8px 16px 8px 38px;border:1px solid var(--line);border-radius:999px;background:var(--darkGy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 14px 50%;color:var(--light);font:16px Roboto,sans-serif}
+#search_Inp::placeholder{color:var(--medGry)}
+#search_Inp:focus{outline:none;border-color:var(--yellow)}
+/* pendant une recherche, catégorie / année / sélection ne comptent pas : on les estompe (l'âge reste actif) */
+.searching .bySearch{opacity:.35}
+#category_Fs span{display:block;padding:4px 0 10px;margin-bottom:-1px;border-bottom:3px solid transparent;font:700 clamp(18px,2vw,21px) "Roboto Slab",serif;color:var(--medGry);transition:color .15s,border-color .15s}
+#category_Fs label:hover span{color:var(--light)}
+#category_Fs input:checked+span{color:var(--light);border-color:var(--red)}
+.options_Div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.options_Div legend{float:left;margin:9px 10px 0 0;font-size:13px;color:var(--medGry)}
+.seg_Div{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--darkGy)}
+.seg_Div span{display:block;padding:5px 12px;border-radius:999px;font-size:14px;color:#ccc;white-space:nowrap;transition:background .15s,color .15s}
+.seg_Div label:hover span{color:var(--light)}
+.seg_Div input:checked+span{background:var(--light);color:var(--bg);font-weight:500}
+#count_P{margin:0 0 0 auto;font-size:14px;color:var(--medGry)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#control_Div :focus-visible{outline-color:#222} /* contour jaune invisible sur le bandeau jaune */
+#control_Div{position:relative;overflow:hidden}
+#control_Div canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#control_Div>:not(canvas){position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 64px}
-#count_P{color:var(--medGry);margin:0 0 24px}
+main{max-width:1240px;margin:auto;padding:28px max(4vw,16px) 64px}
+footer{border-top:1px solid var(--line);padding:20px max(4vw,16px);text-align:center;font-size:14px;color:var(--medGry)}
+footer a{color:var(--light)}
 #videoGrid_Div{display:grid;gap:56px 28px}
 .card[hidden]{display:none}
 .thumb{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:var(--darkGy);border-radius:6px;overflow:hidden;cursor:pointer;border:0}
@@ -100,10 +119,14 @@ dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
 
 @media(max-width:800px){
   #displaySizeButton_Div button{padding-inline:12px}
-  #filters_Form{gap:10px}
-  legend{width:100%;margin-bottom:2px}
+  #category_Fs{gap:4px 20px}
+  #search_Inp{flex-basis:100%;order:-1}
+  .options_Div{gap:10px}
+  .options_Div fieldset{width:100%}
+  .options_Div legend{float:none;margin:0 0 4px}
+  #count_P{margin:4px 0 0}
   [data-layout=grand] .info{grid-template-columns:minmax(0,1fr);gap:14px}
-  .brand img{height:36px}
+  .brand img{height:44px}
   .brand h1{display:none}
 }
 @media(prefers-reduced-motion:reduce){.thumb img,fieldset span{transition:none}}
@@ -121,31 +144,44 @@ dialog h3{margin:0;font:700 17px "Roboto Slab",serif}
     </div>
   </div>
   <form id="filters_Form">
-    <fieldset id="category_Fs"><legend>Catégorie</legend></fieldset>
-    <fieldset><legend>Public</legend>
-      <label><input type="radio" name="age" value="16" checked><span>Tous</span></label>
-      <label><input type="radio" name="age" value="12"><span>12+</span></label>
-      <label><input type="radio" name="age" value="7"><span>7+</span></label>
-      <label><input type="radio" name="age" value="1"><span>Tout public</span></label>
-    </fieldset>
-    <fieldset><legend>Depuis</legend>
-      <label><input type="radio" name="year" value="2025"><span>2025</span></label>
-      <label><input type="radio" name="year" value="2020"><span>2020</span></label>
-      <label><input type="radio" name="year" value="2015"><span>2015</span></label>
-      <label><input type="radio" name="year" value="2010" checked><span>2010</span></label>
-      <label><input type="radio" name="year" value="0"><span>Toujours</span></label>
-    </fieldset>
-    <fieldset><legend>Sélection</legend>
-      <label><input type="radio" name="rating" value="5"><span>★ Coups de cœur</span></label>
-      <label><input type="radio" name="rating" value="3" checked><span>Sélection</span></label>
-      <label><input type="radio" name="rating" value="0"><span>Tout</span></label>
-    </fieldset>
+    <div class="top_Div">
+      <fieldset id="category_Fs" class="bySearch"><legend class="sr">Catégorie</legend></fieldset>
+      <label class="sr" for="search_Inp">Rechercher</label>
+      <input id="search_Inp" type="search" name="query" placeholder="Rechercher un film, un client, une personne…" autocomplete="off">
+    </div>
+    <div class="options_Div">
+      <fieldset><legend>Public</legend>
+        <div class="seg_Div">
+          <label><input type="radio" name="age" value="16" checked><span>Tous</span></label>
+          <label><input type="radio" name="age" value="12"><span>12+</span></label>
+          <label><input type="radio" name="age" value="7"><span>7+</span></label>
+          <label><input type="radio" name="age" value="1"><span>Tout public</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="bySearch"><legend>Depuis</legend>
+        <div class="seg_Div">
+          <label><input type="radio" name="year" value="2025"><span>2025</span></label>
+          <label><input type="radio" name="year" value="2020"><span>2020</span></label>
+          <label><input type="radio" name="year" value="2015"><span>2015</span></label>
+          <label><input type="radio" name="year" value="2010" checked><span>2010</span></label>
+          <label><input type="radio" name="year" value="0"><span>Toujours</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="bySearch"><legend>Sélection</legend>
+        <div class="seg_Div">
+          <label><input type="radio" name="rating" value="5"><span>★ Coups de cœur</span></label>
+          <label><input type="radio" name="rating" value="3" checked><span>Sélection</span></label>
+          <label><input type="radio" name="rating" value="0"><span>Tout</span></label>
+        </div>
+      </fieldset>
+      <p id="count_P" aria-live="polite">Chargement…</p>
+    </div>
   </form>
 </header>
 <main>
-  <p id="count_P" aria-live="polite">Chargement…</p>
   <div id="videoGrid_Div" data-layout="grand"></div>
 </main>
+<footer>Tohm Studio · <a href="https://www.arthurbourquin.ch/">arthurbourquin.ch</a></footer>
  <dialog id="player_Dlg" aria-labelledby="playerTitle_H3">
   <div class="top"><h3 id="playerTitle_H3"></h3><button id="playerClose_Btn" aria-label="Fermer">✕</button></div>
   <iframe id="player_Ifr" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>

@@ -44,8 +44,8 @@ function thumbnail(p) {
     if (!attrs) return `<div class="thumb none">Vidéo bientôt disponible</div>`;
     const yt = `https://i.ytimg.com/vi/${esc(v.id)}`;
     const img = v.host === "youtube"
-        // pas de version HD : YouTube renvoie une image grise de 120 px (avec un 404), on prend alors la version 480 px
-        ? `<img loading="lazy" alt="" src="${yt}/maxresdefault.jpg" onload="if(this.naturalWidth<200)this.src='${yt}/hqdefault.jpg'" onerror="this.onerror=null;this.src='${yt}/hqdefault.jpg'">`
+        // d'abord la petite image 320 px (rapide), remplacée en HD par upgradeThumbnails() une fois la page chargée
+        ? `<img loading="lazy" alt="" src="${yt}/mqdefault.jpg" data-hd="${yt}">`
         : `<span class="host">Vimeo</span>`; // Vimeo ne donne pas de miniature sans son API
     return `<button class="thumb" ${attrs} aria-label="Lire ${esc(p.title)}">${img}<span class="play"></span></button>`;
 }
@@ -81,6 +81,97 @@ function card(p) {
     </article>`;
 }
 
+// MARK: Sticks
+// repris de arthurbourquin.ch/Tohm.html : dans le bandeau, une grille de bâtons dont le bout se tend vers le curseur
+function bandSticks(band_Div) {
+    const cvs = document.createElement("canvas");
+    band_Div.prepend(cvs);
+    const ctx = cvs.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const spacing = 50;
+    const STICKS = [];
+    let cursor = {x: -1e4, y: -1e4}; // loin = bâtons au repos
+
+    function setSticks() {
+        const [w, h] = [band_Div.clientWidth, band_Div.clientHeight];
+        [cvs.width, cvs.height] = [w * dpr, h * dpr];
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        STICKS.length = 0;
+        for (let x = 0; x < Math.floor(w / spacing) + 1; x++)
+            for (let y = 0; y < Math.floor(h / spacing) + 1; y++)
+                STICKS.push({o: {x: x * spacing + spacing / 2, y: y * spacing + spacing / 2}, p: {x: 0, y: 0}});
+        drawSticks();
+    }
+
+    function drawSticks() {
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        ctx.strokeStyle = ctx.fillStyle = "#7a4b38"; // son brun, comme sur sa page
+        ctx.lineWidth = 1.5;
+        for (const stick of STICKS) {
+            const dx = stick.o.x - cursor.x, dy = stick.o.y - cursor.y;
+            const w = Math.exp(-(dx * dx + dy * dy) / 5000); // 1 sous le curseur, ~0 au-delà de ~150 px
+            stick.p.x = stick.o.x * (1 - w) + cursor.x * w;
+            stick.p.y = stick.o.y * (1 - w) + cursor.y * w;
+            ctx.beginPath();
+            ctx.moveTo(stick.o.x, stick.o.y);
+            ctx.lineTo(stick.p.x, stick.p.y);
+            ctx.stroke();
+            // rond creux : on efface le trait sous le rond, puis on dessine son contour
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(stick.p.x, stick.p.y, 3, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.globalCompositeOperation = "source-over";
+            ctx.stroke();
+        }
+    }
+
+    band_Div.addEventListener("pointermove", e => {
+        const r = band_Div.getBoundingClientRect();
+        cursor = {x: e.clientX - r.left, y: e.clientY - r.top};
+        drawSticks();
+    });
+    band_Div.addEventListener("pointerleave", () => {
+        cursor = {x: -1e4, y: -1e4};
+        drawSticks();
+    });
+    new ResizeObserver(setSticks).observe(band_Div); // la hauteur du bandeau change quand il passe à la ligne
+}
+bandSticks($("control_Div"));
+
+// MARK: HD thumbnails
+// une fois la page chargée, télécharge en arrière-plan les miniatures en meilleure qualité, 3 à la fois,
+// puis remplace chaque petite image dès que sa version HD est prête
+const HDSIZES = ["maxresdefault", "sddefault", "hqdefault"]; // 1280, 640, 480 px : la meilleure qui existe
+function loadImg(src) {
+    return new Promise(resolve => {
+        const img = new Image();
+        img.fetchPriority = "low"; // ne passe pas devant ce que la page charge
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+    });
+}
+async function bestThumbnail(base) {
+    for (const size of HDSIZES) {
+        const img = await loadImg(`${base}/${size}.jpg`);
+        // image absente : YouTube renvoie une image grise de 120 px (avec un 404)
+        if (img && img.naturalWidth > 320) return img.src;
+    }
+    return null;
+}
+async function upgradeThumbnails(thumbs_Img) {
+    if (navigator.connection?.saveData) return; // mode économie de données : on garde les petites images
+    const queue = [...thumbs_Img];
+    async function worker() {
+        for (let img; (img = queue.shift());) {
+            const src = await bestThumbnail(img.dataset.hd);
+            if (src) img.src = src; // déjà en cache : le remplacement est instantané
+        }
+    }
+    await Promise.all([worker(), worker(), worker()]);
+}
+
 async function main() {
 
     // MARK: Fetch
@@ -114,17 +205,28 @@ async function main() {
 
     function display() {
         const f = filters_Form.elements;
-        const limits = {category: f.category.value, age: +f.age.value, year: +f.year.value, rating: +f.rating.value};
+        const limits = {category: f.category.value, age: +f.age.value, year: +f.year.value, rating: +f.rating.value, query: f.query.value};
+        const searching = limits.query.trim() !== "";
+        filters_Form.classList.toggle("searching", searching);
         let n = 0;
         PROJECTS.forEach((p, i) => {
             const ok = isOk(p, limits);
             cards[i].hidden = !ok;
             n += ok;
         });
-        count_P.textContent = n === 0 ? "Aucune vidéo pour ces filtres" : `${n} vidéo${n > 1 ? "s" : ""}`;
+        count_P.textContent = searching
+            ? (n === 0 ? `Aucun résultat pour « ${limits.query.trim()} »` : `${n} résultat${n > 1 ? "s" : ""} pour « ${limits.query.trim()} »`)
+            : (n === 0 ? "Aucune vidéo pour ces filtres" : `${n} vidéo${n > 1 ? "s" : ""}`);
     }
-    filters_Form.addEventListener("change", display);
+    filters_Form.addEventListener("input", display); // "input" : à chaque lettre tapée et à chaque tag cliqué
+    filters_Form.addEventListener("submit", e => e.preventDefault()); // Entrée dans la recherche ne recharge pas la page
     display();
+
+    // les cartes visibles d'abord, puis les autres
+    const thumbs_Img = [...videoGrid_Div.querySelectorAll("img[data-hd]")]
+        .sort((a, b) => a.closest(".card").hidden - b.closest(".card").hidden);
+    if (document.readyState === "complete") upgradeThumbnails(thumbs_Img);
+    else window.addEventListener("load", () => upgradeThumbnails(thumbs_Img), {once: true});
 
     // MARK: Layouts
     // le nom du layout est dans data-layout du bouton ; ses styles sont dans [data-layout=...] du CSS
